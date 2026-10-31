@@ -42,6 +42,7 @@ import { EditionContext, applyLook } from './lib/edition.js';
 import { useIsWeb } from './lib/layoutMode.js';
 import { SECTIONS, editionAt, isDemoPath } from './lib/routes.js';
 import { ScrollMemory } from './lib/scrollMemory.js';
+import { track } from './lib/analytics.js';
 
 // The routes, per layout (lib/layoutMode.js: 900px+ wide = web, else phone):
 //   /                         home (PhoneHome / WebHome): the latest edition's
@@ -71,6 +72,8 @@ setPageSwap(pageSwap);
 
 // Articles with their own page instead of the usual layout (an article's `page` in data/articles.js)
 const PAGES = { labs: LabsPage };
+// editions already counted on this page load ("Edition opened", lib/analytics.js)
+const counted = new Set();
 // The home page and article page to draw for an edition: its own (src/editions/pages.js), else the shared one
 const SHARED = { home: { web: WebHome, phone: PhoneHome }, article: { web: WebArticle, phone: PhoneArticle } };
 const pageFor = (n, kind, web) => { const k = web ? 'web' : 'phone'; return OWN_PAGES[editionData(n).id]?.[kind]?.[k] || SHARED[kind][k]; };
@@ -152,6 +155,11 @@ export default function App() {
   const { pathname, search } = useLocation();
   const web = useIsWeb();
   const edition = editionData(editionAt(pathname));
+  useEffect(() => { // one "Edition opened" per edition per page load: how many read each edition (drafts aren't counted)
+    if (edition.draft || counted.has(edition.id)) return;
+    counted.add(edition.id);
+    track('Edition opened', { edition: edition.id });
+  }, [edition.id, edition.draft]);
   const writers = homeLink(edition.number, 'articles'); // where ?by= lists a writer's articles first
   const toWriter = pathname !== writers && new URLSearchParams(search).get('by');
   const bare = isDemoPath(pathname); // a demo tab: the demo alone

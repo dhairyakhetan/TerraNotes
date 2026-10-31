@@ -32,6 +32,8 @@ it's on AQ's site.
      while it's the latest: its address gets its own page), `/terranotes/editions` all of them; a scheduled edition's
      nothing until it's live;
    - the launch timer's default: an edition goes live at 8 pm India time on the last day of its month, nothing to set.
+   - an "Edition opened" analytics event (`{ edition: 'oct26' }`), once per edition per page load, so Vercel's Analytics →
+     Events counts each edition's readers (needs Vercel Pro's custom events; on the free plan it's dropped quietly).
 2. **Delete the `public/terranotes/` files the export says it left alone** (`og/home.jpg`, replaced by one preview per
    edition).
 3. **Install the go-live rebuild, once:** copy `frontend/scripts/terranotes/terranotes-go-live.yml` (the export writes
