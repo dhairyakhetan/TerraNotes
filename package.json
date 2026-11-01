@@ -13,7 +13,6 @@
     "test:visual:update": "playwright test --update-snapshots"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
     "matter-js": "^0.20.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

@@ -32,8 +32,7 @@ it's on AQ's site.
      while it's the latest: its address gets its own page), `/terranotes/editions` all of them; a scheduled edition's
      nothing until it's live;
    - the launch timer's default: an edition goes live at 8 pm India time on the last day of its month, nothing to set.
-   - an "Edition opened" analytics event (`{ edition: 'oct26' }`), once per edition per page load, so Vercel's Analytics →
-     Events counts each edition's readers (needs Vercel Pro's custom events; on the free plan it's dropped quietly).
+   - an "Edition opened" event (`{ edition: 'oct26' }`), once per edition per page load (sent to Clarity: 4c).
 2. **Delete the `public/terranotes/` files the export says it left alone** (`og/home.jpg`, replaced by one preview per
    edition).
 3. **Install the go-live rebuild, once:** copy `frontend/scripts/terranotes/terranotes-go-live.yml` (the export writes
@@ -45,8 +44,9 @@ it's on AQ's site.
    `TerraNotesCountdown.tsx`, `lib/terraNotesCountdownTime.ts`, its mount in `PublicLayout.tsx`, and the `oct26` guard
    in `App.tsx`.
 4c. **Bring in the Microsoft Clarity events** with the export (from `main`, or from `handoff` once the owner has moved
-   it there): `lib/analytics.js` `track()` now also sends each magazine event to Clarity by name, with its props as
-   session tags (`edition`, `article`, `depth`, `game`…), but only when `window.clarity` exists. Nothing to change in
+   it there): `lib/analytics.js` `track()` sends each magazine event to Clarity (no longer to Vercel Web Analytics:
+   the magazine doesn't import `@vercel/analytics` any more) by name, with its props as session tags (`edition`,
+   `article`, `depth`, `game`…), but only when `window.clarity` exists. Nothing to change in
    AQ's own code: its `index.html` already loads Clarity for visitors who aren't signed in, and `AuthContext` stops it
    on sign-in. Check after the deploy: Clarity → Recordings → Filters → Custom events lists "Edition opened".
 5. **Full build, check, push to `main`**: `npm run build`; at 1440px and 390px `/terranotes` shows October and
@@ -81,7 +81,7 @@ what you did about it. If it differs in a way you can't safely work around, stop
 2. `cd frontend && npm install matter-js@^0.20.0`. Buddy's Fling game loads it, and AQ's `package.json` doesn't have it:
    without it AQ's `vite build` stops with `failed to resolve import "matter-js"`. The rest the magazine needs is already
    in AQ's `frontend/package.json`: `react` and `react-dom` 19, `react-router-dom` 7.18+ (it uses
-   `UNSAFE_createBrowserHistory`, `unstable_HistoryRouter`), `@vercel/analytics`.
+   `UNSAFE_createBrowserHistory`, `unstable_HistoryRouter`).
 3. `node ../terranotes-handoff/tools/export-aq.mjs . --dry` (from `frontend/`): it runs the AQ guard
    (`tools/check-embed.mjs`), then lists what it would add, change and remove. Then the same without `--dry`.
    From an older integration it removes files that no longer exist here: `TerraNotesApp.jsx`,
