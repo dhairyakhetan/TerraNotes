@@ -44,6 +44,11 @@ it's on AQ's site.
 4b. **After 31 Oct, 6 pm India time: remove AQ's one-day countdown** (AQ's own code, not the magazine's):
    `TerraNotesCountdown.tsx`, `lib/terraNotesCountdownTime.ts`, its mount in `PublicLayout.tsx`, and the `oct26` guard
    in `App.tsx`.
+4c. **Bring in the Microsoft Clarity events** with the export (from `main`, or from `handoff` once the owner has moved
+   it there): `lib/analytics.js` `track()` now also sends each magazine event to Clarity by name, with its props as
+   session tags (`edition`, `article`, `depth`, `game`…), but only when `window.clarity` exists. Nothing to change in
+   AQ's own code: its `index.html` already loads Clarity for visitors who aren't signed in, and `AuthContext` stops it
+   on sign-in. Check after the deploy: Clarity → Recordings → Filters → Custom events lists "Edition opened".
 5. **Full build, check, push to `main`**: `npm run build`; at 1440px and 390px `/terranotes` shows October and
    `/terranotes/sep26` September with its pills; don't commit `public/sitemap.xml` (Vercel's build makes it, with
    Supabase). After Vercel deploys: `https://www.ngoaquaterra.com/sitemap.xml` lists

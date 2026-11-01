@@ -9,6 +9,9 @@ import { HOST } from '../host.js';
 //   track(name, props)         one event; never throws
 //   useReadDepth(slug, p)      an article page: "Read depth" at 25 / 50 / 75 / 100 % of the text, once each a visit
 // Events: Edition opened { edition } (App.jsx, once per edition a page load) · Read depth { article, depth } · Game opened { game } · Shared { article, method } · Words game done { score, of }
+// Microsoft Clarity gets the same events, when it's on the page (inside AQ's website, for visitors who aren't signed in:
+// AQ's index.html loads it and AQ stops it on sign-in; the own site has none, so nothing is sent): each event by name,
+// and its props as session tags (edition, article, depth…), so recordings can be filtered by them. Never loaded here.
 export function startAnalytics() {
   if (HOST.embedded || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; // its script is only served on Vercel
   try { inject({ mode: import.meta.env.PROD ? 'production' : 'development', debug: false }); } catch { /* blocked: fine */ }
@@ -16,6 +19,12 @@ export function startAnalytics() {
 
 export function track(name, props) {
   try { vaTrack(name, props); } catch { /* never let counting break the page */ }
+  try {
+    const clarity = window.clarity;
+    if (typeof clarity !== 'function') return;
+    clarity('event', name);
+    for (const [key, value] of Object.entries(props || {})) if (value != null) clarity('set', key, String(value));
+  } catch { /* same */ }
 }
 
 const STEPS = [25, 50, 75, 100];
