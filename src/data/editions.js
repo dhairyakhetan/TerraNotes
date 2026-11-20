@@ -21,7 +21,7 @@ import { withBase } from '../lib/base.js';
 const EDITION_LIST = [
   { number: 1, month: 'September 2026', theme: 'Exam season' },
   { number: 2, month: 'October 2026', theme: 'Pujo & Diwali', live: '2026-10-31 17:45' },
-  { number: 3, month: 'November 2026', theme: 'Fall', draft: true }, // placeholder content: stays a draft until it's filled in
+  { number: 3, month: 'November 2026', theme: 'Fall', live: 'now' }, // out on 20 Nov, with placeholder content (the owner's call)
 ];
 
 // an edition's launch, unless its `live` says otherwise: at this time (India time) on the last day of its month

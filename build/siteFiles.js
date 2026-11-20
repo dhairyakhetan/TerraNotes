@@ -66,7 +66,7 @@ export default function siteFiles(host) {
         html = setMeta(html, 'property', 'og:title', a.title);
         html = setMeta(html, 'property', 'og:description', desc);
         html = setMeta(html, 'property', 'og:url', url(articleLink(a)));
-        const pic = og(ogImage.article(a)) || a.cover; // no preview picture made yet: the cover itself
+        const pic = og(ogImage.article(a)) || a.cover || og(ogImage.edition(a.edition)); // no preview picture made yet: the cover itself, else (no cover yet) its edition's card
         if (pic) {
           html = withImage(html, pic, a.alt || a.title);
           if (pic === a.cover) html = html.replace(/\s*<meta property="og:image:(width|height)"[^>]*>/g, ''); // a cover isn't 1200×630

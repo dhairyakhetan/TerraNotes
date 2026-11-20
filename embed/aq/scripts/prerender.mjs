@@ -46,7 +46,8 @@ function preview(url, fallback = '') {
   const name = url.replace(/\.jpg$/, `-${crypto.createHash('md5').update(buf).digest('hex').slice(0, 8)}.jpg`);
   return { image: name, copy: { to: name.slice(1), buf }, wide: true };
 }
-const previewFor = (a) => preview(ogImage.article(a), a.cover || '');
+// no picture made and no cover yet (a placeholder article): its edition's card
+const previewFor = (a) => { const p = preview(ogImage.article(a), a.cover || ''); return p.image ? p : preview(ogImage.edition(a.edition)); };
 
 export function terraNotesPages(origin = SITE.website) {
   const pages = [];
