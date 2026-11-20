@@ -9,6 +9,8 @@ import Oct26Diya from './oct26/festive/Diya.jsx';
 import Oct26Alpana from './oct26/festive/Alpana.jsx';
 import { Smoke as Oct26Smoke, WORD_MARKS as Oct26Marks } from './oct26/festive/Dhunuchi.jsx';
 import { OCT_GAMES } from './oct26/festive/games.js';
+import nov26Css from './nov26/look.css?inline';
+import Nov26Decor from './nov26/Decor.jsx';
 
 // Pages an edition draws its own way, for a month that wants more than a new look.js: its own home page and/or article
 // page, per layout. Start from a copy of the shared one (src/web/WebHome.jsx, src/phone/PhoneHome.jsx,
@@ -23,8 +25,8 @@ export const OWN_PAGES = {};
 // An edition's own decorations, beyond its look.js colours and fonts:
 // - EDITION_CSS: its look.css (scoped to [data-edition="<id>"]), put on the page while one of its pages shows (App.jsx)
 // - DECOR: a component drawn on its home pages' artboard ({ web }: which layout), for doodles and the like
-export const EDITION_CSS = { sep26: sep26Css, oct26: oct26Css };
-export const DECOR = { sep26: Sep26Decor, oct26: Oct26Decor };
+export const EDITION_CSS = { sep26: sep26Css, oct26: oct26Css, nov26: nov26Css };
+export const DECOR = { sep26: Sep26Decor, oct26: Oct26Decor, nov26: Nov26Decor };
 // - TEAM_NOTE: a component drawn in its "Meet the team" section, web under the legend, phone beside it ({ style, size,
 //   web }: where and how big, from shared/TeamSection.jsx), e.g. September's diary, October's dhak players
 export const TEAM_NOTE = { sep26: Sep26Diary, oct26: Oct26Dhakis };
@@ -50,5 +52,5 @@ export const RULED = { sep26: Sep26Rule };
 //               (shared/WordsGameSection.jsx)
 //     introMast: the intro card leads with "TerraNotes" in big letters, the tagline smaller under it
 //               (shared/HomeIntroCard.jsx)
-export const LAYOUT = { oct26: { wordsRow: true, introMast: true } };
+export const LAYOUT = { oct26: { wordsRow: true, introMast: true }, nov26: { wordsRow: true, introMast: true } };
 export const TEAM_FIT = { sep26: Sep26TeamFit };

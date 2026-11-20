@@ -1,0 +1,60 @@
+// November 2026's "Words we should bring back" (its home page): old and rare words for autumn and the turn towards
+// winter. Each game draws 5 of these at random. Fields: see src/editions/oct26/words.js.
+export const WORDS = [
+  {
+    word: 'Psithurism',
+    say: 'SITH-yoo-riz-um',
+    options: ['the fear of running out of tea', 'the rustle of wind through leaves', 'a long walk with no destination'],
+    answer: 1,
+    meaning: 'Psithurism (n.): the whispering sound of wind moving through trees and their leaves.',
+    hint: 'close your eyes under a tree on a windy day.',
+  },
+  {
+    word: 'Apricity',
+    say: 'uh-PRIS-ih-tee',
+    options: ['the warmth of the sun on a cold day', 'the smell of oranges being peeled', 'a fondness for apricots'],
+    answer: 0,
+    meaning: 'Apricity (n.): the warmth of the sun in winter. First written down in 1623, then nearly forgotten.',
+    hint: 'that one sunny bench in December.',
+  },
+  {
+    word: 'Gloaming',
+    say: 'GLOH-ming',
+    options: ['a slow, sulky mood', 'the glow of a candle through paper', 'twilight, just after the sun sets'],
+    answer: 2,
+    meaning: 'Gloaming (n.): twilight; the soft, fading light after sunset. Old Scots and northern English.',
+    hint: 'it comes after the evening, before the night.',
+  },
+  {
+    word: 'Abscission',
+    say: 'ab-SISS-un',
+    options: ['the way a tree lets its leaves fall', 'skipping school for a day', 'a cut-out paper decoration'],
+    answer: 0,
+    meaning: 'Abscission (n.): how a plant sheds a part, like a tree sealing off and dropping its leaves in autumn.',
+    hint: 'the whole reason there are leaves on the ground.',
+  },
+  {
+    word: 'Brumal',
+    say: 'BROO-mul',
+    options: ['loud and clumsy', 'wintry; of the winter', 'made of brown sugar'],
+    answer: 1,
+    meaning: 'Brumal (adj.): of or like winter. From Latin bruma, the shortest day of the year.',
+    hint: 'think foggy mornings and cold hands.',
+  },
+  {
+    word: 'Scurryfunge',
+    say: 'SKUR-ee-funj',
+    options: ['a squirrel’s hidden stash of nuts', 'a damp, mossy smell', 'a rushed tidy-up before guests arrive'],
+    answer: 2,
+    meaning: 'Scurryfunge (v.): to tidy the house in a hurry just before someone comes over.',
+    hint: 'the doorbell rings and the room is a mess.',
+  },
+  {
+    word: 'Crepuscular',
+    say: 'kreh-PUS-kyoo-ler',
+    options: ['wrinkled, like a dry leaf', 'of twilight; active at dawn and dusk', 'crunchy underfoot'],
+    answer: 1,
+    meaning: 'Crepuscular (adj.): of twilight. Crepuscular animals, like many cats, come out at dawn and dusk.',
+    hint: 'when the light is half gone.',
+  },
+];

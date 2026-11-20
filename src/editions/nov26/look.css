@@ -1,0 +1,43 @@
+/* November 2026's look, "Fall" (src/editions/nov26/look.js): a flannel band down both sides of the page (rust and
+   espresso checks over mustard) on oatmeal paper with a faint speckle, like recycled kraft (the checks are two stripe layers over rust; plain paper
+   covers the middle; the speckle sits on top). Only this edition's pages get
+   it (html / the shadow host carry data-edition="nov26": lib/edition.js); loaded through src/editions/pages.js
+   EDITION_CSS, on the pages with class="page-sheet". The pages set their background inline, so these use !important.
+   The band's colours are written out: a gradient stop can't take the look's variables without other editions changing. */
+html[data-edition="nov26"] .page-sheet,:host([data-edition="nov26"]) .page-sheet{
+  --b:8px;
+  background-image:
+    radial-gradient(circle,rgba(140,106,79,.18) 0 1px,transparent 1.5px),
+    radial-gradient(circle,rgba(168,67,26,.11) 0 1px,transparent 1.5px),
+    linear-gradient(to right,transparent var(--b),#F6EDDC var(--b) calc(100% - var(--b)),transparent calc(100% - var(--b))),
+    repeating-linear-gradient(0deg,rgba(59,36,24,.55) 0 4px,transparent 4px 8px,rgba(59,36,24,.25) 8px 10px,transparent 10px 16px),
+    repeating-linear-gradient(90deg,rgba(59,36,24,.45) 0 4px,transparent 4px 8px),
+    linear-gradient(#B5432A,#B5432A) !important;
+  background-size:23px 23px,31px 31px,auto,auto,auto,auto !important;
+  background-position:0 0,11px 17px,0 0,0 0,0 0,0 0 !important;
+  background-repeat:repeat,repeat,no-repeat,repeat,repeat,no-repeat !important;
+}
+html[data-edition="nov26"] .web .page-sheet,:host([data-edition="nov26"]) .web .page-sheet{
+  --b:24px;
+  background-image:
+    radial-gradient(circle,rgba(140,106,79,.18) 0 1.2px,transparent 1.8px),
+    radial-gradient(circle,rgba(168,67,26,.11) 0 1.2px,transparent 1.8px),
+    linear-gradient(to right,transparent var(--b),#F6EDDC var(--b) calc(100% - var(--b)),transparent calc(100% - var(--b))),
+    repeating-linear-gradient(0deg,rgba(59,36,24,.55) 0 8px,transparent 8px 16px,rgba(59,36,24,.25) 16px 20px,transparent 20px 32px),
+    repeating-linear-gradient(90deg,rgba(59,36,24,.45) 0 8px,transparent 8px 16px),
+    linear-gradient(#B5432A,#B5432A) !important;
+  background-size:29px 29px,37px 37px,auto,auto,auto,auto !important;
+  background-position:0 0,13px 19px,0 0,0 0,0 0,0 0 !important;
+}
+
+/* the home page's leaves (Decor.jsx, class .dz: stopped by reduced motion, LITE and page changes in styles/loops.css,
+   paused off screen by shared/EditionDecor.jsx). translate / rotate / opacity only, so their tilt stays. */
+.nov-fall{animation:nov-fall 11s linear infinite}
+@keyframes nov-fall{0%{translate:0 0;rotate:0deg;opacity:0}8%{opacity:.95}30%{translate:22px 140px;rotate:70deg}55%{translate:-14px 270px;rotate:150deg;opacity:.9}80%,100%{translate:18px 400px;rotate:250deg;opacity:0}}
+.nov-sway{transform-origin:50% 0;animation:nov-sway 4.4s ease-in-out infinite alternate}
+@keyframes nov-sway{from{rotate:-4deg}to{rotate:4deg}}
+.nov-steam{animation:nov-steam 3.6s ease-in-out infinite}
+@keyframes nov-steam{0%{translate:0 4px;opacity:0}35%{opacity:.8}100%{translate:2px -12px;opacity:0}}
+/* Fraunces' capitals are tall and round: headings at 0.92 line height touch, so this edition spaces them a little more
+   (the shared components multiply their heading leading by --head-lead) */
+html[data-edition="nov26"],:host([data-edition="nov26"]){--head-lead:1.04}
