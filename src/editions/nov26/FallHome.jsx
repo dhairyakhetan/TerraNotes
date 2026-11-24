@@ -5,7 +5,7 @@
 // The page's own colours are the design's (C below: owner-supplied, only this page uses them); the shared look.js roles
 // colour the rest (header, menu, article pages). Its loops and hover states are in fall.css (class "fall", loops carry
 // "dz"). Pictures are in public/editions/nov26/fall/. The opening animation is the site's own (shared/IntroNotebook).
-// Photo slots with src '' (essentials, cookbook, team) show a labelled placeholder until a picture's path is written in.
+// Photo slots with src '' (the team's new members) show a labelled placeholder until a picture's path is written in.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from '../../router.jsx';
@@ -23,19 +23,22 @@ import { teamsOf } from '../../lib/format.js';
 import { usePauseEach } from '../../lib/pauseOffscreen.js';
 import { useDialogA11y } from '../../lib/useDialogA11y.js';
 import { articleLink } from '../../data/editions.js';
+import SketchTape from './SketchTape.jsx';
 
 const C = { dark: '#27190d', nav: '#1d130a', cream: '#f3e7db', ink: '#3d302f', brown: '#764b3d', orange: '#eb5323', gold: '#f0e19f', amber: '#f2a516', honey: '#d98a12', red: '#860606', paper: '#fffff8', night: '#241a12', soil: '#2a1c11', bark: '#3a2a1f', film: '#2b2b2b', sand: '#dec7a0' };
 const F = { play: "'Playfair Display', Georgia, serif", lora: "'Lora', Georgia, serif", fell: "'IM Fell English', Georgia, serif", hand: "'Caveat', cursive", script: "'Pinyon Script', cursive", ui: "var(--font-body)" };
 const img = (n) => withBase(`/editions/nov26/fall/${n}`);
+// the site's own photos (the ones its photo walls already show) fill the design's photo spots; SketchTape goes over each
+const own = (n) => withBase(`/editions/oct26/photos/${n}.webp`);
 
-// Autumn Essentials: six round photos around the title. src: '' until the photo is in (public/editions/nov26/fall/)
+// Autumn Essentials: six round photos around the title (the site's own photos: own(), above)
 const ESSENTIALS = [
-  { label: 'carved pumpkins', src: '', x: 2, y: 18, r: -8, tone: '#c4631f', anim: 'fall-float' },
-  { label: 'spiced candle', src: '', x: 37, y: 3, r: 6, tone: '#8a5a33', anim: 'fall-float-b' },
-  { label: 'hot cocoa', src: '', x: 72, y: 16, r: 10, tone: '#6b4630', anim: 'fall-float-c' },
-  { label: 'pinecone', src: '', x: 3, y: 68, r: -12, tone: '#5c3e24', anim: 'fall-float-b' },
-  { label: 'knit sweaters', src: '', x: 38, y: 75, r: 4, tone: '#9a8670', anim: 'fall-float' },
-  { label: 'pumpkin pie', src: '', x: 72, y: 62, r: -6, tone: '#d17a2a', anim: 'fall-float-c' },
+  { label: 'sunlight through autumn leaves', src: own('sun-through-leaves'), x: 2, y: 18, r: -8, tone: '#c4631f', anim: 'fall-float' },
+  { label: 'festive lights at night', src: own('festive-lights'), x: 37, y: 3, r: 6, tone: '#8a5a33', anim: 'fall-float-b' },
+  { label: 'a child at a train window', src: own('window-seat'), x: 72, y: 16, r: 10, tone: '#6b4630', anim: 'fall-float-c' },
+  { label: 'palms against a sunset', src: own('palms-at-sunset'), x: 3, y: 68, r: -12, tone: '#5c3e24', anim: 'fall-float-b' },
+  { label: 'mist over the hills', src: own('misty-hills'), x: 38, y: 75, r: 4, tone: '#9a8670', anim: 'fall-float' },
+  { label: 'the sky on fire at dusk', src: own('sky-on-fire'), x: 72, y: 62, r: -6, tone: '#d17a2a', anim: 'fall-float-c' },
 ];
 // the stickers on the contents page's hotspots: where each list line sits on the picture (% of it)
 const CONTENTS = [['essentials', 'Autumn essentials', 62.8], ['strolls', 'City Strolls', 66.2], ['cookbook', 'Cooking journal', 69.5], ['articles', 'Articles', 72.8], ['members', 'Meet the team', 76.1], ['games', 'Games', 79.4]];
@@ -56,6 +59,7 @@ const LEAVES = [
 const LEADS = { 'Diya Choudhury': 'Head of Design', 'Dhairya Khetan': 'Head of Tech', 'Dhwani Sethia': 'Head of Instagram' };
 const LEAF_COLORS = ['#c4631f', '#e08a2c', '#a8341c', '#d9a33a', '#8a3b17'];
 const LEAVES_FALLING = Array.from({ length: 10 }, (_, k) => ({ x: (k * 9.7 + 3) % 94, x2: (k * 13.1 + 6) % 94, s: 14 + (k * 5) % 14, c: LEAF_COLORS[k % 5], d: 10 + (k * 3) % 8, delay: -((k * 1.7) % 12), delay2: -((k * 2.3) % 14) }));
+const TAPES = ['kraft', 'cream', 'amber', 'kraft'];
 const TILTS = [-4, 3, -2, 5, -5, 2, -3];
 const FLOATS = ['fall-float', 'fall-float-b', 'fall-float-c'];
 
@@ -98,6 +102,7 @@ function Closer({ stroll, onClose }) {
       <button type="button" onClick={onClose} aria-label="Close photo" style={{ all: "unset", position: "absolute", inset: "0", cursor: "zoom-out" }} />
       <div style={{ position: "relative", background: C.paper, padding: "12px 12px 18px", width: "100%", maxWidth: "640px", maxHeight: "100%", overflow: "auto", boxSizing: "border-box", boxShadow: "0 30px 80px rgba(0,0,0,.6)", rotate: "-1deg", color: C.ink }}>
         <img src={img(stroll.file)} alt={stroll.name} style={{ width: "100%", height: "auto", display: "block" }} />
+        <SketchTape w={120} h={34} rot={-3} tone="kraft" style={{ top: "0", left: "50%", marginLeft: "-60px" }} />
         <div style={{ padding: "12px 4px 0" }}>
           <div style={{ fontFamily: F.hand, fontWeight: "700", fontSize: "28px", color: C.orange, lineHeight: "1.1" }}>{stroll.name}</div>
           <div style={{ fontFamily: F.lora, fontStyle: "italic", fontSize: "15px" }}>{stroll.caption}</div>
@@ -144,7 +149,11 @@ export default function FallHome() {
       <section id="contents" style={{ ...GAP, background: C.cream, lineHeight: "0", display: "flex", justifyContent: "center" }}>
         <div style={{ position: "relative", width: "100%", maxWidth: "640px" }}>
           <img src={img('contents.jpg')} alt="Terranotes fall issue contents page: Edition 1, @Aquaterra, November 2026, with the read list and a photo of apple pie beside an open book" width="880" height="1245" style={{ width: "100%", height: "auto", display: "block" }} />
-          <img className="fall-float dz" src={img('contents-pie.jpg')} alt="" aria-hidden="true" style={{ position: "absolute", left: "49.7%", top: "50.6%", width: "44.9%", height: "29.4%", objectFit: "cover", boxShadow: "0 12px 26px rgba(61,48,47,.4)" }} />
+          <div className="fall-float dz" style={{ position: "absolute", left: "49.7%", top: "50.6%", width: "44.9%", height: "29.4%" }}>
+            <img src={img('contents-pie.jpg')} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", objectFit: "cover", boxShadow: "0 12px 26px rgba(61,48,47,.4)", display: "block" }} />
+            <SketchTape w={92} h={28} rot={-32} tone="kraft" style={{ top: "-6px", left: "-26px" }} />
+            <SketchTape w={92} h={28} rot={-32} tone="kraft" curl="left" style={{ bottom: "-4px", right: "-26px" }} />
+          </div>
           {CONTENTS.map(([id, label, top]) => <a key={id} className="fall-hot" href={`#${id}`} onClick={go(id)} aria-label={label} style={{ position: "absolute", left: "8%", top: `${top}%`, width: "35%", height: "3.3%", borderRadius: "4px" }} />)}
         </div>
       </section>
@@ -154,9 +163,10 @@ export default function FallHome() {
         <div aria-hidden="true" style={{ position: "absolute", left: "10px", top: "0", bottom: "0", width: "14px", backgroundImage: "radial-gradient(circle, #111 0 3px, transparent 4px)", backgroundSize: "14px 22px", backgroundRepeat: "repeat-y" }} />
         <div style={{ position: "relative", width: "100%", maxWidth: "680px", margin: "0 auto", aspectRatio: "1 / 1.1" }}>
           <h2 style={{ position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", rotate: "-8deg", margin: "0", width: "90%", textAlign: "center", fontFamily: F.play, fontStyle: "italic", fontWeight: "700", fontSize: H2("84px", "42px"), lineHeight: "1.05", color: C.cream, textTransform: "none", letterSpacing: "0" }}>Autumn<br />Essentials</h2>
-          {ESSENTIALS.map((e) => (
+          {ESSENTIALS.map((e, i) => (
             <div key={e.label} className={`${e.anim} dz`} style={{ position: "absolute", left: `${e.x}%`, top: `${e.y}%`, width: "25%", aspectRatio: "1 / 1" }}>
               <Slot src={e.src} label={e.label} fill={e.tone} textColor={C.cream} style={{ width: "100%", height: "100%", borderRadius: "50%", rotate: `${e.r}deg`, boxShadow: "0 12px 24px rgba(0,0,0,.45)" }} />
+              <SketchTape w={88} h={27} rot={e.r * -1 - 18} tone={TAPES[i % 4]} curl={i % 2 ? 'left' : 'right'} style={{ top: "2%", left: "50%", marginLeft: "-44px" }} />
             </div>
           ))}
         </div>
@@ -183,17 +193,17 @@ export default function FallHome() {
             <div style={{ fontFamily: F.script, fontSize: "50px", color: C.honey, lineHeight: "1", paddingLeft: "26%", marginTop: "-6px" }}>Journal</div>
             <div style={{ fontFamily: F.hand, fontSize: "22px", color: C.honey, lineHeight: "1.15", paddingLeft: "26%" }}>A cozy look at whats trending in this season's cookbook</div>
             <div style={{ flex: "1", display: "flex", gap: "12px", alignItems: "flex-end" }}>
-              <Slot label="photo: baker with pumpkin bread" fill="#c98a52" style={{ flex: "1", aspectRatio: "3 / 4" }} />
-              <div style={{ flex: "1", aspectRatio: "1 / 1", background: "#fff", padding: "7px", boxSizing: "border-box", boxShadow: "0 4px 10px rgba(0,0,0,.2)", rotate: "-3deg" }}><Slot label="photo: pumpkin soup" fill="#b86a2c" style={{ width: "100%", height: "100%" }} /></div>
+              <div style={{ position: "relative", flex: "1", aspectRatio: "3 / 4" }}><Slot src={own('kindness')} label="a kind gesture on the street" fill="#c98a52" style={{ width: "100%", height: "100%" }} /><SketchTape w={84} h={26} rot={-8} tone="amber" style={{ top: "-9px", left: "50%", marginLeft: "-42px" }} /></div>
+              <div style={{ position: "relative", flex: "1", aspectRatio: "1 / 1", background: "#fff", padding: "7px", boxSizing: "border-box", boxShadow: "0 4px 10px rgba(0,0,0,.2)", rotate: "-3deg" }}><Slot src={own('setu-sunset')} label="a bridge at sunset" fill="#b86a2c" style={{ width: "100%", height: "100%" }} /><SketchTape w={70} h={24} rot={14} tone="cream" curl="left" style={{ top: "-8px", right: "-14px" }} /></div>
             </div>
           </CookPage>
           <CookPage n={1} page={pg} count={COOK}>
             <div style={{ alignSelf: "flex-start", background: "#f2a516", padding: "10px 18px", rotate: "-4deg", boxShadow: "0 4px 8px rgba(0,0,0,.2)" }}><div style={{ fontFamily: F.play, fontSize: "11px", color: "#fff", textAlign: "right" }}>aquaterra</div><div style={{ fontFamily: F.hand, fontSize: "30px", color: C.ink, lineHeight: "1" }}>Homemade<br />Treats</div></div>
             <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px", marginTop: "6px" }}>
-              <Slot label="photo: kneading dough" fill="#cfa77a" />
+              <div style={{ position: "relative" }}><Slot src={own('pink-sky')} label="a pink evening sky over the city" fill="#cfa77a" style={{ width: "100%", height: "100%" }} /><SketchTape w={78} h={24} rot={-38} tone="kraft" style={{ top: "-4px", left: "-22px" }} /></div>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <Slot label="photo: pie slice" fill="#a85a2a" style={{ flex: "1" }} />
-                <Slot label="photo: orange drink" fill="#d9863a" style={{ flex: "1" }} />
+                <div style={{ position: "relative", flex: "1" }}><Slot src={own('sea-sunset')} label="a sunset over the sea" fill="#a85a2a" style={{ width: "100%", height: "100%" }} /><SketchTape w={70} h={22} rot={6} tone="amber" curl="left" style={{ top: "-8px", left: "50%", marginLeft: "-35px" }} /></div>
+                <div style={{ position: "relative", flex: "1" }}><Slot src={own('wall-of-notes')} label="a wall of pinned notes" fill="#d9863a" style={{ width: "100%", height: "100%" }} /><SketchTape w={70} h={22} rot={-30} tone="cream" style={{ bottom: "-4px", right: "-20px" }} /></div>
               </div>
             </div>
           </CookPage>
@@ -292,7 +302,7 @@ export default function FallHome() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "34px 24px", paddingTop: "10px" }}>
               {curMembers.map((m, j) => (
                 <div key={m.name} className={`${FLOATS[j % 3]} dz`} style={{ position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: "#f2f1eb", padding: "9px 9px 10px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
-                  <div aria-hidden="true" style={{ position: "absolute", top: "-11px", left: "50%", translate: "-50% 0", rotate: `${j % 2 ? 6 : -5}deg`, width: "64px", height: "20px", background: "rgba(214,190,150,.85)" }} />
+                  <SketchTape w={78} h={24} rot={j % 2 ? 6 : -5} tone={TAPES[j % 4]} curl={j % 2 ? 'left' : 'right'} style={{ top: "-12px", left: LEADS[m.name] ? "68%" : "50%", marginLeft: "-39px" }} />
                   {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", zIndex: "2", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
                   <Slot src={m.photo} label={m.photo ? `${m.name}` : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
                   <div style={{ paddingTop: "9px", textAlign: "center", fontFamily: F.fell, fontSize: "16px", color: C.brown, lineHeight: "1.2" }}>{m.name}</div>
@@ -312,7 +322,7 @@ export default function FallHome() {
               {heads.map((m, i) => i % 2 === 0 ? (
                 <div key={m.name} className="fall-float dz" style={{ position: "relative", width: "230px", background: "#f2f1eb", padding: "13px 13px 15px", boxSizing: "border-box", rotate: "6deg", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }}>
                   <Tape style={{ top: "-18px", left: "-20px", rotate: "-10deg", padding: "5px 10px", fontSize: "13px" }}>Head of<br />Department</Tape>
-                  <div aria-hidden="true" style={{ position: "absolute", top: "-18px", right: "-12px", width: "36px", height: "36px", borderRadius: "50%", background: "#efe2b8", boxShadow: "inset -4px -6px 0 #d4c08a, 0 4px 8px rgba(0,0,0,.4)" }} />
+                  <SketchTape w={96} h={30} rot={7} tone="amber" style={{ top: "-14px", right: "-22px" }} />
                   <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
                   <div style={{ paddingTop: "12px", textAlign: "center", fontFamily: F.fell, fontSize: "23px", color: C.brown }}>{m.name}</div>
                 </div>
@@ -322,6 +332,7 @@ export default function FallHome() {
                   <div style={{ position: "relative", width: "210px", height: "210px" }}>
                     <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ width: "210px", height: "210px", borderRadius: "50%", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }} />
                     <Tape style={{ bottom: "6px", right: "-18px", rotate: "-16deg", padding: "5px 10px", fontSize: "13px" }}>Head of<br />Department</Tape>
+                    <SketchTape w={84} h={26} rot={-36} tone="kraft" style={{ top: "6px", left: "-18px" }} />
                   </div>
                 </div>
               ))}
