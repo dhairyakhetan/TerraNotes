@@ -1,0 +1,90 @@
+// November's "City Strolls in autumn" (FallHome.jsx): the design's collage, built live from the site's own photos (the
+// ones its photo walls show, public/editions/<id>/photos/): a grid-paper title card ("Kolkata · City Strolls · in
+// autumn"), taped polaroids scattered round it, the design's coffee and leaf stickers. Tap a photo for a closer look:
+// the pop-up steps through all of them (arrows, or the keys ← →).
+// SHOTS: which photos, in order. p = portrait. WEB / PHONE: where each sits in the collage (x, y, w in px; r = tilt).
+import { useEffect, useState } from 'react';
+import SketchTape from './SketchTape.jsx';
+import { C, F, img, file, Modal, CloseButton } from './kit.jsx';
+
+const SHOTS = [
+  { src: '/editions/oct26/photos/howrah-bridge.webp', caption: 'Howrah Bridge, blue hour', p: 1 },
+  { src: '/editions/oct26/photos/setu-sunset.webp', caption: 'Sun under the bridge', p: 1 },
+  { src: '/editions/oct26/photos/kindness.webp', caption: 'A small kindness', p: 0 },
+  { src: '/editions/oct26/photos/city-dusk.webp', caption: 'City at dusk', p: 1 },
+  { src: '/editions/oct26/photos/pink-sky.webp', caption: 'Pink sky over the city', p: 0 },
+  { src: '/editions/oct26/photos/festive-lights.webp', caption: 'Lights on the drive', p: 1 },
+  { src: '/editions/oct26/photos/blue-skyline.webp', caption: 'Blue skyline', p: 0 },
+  { src: '/editions/oct26/photos/wall-of-notes.webp', caption: 'A wall of notes', p: 1 },
+];
+const TONES = ['kraft', 'cream', 'amber', 'kraft', 'cream', 'kraft', 'amber', 'cream'];
+const WEB = { w: 1100, h: 1060, title: { x: 30, y: 30, w: 540 }, shots: [[620, 10, 230, 4], [870, 70, 210, -4], [300, 380, 360, 2], [40, 400, 220, -5], [700, 380, 360, -2], [80, 730, 230, 3], [360, 720, 350, -3], [780, 720, 230, 5]], latte: [560, 300, 130], leaf: [990, 640, 110] };
+const PHONE = { w: 354, h: 1110, title: { x: 0, y: 0, w: 354 }, shots: [[6, 214, 160, -3], [186, 236, 160, 4], [16, 466, 220, 2], [222, 488, 128, -4], [118, 690, 232, -2], [4, 686, 128, 3], [10, 902, 220, -3], [222, 886, 128, 5]], latte: [250, 168, 90], leaf: [262, 1040, 80] };
+
+// one taped polaroid
+function Snap({ s, at, i, web, onOpen }) {
+  const [x, y, w, r] = at, pad = web ? 10 : 7;
+  return (
+    <button type="button" className="fall-snap" onClick={onOpen} aria-label={`Closer look: ${s.caption}`} style={{ all: "unset", display: "block", cursor: "zoom-in", position: "absolute", left: `${x}px`, top: `${y}px`, width: `${w}px`, boxSizing: "border-box", padding: `${pad}px ${pad}px 0`, background: "#fffef8", rotate: `${r}deg`, boxShadow: "0 10px 24px rgba(61,48,47,.3)", zIndex: "2" }}>
+      <span style={{ display: "block", position: "relative", aspectRatio: s.p ? "3 / 4" : "4 / 3", overflow: "hidden", background: "#d8c7b1" }}>
+        <img src={file(s.src)} alt="" loading="lazy" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+      </span>
+      <span style={{ display: "block", padding: web ? "8px 2px 10px" : "5px 1px 7px", fontFamily: F.hand, fontWeight: "700", fontSize: web ? "21px" : "15px", lineHeight: "1.1", color: C.brown, textAlign: "center" }}>{s.caption}</span>
+      <SketchTape w={web ? 92 : 64} h={web ? 28 : 20} rot={i % 2 ? 7 : -6} tone={TONES[i]} curl={i % 2 ? 'left' : 'right'} style={{ top: web ? "-14px" : "-10px", left: "50%", marginLeft: web ? "-46px" : "-32px" }} />
+    </button>
+  );
+}
+
+// the closer look: one photo at a time, with arrows
+function Closer({ start, onClose }) {
+  const [i, setI] = useState(start), s = SHOTS[i], n = SHOTS.length;
+  const step = (d) => setI((v) => (v + d + n) % n);
+  useEffect(() => {
+    const key = (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); };
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  }, []);
+  const arrow = (d) => (
+    <button type="button" onClick={() => step(d)} aria-label={d > 0 ? 'Next photo' : 'Previous photo'} style={{ all: "unset", cursor: "pointer", width: "46px", height: "46px", borderRadius: "50%", background: d > 0 ? C.amber : "transparent", border: d > 0 ? "none" : `1.5px solid ${C.cream}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={d > 0 ? C.bark : C.cream} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d > 0 ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6'} /></svg>
+    </button>
+  );
+  return (
+    <Modal label={`City Strolls: ${s.caption}`} onClose={onClose} width={680}>
+      <div style={{ position: "relative", background: C.paper, padding: "14px 14px 18px", boxShadow: "0 30px 80px rgba(0,0,0,.6)", rotate: "-1deg", color: C.ink }}>
+        <img key={s.src} className="fall-in" src={file(s.src)} alt={s.caption} style={{ width: "100%", maxHeight: "68vh", objectFit: "contain", display: "block", background: "#efe6d6" }} />
+        <SketchTape w={130} h={36} rot={-3} tone="kraft" style={{ top: "-16px", left: "50%", marginLeft: "-65px" }} />
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "12px 4px 0" }}>
+          <div>
+            <div style={{ fontFamily: F.hand, fontWeight: "700", fontSize: "28px", color: C.rust, lineHeight: "1.1" }}>{s.caption}</div>
+            <div style={{ fontFamily: F.lora, fontStyle: "italic", fontSize: "14px", color: C.brown }}>City Strolls · {i + 1} of {n}</div>
+          </div>
+        </div>
+        <CloseButton onClose={onClose} label="Close photo" style={{ top: "-14px", right: "-12px" }} />
+      </div>
+      <div style={{ display: "flex", justifyContent: "center", gap: "18px", marginTop: "18px" }}>{arrow(-1)}{arrow(1)}</div>
+    </Modal>
+  );
+}
+
+export default function Strolls({ web }) {
+  const [open, setOpen] = useState(-1);
+  const L = web ? WEB : PHONE, t = L.title;
+  return (
+    <section id="strolls" style={{ scrollMarginTop: "var(--nav-h, 0px)", position: "relative", background: C.paper, padding: web ? "60px 0 30px" : "30px 18px 20px", overflow: "hidden" }}>
+      <div style={{ position: "relative", width: `${L.w}px`, height: `${L.h}px`, margin: "0 auto" }}>
+        {/* the title card: grid paper, a torn bottom edge */}
+        <div style={{ position: "absolute", left: `${t.x}px`, top: `${t.y}px`, width: `${t.w}px`, boxSizing: "border-box", padding: web ? "46px 30px 64px" : "26px 18px 40px", backgroundColor: "#fbfbf5", backgroundImage: "repeating-linear-gradient(0deg, rgba(150,150,140,.28) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(150,150,140,.28) 0 1px, transparent 1px 24px), linear-gradient(35deg, transparent 49.7%, rgba(150,150,140,.3) 50%, transparent 50.3%), linear-gradient(-35deg, transparent 49.7%, rgba(150,150,140,.3) 50%, transparent 50.3%)", clipPath: "polygon(0 0, 100% 0, 100% 86%, 94% 92%, 88% 87%, 80% 95%, 72% 88%, 63% 96%, 55% 89%, 46% 97%, 38% 90%, 29% 96%, 20% 88%, 11% 95%, 0 89%)", textAlign: "center", color: C.rust }}>
+          <div style={{ display: "inline-block", border: `2px solid ${C.rust}`, borderRadius: "50%", padding: web ? "4px 30px" : "2px 20px", fontFamily: F.play, fontWeight: "700", fontSize: web ? "30px" : "20px", rotate: "-3deg" }}>Kolkata</div>
+          <h2 style={{ margin: web ? "14px 0 0" : "8px 0 0", fontFamily: F.play, fontWeight: "500", fontSize: web ? "66px" : "40px", lineHeight: "1", letterSpacing: "-1px", textTransform: "uppercase" }}>City Strolls</h2>
+          <div style={{ fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: web ? "50px" : "32px", lineHeight: "1.05" }}>in autumn</div>
+        </div>
+        <img src={img('sticker-latte.png')} alt="" aria-hidden="true" style={{ position: "absolute", left: `${L.latte[0]}px`, top: `${L.latte[1]}px`, width: `${L.latte[2]}px`, rotate: "-8deg", zIndex: "3", filter: "drop-shadow(0 8px 10px rgba(0,0,0,.25))" }} />
+        <img src={img('sticker-leaf.png')} alt="" aria-hidden="true" style={{ position: "absolute", left: `${L.leaf[0]}px`, top: `${L.leaf[1]}px`, width: `${L.leaf[2]}px`, rotate: "18deg", zIndex: "3", filter: "drop-shadow(0 8px 10px rgba(0,0,0,.25))" }} />
+        {SHOTS.map((s, i) => <Snap key={s.src} s={s} at={L.shots[i]} i={i} web={web} onOpen={() => setOpen(i)} />)}
+      </div>
+      <p style={{ margin: "0", padding: "10px 18px 22px", textAlign: "center", fontFamily: F.hand, fontSize: "22px", color: C.brown }}>tap a photo for a closer look</p>
+      {open >= 0 && <Closer start={open} onClose={() => setOpen(-1)} />}
+    </section>
+  );
+}
