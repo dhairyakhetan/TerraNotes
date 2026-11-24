@@ -8,26 +8,26 @@
 export const LOOK = {
   colors: {
     // the palette (CLAUDE.md)
-    page: '#F6EDDC', // the page: oatmeal paper
+    page: '#F3E7DB', // the page: oatmeal paper (the design's cream)
     outside: '#E8D6B8', // around the page: kraft; quiet fills
-    card: '#FFFAF1', // cards; text on ink
-    cream: '#F6E7CC', // soft cream cards
-    ink: '#3B2418', // borders, text, hard shadows, dark fills: espresso
-    text: '#4A3226', // body text
-    hand: '#A8431A', // handwriting: burnt orange (5:1 on the page)
-    string: '#8C6A4F', // the strings things hang from: twine
-    dek: '#6B4A36', // deks (the line under a title)
+    card: '#FFFFF8', // cards; text on ink
+    cream: '#F3E7DB', // soft cream cards
+    ink: '#3D302F', // borders, text, hard shadows, dark fills: espresso
+    text: '#3D302F', // body text
+    hand: '#764B3D', // handwriting: the design's brown
+    string: '#8A4A24', // the strings things hang from: twine
+    dek: '#764B3D', // deks (the line under a title)
     wire: '#C49A6C', // the menu's wire; quiet handwritten notes
-    yellow: '#E3A23B', // harvest mustard: featured, primary buttons' shadow
-    red: '#B5432A', // rust
+    yellow: '#F2A516', // harvest amber: featured, primary buttons' shadow
+    red: '#860606', // deep red
     blue: '#4F6D7A', // dusty slate blue
     green: '#6B7F3A', // olive
     purple: '#7A4E6B', // plum
     pink: '#D98B6C', // terracotta blush
     mint: '#9DAE7E', // sage
     // the photo wall
-    wall: '#2E3B2C', // its panel: deep forest green
-    amber: '#E3A23B', // its prints' shadows and tagline: mustard
+    wall: '#241810', // its panel: dark soil
+    amber: '#F2A516', // its prints' shadows and tagline: amber
     wallInk: '#FFF6E6', // "[photo]" on an empty print
     mutedDark: '#CBBDA4', // its strings; small print on dark panels (photo viewer, phone menu)
     peg: '#C89A63', // wooden pegs
@@ -56,12 +56,12 @@ export const LOOK = {
   },
   // font stacks (self-hosted: src/styles/fontfaces.css)
   fonts: {
-    head: "'Fraunces Black', 'Archivo Black', Georgia, serif", // headings, titles, big numbers (always uppercase): a soft black serif
+    head: "'Playfair Display', Georgia, serif", // headings, titles, big numbers (always uppercase)
     mono: "'Space Mono', monospace", // labels, meta lines, buttons (uppercase, letter-spaced)
     hand: "'Caveat', cursive", // handwritten notes, deks, captions
-    serif: "'Instrument Serif', Georgia, serif", // "Photo wall", "TerraNotes", the intro headline
+    serif: "'Playfair Display', Georgia, serif", // "Photo wall", "TerraNotes", the intro headline
     body: "'Figtree', system-ui, sans-serif", // UI body text
-    read: "'Newsreader', Georgia, serif", // article paragraphs
+    read: "'Lora', Georgia, serif", // article paragraphs
     script: "'Pinyon Script', 'Snell Roundhand', cursive", // a neat copperplate script (not used this month)
   },
   fontsCss: '',
