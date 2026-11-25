@@ -13,7 +13,7 @@ import { gamesOf, homeOf } from '../../lib/routes.js';
 import { LATEST, editionById } from '../../data/editions.js';
 import { gameLink, gameOf, gamesFor } from '../../data/games.js';
 import Fling from './Fling.jsx';
-import { GAME_SKIN } from '../../editions/pages.js';
+import { GAME_SKIN, GAMES_DECOR } from '../../editions/pages.js';
 
 // Buddy's games popup (mounted once in App.jsx; opened by openGames() in lib/buddyState.js, event 'aq-games').
 // Two tabs, each a <canvas> game drawn every frame with requestAnimationFrame (only while the popup is open):
@@ -283,6 +283,7 @@ const ORDER = ['snake', 'float', 'fling']; // the tabs, left to right
 export default function BuddyGames({ first = null }) {
   const [game, setGame] = useState(first);
   const [shown, leaving] = usePresence(game, 220);
+  const Decor = GAMES_DECOR[useEdition().id]; // the edition's own touch behind the card (src/editions/pages.js)
   const eid = useEdition().id, NAMES = Object.fromEntries(gamesFor(eid).map((x) => [x.id, x])); // the edition's names for them
   useEffect(() => { if (game) track('Game opened', { game }); }, [game]);
   // the address follows the popup over a home page: its edition's /games/<id> while a game is open (a link straight to
@@ -354,6 +355,7 @@ export default function BuddyGames({ first = null }) {
   );
   return (
     <div className={leaving ? 'fade-out' : 'fade-in'} onClick={(e) => { if (e.target === e.currentTarget) setGame(null); }} style={{ position: "fixed", inset: "0", zIndex: "900", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(17,17,17,.55)", padding: "12px" }}>
+      {Decor && <Decor />}
       <div ref={card} role="dialog" aria-label="Buddy's games" style={{ position: "relative", boxSizing: "border-box", background: "var(--cream)", border: "2px solid var(--ink)", boxShadow: "8px 8px 0 var(--purple)", padding: small ? "14px" : "20px", transform: "rotate(-0.6deg)", maxHeight: "calc(100dvh - 24px)", overflowY: "auto" }}>
         <div className="no-cascade" style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
           {tab('snake', NAMES.snake.name)}{tab('float', NAMES.float.name)}{tab('fling', NAMES.fling.name)}

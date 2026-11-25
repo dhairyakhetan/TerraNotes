@@ -12,6 +12,8 @@ import { OCT_GAMES } from './oct26/festive/games.js';
 import nov26Css from './nov26/look.css?inline';
 import nov26FallCss from './nov26/fall.css?inline';
 import Nov26Home from './nov26/FallHome.jsx';
+import { WebFallArticle as Nov26WebArticle, PhoneFallArticle as Nov26PhoneArticle } from './nov26/Article.jsx';
+import { GamesLeaves as Nov26GamesLeaves } from './nov26/Leaves.jsx';
 import Nov26Decor from './nov26/Decor.jsx';
 
 // Pages an edition draws its own way, for a month that wants more than a new look.js: its own home page and/or article
@@ -22,7 +24,9 @@ import Nov26Decor from './nov26/Decor.jsx';
 //   import Oct26WebHome from './oct26/WebHome.jsx';
 //   export const OWN_PAGES = { oct26: { home: { web: Oct26WebHome } } };
 // keys: edition id → { home: { web, phone }, article: { web, phone } }
-export const OWN_PAGES = { nov26: { home: { web: Nov26Home, phone: Nov26Home } } }; // November's fall home page draws both layouts itself (nov26/FallHome.jsx)
+// November: its fall home page draws both layouts itself (nov26/FallHome.jsx); its article pages are the shared ones with
+// falling leaves (nov26/Article.jsx)
+export const OWN_PAGES = { nov26: { home: { web: Nov26Home, phone: Nov26Home }, article: { web: Nov26WebArticle, phone: Nov26PhoneArticle } } };
 
 // An edition's own decorations, beyond its look.js colours and fonts:
 // - EDITION_CSS: its look.css (scoped to [data-edition="<id>"]), put on the page while one of its pages shows (App.jsx)
@@ -44,6 +48,9 @@ export const WORDS_ART = { oct26: { Cloud: Oct26Smoke, marks: Oct26Marks } };
 // - GAME_SKIN: Buddy's games drawn the edition's way, same rules (shared/buddy/BuddyGames.jsx, Fling.jsx; its names in
 //   data/games.js): October's Durga Maa chase (snake) and bow and arrow (fling), oct26/festive/games.js
 export const GAME_SKIN = { oct26: OCT_GAMES };
+// - GAMES_DECOR: drawn in the games popup's backdrop, behind its card (shared/buddy/BuddyGames.jsx; no props), e.g.
+//   November's falling leaves
+export const GAMES_DECOR = { nov26: Nov26GamesLeaves };
 // - RULED / TEAM_FIT: for an edition whose pages are ruled paper: its ruling ({ web, phone }: { start, gap, margin }),
 //   which the home pages write on (lib/ruled.js useRuledPage: every [data-ruled] element), and its "Meet the team"
 //   text laid out on it (overrides for shared/TeamSection.jsx's tables; the section sets its own blocks' baselines)

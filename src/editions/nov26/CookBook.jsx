@@ -2,7 +2,7 @@
 // its pages. Drawn in CSS 3D (no WebGL, so the recipes stay real text): leather boards, page stacks whose edges thicken
 // on the side the pages pile up, a shadow down the spine, a ribbon bookmark, and paper leaves that swing over the spine
 // with a slight bend and their own shading. The reader can't move the book; the arrows (or a tap on the left / right
-// page) turn it. Web: an open two-page spread. Phone: one page at a time, the turned page swinging away to the left.
+// page), and on phones a swipe. Web: an open two-page spread. Phone: one page at a time, the turned page swinging away to the left.
 // PAGES: the book's pages in order (a recipe is its title + ingredients page and its method page). Its photo spots are
 // placeholders until their photos are in (src on the Slot).
 import { useEffect, useRef, useState } from 'react';
@@ -89,7 +89,10 @@ export default function CookBook({ web }) {
   const n = PAGES.length, spread = web;
   const L = spread ? (n - 2) / 2 : n - 1; // leaves that turn
   const [turned, setTurned] = useState(0), [moving, setMoving] = useState(-1);
-  const timer = useRef(0);
+  const timer = useRef(0), touch = useRef(null);
+  // a swipe across the book turns it (left: on, right: back)
+  const onTouchStart = (e) => { touch.current = e.touches[0].clientX; };
+  const onTouchEnd = (e) => { const dx = e.changedTouches[0].clientX - (touch.current ?? e.changedTouches[0].clientX); touch.current = null; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); };
   useEffect(() => () => clearTimeout(timer.current), []);
   const turn = (d) => {
     const next = turned + d;
@@ -115,7 +118,7 @@ export default function CookBook({ web }) {
       <div style={{ width: `${W}px`, display: "flex", justifyContent: "space-between", fontFamily: F.ui, fontSize: "12px", color: C.cream }}><span>Aquaterra</span><span>Autumn Edition</span></div>
       {/* the stage: the book lies back a little, never moves, and stays centred */}
       <div style={{ perspective: "2200px", perspectiveOrigin: "50% 30%" }}>
-        <div role="group" aria-roledescription="book" aria-label={`Cooking Journal, pages ${label}`} style={{ position: "relative", width: `${W}px`, height: `${PH}px`, transform: "rotateX(14deg)", transformOrigin: "50% 100%", perspective: "2600px" }}>
+        <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} role="group" aria-roledescription="book" aria-label={`Cooking Journal, pages ${label}`} style={{ position: "relative", width: `${W}px`, height: `${PH}px`, transform: "rotateX(14deg)", transformOrigin: "50% 100%", perspective: "2600px" }}>
           {/* the boards and their shadow on the table */}
           <div aria-hidden="true" style={{ position: "absolute", inset: "-12px -14px -16px -14px", borderRadius: "8px", background: "linear-gradient(160deg, #7a4a2a, #4f2e19 60%, #3f2414)", boxShadow: "0 40px 60px rgba(0,0,0,.55), 0 10px 16px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,220,170,.12)" }} />
           {spread && <div aria-hidden="true" style={{ position: "absolute", left: `${PW - 10}px`, top: "-14px", bottom: "-18px", width: "20px", background: "linear-gradient(to right, #3f2414, #6b4026 50%, #3f2414)", borderRadius: "3px" }} />}

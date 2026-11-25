@@ -2,14 +2,15 @@
 // ones its photo walls show, public/editions/<id>/photos/): a grid-paper title card ("Kolkata · City Strolls · in
 // autumn"), taped polaroids scattered round it, the design's coffee and leaf stickers. Tap a photo for a closer look:
 // the pop-up steps through all of them (arrows, or the keys ← →).
-// SHOTS: which photos, in order. p = portrait. WEB / PHONE: where each sits in the collage (x, y, w in px; r = tilt).
+// SHOTS: which photos, in order. p = portrait. place: where it was taken, shown in the closer look; only where it's known
+// for certain (a landmark you can see in the photo), never guessed. WEB / PHONE: where each sits in the collage (x, y, w in px; r = tilt).
 import { useEffect, useState } from 'react';
 import SketchTape from './SketchTape.jsx';
 import { C, F, img, file, Modal, CloseButton } from './kit.jsx';
 
 const SHOTS = [
-  { src: '/editions/oct26/photos/howrah-bridge.webp', caption: 'Howrah Bridge, blue hour', p: 1 },
-  { src: '/editions/oct26/photos/setu-sunset.webp', caption: 'Sun under the bridge', p: 1 },
+  { src: '/editions/oct26/photos/howrah-bridge.webp', caption: 'Howrah Bridge, blue hour', p: 1, place: 'Howrah Bridge (Rabindra Setu), over the Hooghly, Kolkata, West Bengal' },
+  { src: '/editions/oct26/photos/setu-sunset.webp', caption: 'Sun under the bridge', p: 1, place: 'Vidyasagar Setu, over the Hooghly, Kolkata, West Bengal' },
   { src: '/editions/oct26/photos/kindness.webp', caption: 'A small kindness', p: 0 },
   { src: '/editions/oct26/photos/city-dusk.webp', caption: 'City at dusk', p: 1 },
   { src: '/editions/oct26/photos/pink-sky.webp', caption: 'Pink sky over the city', p: 0 },
@@ -17,6 +18,7 @@ const SHOTS = [
   { src: '/editions/oct26/photos/blue-skyline.webp', caption: 'Blue skyline', p: 0 },
   { src: '/editions/oct26/photos/wall-of-notes.webp', caption: 'A wall of notes', p: 1 },
 ];
+const FLOATS = ['fall-float', 'fall-float-b', 'fall-float-c'];
 const TONES = ['kraft', 'cream', 'amber', 'kraft', 'cream', 'kraft', 'amber', 'cream'];
 const WEB = { w: 1100, h: 1060, title: { x: 30, y: 30, w: 540 }, shots: [[620, 10, 230, 4], [870, 70, 210, -4], [300, 380, 360, 2], [40, 400, 220, -5], [700, 380, 360, -2], [80, 730, 230, 3], [360, 720, 350, -3], [780, 720, 230, 5]], latte: [560, 300, 130], leaf: [990, 640, 110] };
 const PHONE = { w: 354, h: 1110, title: { x: 0, y: 0, w: 354 }, shots: [[6, 214, 160, -3], [186, 236, 160, 4], [16, 466, 220, 2], [222, 488, 128, -4], [118, 690, 232, -2], [4, 686, 128, 3], [10, 902, 220, -3], [222, 886, 128, 5]], latte: [250, 168, 90], leaf: [262, 1040, 80] };
@@ -25,7 +27,7 @@ const PHONE = { w: 354, h: 1110, title: { x: 0, y: 0, w: 354 }, shots: [[6, 214,
 function Snap({ s, at, i, web, onOpen }) {
   const [x, y, w, r] = at, pad = web ? 10 : 7;
   return (
-    <button type="button" className="fall-snap" onClick={onOpen} aria-label={`Closer look: ${s.caption}`} style={{ all: "unset", display: "block", cursor: "zoom-in", position: "absolute", left: `${x}px`, top: `${y}px`, width: `${w}px`, boxSizing: "border-box", padding: `${pad}px ${pad}px 0`, background: "#fffef8", rotate: `${r}deg`, boxShadow: "0 10px 24px rgba(61,48,47,.3)", zIndex: "2" }}>
+    <button type="button" className={`fall-snap ${FLOATS[i % 3]} dz`} onClick={onOpen} aria-label={`Closer look: ${s.caption}`} style={{ all: "unset", display: "block", cursor: "zoom-in", position: "absolute", left: `${x}px`, top: `${y}px`, width: `${w}px`, boxSizing: "border-box", padding: `${pad}px ${pad}px 0`, background: "#fffef8", rotate: `${r}deg`, boxShadow: "0 10px 24px rgba(61,48,47,.3)", zIndex: "2" }}>
       <span style={{ display: "block", position: "relative", aspectRatio: s.p ? "3 / 4" : "4 / 3", overflow: "hidden", background: "#d8c7b1" }}>
         <img src={file(s.src)} alt="" loading="lazy" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
       </span>
@@ -57,7 +59,11 @@ function Closer({ start, onClose }) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "12px 4px 0" }}>
           <div>
             <div style={{ fontFamily: F.hand, fontWeight: "700", fontSize: "28px", color: C.rust, lineHeight: "1.1" }}>{s.caption}</div>
-            <div style={{ fontFamily: F.lora, fontStyle: "italic", fontSize: "14px", color: C.brown }}>City Strolls · {i + 1} of {n}</div>
+            {s.place && <div style={{ display: "flex", alignItems: "flex-start", gap: "6px", marginTop: "4px", fontFamily: F.lora, fontSize: "14px", lineHeight: "1.4", color: C.ink }}>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style={{ flexShrink: "0", marginTop: "3px", fill: "none", stroke: C.rust, strokeWidth: "2.2" }}><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              <span><span className="sr-only">Location: </span>{s.place}</span>
+            </div>}
+            <div style={{ fontFamily: F.lora, fontStyle: "italic", fontSize: "14px", color: C.brown, marginTop: "2px" }}>City Strolls · {i + 1} of {n}</div>
           </div>
         </div>
         <CloseButton onClose={onClose} label="Close photo" style={{ top: "-14px", right: "-12px" }} />

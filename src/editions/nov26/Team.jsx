@@ -4,12 +4,14 @@
 // what they made, bio, Instagram).
 // LEAVES: the four teams (key: the team in team.js), each leaf's photo, tilt and spot (WEB / PHONE: x, y, size in px).
 // LEADS: who leads which team (a tape on their polaroid and profile).
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { calm } from '../../lib/motion.js';
 import SketchTape from './SketchTape.jsx';
 import { C, F, img, file, Slot, Tape, Modal, CloseButton } from './kit.jsx';
 import { teamsOf, instagramUrl } from '../../lib/format.js';
 
 export const LEADS = { 'Diya Choudhury': 'Head of Design', 'Dhairya Khetan': 'Head of Tech', 'Dhwani Sethia': 'Head of Instagram' };
+// each team's polaroids arrive their own way (fall.css .fall-reveal-<key>), one after another
 const LEAVES = [
   { key: 'design', name: 'Design', src: file('/editions/oct26/photos/sun-through-leaves.webp'), tint: "sepia(.85) saturate(2.4) hue-rotate(-18deg) contrast(1.15) brightness(.72)", r: 12, tr: -18 },
   { key: 'tech', name: 'Tech', src: img('leaf-pile.jpg'), tint: "saturate(1.1)", r: -20, tr: 32 },
@@ -72,19 +74,23 @@ export function Profile({ m, teams, onClose }) {
 }
 
 // a member's polaroid: a button that opens their profile
-function Card({ m, j, onOpen }) {
+function Card({ m, j, team, onOpen }) {
   return (
+    <span className={`fall-reveal fall-reveal-${team}`} style={{ display: "block", justifySelf: "center", width: "100%", maxWidth: "230px", animationDelay: `${j * 90}ms` }}>
     <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "9px 9px 10px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
       <SketchTape w={78} h={24} rot={j % 2 ? 6 : -5} tone={TAPES[j % 4]} curl={j % 2 ? 'left' : 'right'} style={{ top: "-12px", left: LEADS[m.name] ? "68%" : "50%", marginLeft: "-39px" }} />
       {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
       <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
       <span style={{ display: "block", paddingTop: "9px", textAlign: "center", fontFamily: F.fell, fontSize: "16px", color: C.brown, lineHeight: "1.2" }}>{m.name}</span>
     </button>
+    </span>
   );
 }
 
 export default function Team({ web, members, teams, onOpen }) {
   const [team, setTeam] = useState(-1);
+  const panel = useRef(null);
+  useEffect(() => { if (team >= 0) panel.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' }); }, [team]); // bring the team into view
   const L = web ? WEB : PHONE;
   const cur = team >= 0 ? LEAVES[team] : null;
   const crew = cur ? members.filter((m) => teamsOf(m).includes(cur.key)).sort((a, b) => (LEADS[b.name] ? 1 : 0) - (LEADS[a.name] ? 1 : 0)) : [];
@@ -100,14 +106,14 @@ export default function Team({ web, members, teams, onOpen }) {
         <p style={{ margin: "0", textAlign: "center", fontFamily: F.hand, fontSize: "22px", color: C.brown }}>tap a leaf to meet a team</p>
       </section>
       {cur && (
-        <section aria-live="polite" aria-label={`${cur.name} team`} style={{ background: "#241810", padding: "36px 18px 50px" }}>
+        <section key={cur.key} ref={panel} aria-live="polite" aria-label={`${cur.name} team`} className="fall-in" style={{ background: "#241810", backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 20%, rgba(242,165,22,.12), rgba(242,165,22,0) 70%)", padding: "36px 18px 50px" }}>
           <div style={{ maxWidth: "1040px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "26px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
               <h3 style={{ margin: "0", fontFamily: F.play, fontWeight: "500", fontSize: "44px", color: "#f2f1eb", textTransform: "none", letterSpacing: "0" }}>{cur.name}</h3>
               <button type="button" onClick={() => setTeam(-1)} style={{ all: "unset", cursor: "pointer", minHeight: "44px", padding: "0 16px", border: `1.5px solid ${C.sand}`, borderRadius: "999px", display: "flex", alignItems: "center", fontFamily: F.ui, fontSize: "13px", color: C.sand }}>Close</button>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "34px 24px", paddingTop: "10px" }}>
-              {crew.map((m, j) => <Card key={m.name} m={m} j={j} onOpen={() => onOpen(m)} />)}
+              {crew.map((m, j) => <Card key={m.name} m={m} j={j} team={cur.key} onOpen={() => onOpen(m)} />)}
             </div>
           </div>
         </section>
