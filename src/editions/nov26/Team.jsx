@@ -13,14 +13,15 @@ import { Crown, Badge } from '../../shared/TeamSection.jsx';
 
 export const LEADS = { 'Diya Choudhury': 'Head of Design', 'Dhairya Khetan': 'Head of Tech', 'Dhwani Sethia': 'Head of Instagram' };
 // each team's polaroids arrive their own way (fall.css .fall-reveal-<key>), one after another
+// alternating: tilted left, right, left, right, and stepping high, low, high, low across the section (two columns on phones)
 const LEAVES = [
-  { key: 'design', name: 'Design', src: img('leaves-1.webp'), r: 12, tr: -4 },
-  { key: 'tech', name: 'Tech', src: img('leaves-2.webp'), r: -20, tr: 4 },
-  { key: 'insta', name: 'Instagram', src: img('leaves-3.webp'), r: -8, tr: -3 },
-  { key: 'writing', name: 'Writing', src: img('leaves-4.webp'), r: 10, tr: 3 },
+  { key: 'design', name: 'Design', src: img('leaves-1.webp'), r: -12 },
+  { key: 'tech', name: 'Tech', src: img('leaves-2.webp'), r: 12 },
+  { key: 'insta', name: 'Instagram', src: img('leaves-3.webp'), r: -12 },
+  { key: 'writing', name: 'Writing', src: img('leaves-4.webp'), r: 12 },
 ];
-const WEB = { w: 1060, h: 640, meet: [40, 10, 92], team: [740, 518, 96], at: [[600, -20, 320], [60, 150, 290], [330, 320, 280], [700, 250, 280]], name: 44 };
-const PHONE = { w: 354, h: 470, meet: [4, 6, 44], team: [186, 402, 56], at: [[158, 10, 180], [-6, 118, 172], [26, 290, 170], [178, 218, 166]], name: 26 };
+const WEB = { w: 1060, h: 700, meet: [40, 10, 92], team: [744, 584, 96], at: [[40, 160, 250], [290, 300, 250], [540, 160, 250], [790, 300, 250]] };
+const PHONE = { w: 354, h: 584, meet: [4, 6, 44], team: [188, 512, 56], at: [[8, 72, 164], [182, 152, 164], [8, 264, 164], [182, 344, 164]] };
 // crown: true in team.js → the site's crown on their photo in the profile card only (top right: a lead's tape has the top
 // left), mirrored to tilt in; their badge, too, shows only in the profile card
 const CrownOn = () => <span aria-hidden="true" style={{ position: "absolute", top: "6px", right: "34px", zIndex: "7", transform: "scaleX(-1)" }}><Crown /></span>;
@@ -33,25 +34,30 @@ const HALF = [[50, 2], [53, 10], [57, 7], [57, 17], [62, 13], [60, 25], [64, 23]
 const LEAF = `M${[...HALF, ...HALF.slice(1).reverse().map(([x, y]) => [100 - x, y])].map(([x, y]) => `${x} ${y}`).join(' L')} Z`;
 const STEM = 'M49 66 Q54 82 64 97 L68 95.5 Q58 81 53 66 Z';
 
-function MapleLeaf({ leaf, at, size, pressed, onPick }) {
+// one leaf: the photo cut to its shape, and the team's name pressed into it: it lies across the leaf, tilts with it and
+// bends a little with its surface (a text path), cream with a dark edge, over a slightly darker centre so it reads
+function MapleLeaf({ leaf, at, pressed, onPick }) {
   const id = useId().replace(/:/g, '');
+  const fs = Math.min(17, 66 / (leaf.name.length * 0.52)); // long names get smaller to stay inside the leaf
   return (
     <button type="button" className="fall-leafbtn" onClick={onPick} aria-pressed={pressed} aria-label={`Show the ${leaf.name} team`} style={{ all: "unset", cursor: "pointer", position: "absolute", left: `${at[0]}px`, top: `${at[1]}px`, width: `${at[2]}px`, height: `${at[2]}px`, rotate: `${leaf.r}deg`, zIndex: "2" }}>
       <svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style={{ display: "block", overflow: "visible" }}>
-        <defs><clipPath id={`${id}m`}><path d={LEAF} /><path d={STEM} /></clipPath></defs>
         <defs>
-          <radialGradient id={`${id}d`} cx="50%" cy="46%" r="42%"><stop offset="0" stopColor="#1a0e06" stopOpacity=".62" /><stop offset=".7" stopColor="#1a0e06" stopOpacity=".28" /><stop offset="1" stopColor="#1a0e06" stopOpacity="0" /></radialGradient>
+          <clipPath id={`${id}m`}><path d={LEAF} /><path d={STEM} /></clipPath>
+          <radialGradient id={`${id}d`} cx="50%" cy="46%" r="40%"><stop offset="0" stopColor="#1a0e06" stopOpacity=".5" /><stop offset=".7" stopColor="#1a0e06" stopOpacity=".2" /><stop offset="1" stopColor="#1a0e06" stopOpacity="0" /></radialGradient>
+          <path id={`${id}t`} d="M14 51 Q50 43 86 51" />
+          <filter id={`${id}s`} x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy=".6" stdDeviation=".7" floodColor="#1a0e06" floodOpacity=".8" /></filter>
         </defs>
         <g clipPath={`url(#${id}m)`}>
           <rect width="100" height="100" style={{ fill: C.brown }} />
           <image href={leaf.src} width="100" height="100" preserveAspectRatio="xMidYMid slice" />
-          {/* a darker centre under the name, so it reads on any part of the photo */}
           <rect width="100" height="100" style={{ fill: `url(#${id}d)` }} />
         </g>
         <path d={LEAF} style={{ fill: "none", stroke: "rgba(40,20,8,.55)", strokeWidth: ".8", strokeLinejoin: "round" }} />
+        <text filter={`url(#${id}s)`} style={{ fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: `${fs}px`, fill: "#fff6e6", stroke: "rgba(26,14,6,.7)", strokeWidth: ".5", paintOrder: "stroke", letterSpacing: ".2px" }}>
+          <textPath href={`#${id}t`} startOffset="50%" textAnchor="middle">{leaf.name}</textPath>
+        </text>
       </svg>
-      {/* the team's name: upright (the leaf's tilt undone, a little lean of its own), cream on the dark centre, with a dark edge */}
-      <span style={{ position: "absolute", left: "8%", right: "8%", top: "50%", translate: "0 -62%", textAlign: "center", fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: `${size}px`, lineHeight: "1", color: "#fff6e6", rotate: `${leaf.tr - leaf.r}deg`, textShadow: "0 0 2px #1a0e06, 0 1px 2px #1a0e06, 0 2px 10px rgba(26,14,6,.85)", WebkitTextStroke: "0.5px rgba(26,14,6,.6)", pointerEvents: "none", whiteSpace: "nowrap" }}>{leaf.name}</span>
     </button>
   );
 }
@@ -112,7 +118,7 @@ export default function Team({ web, members, teams, onOpen }) {
         <h2 style={{ margin: "0 0 8px", textAlign: "center", fontFamily: F.play, fontWeight: "400", fontSize: web ? "52px" : "28px", lineHeight: "1.1", color: "#2f2a28", textTransform: "none", letterSpacing: "0", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Quick, Before Fall Leaves!</h2>
         <div style={{ position: "relative", width: `${L.w}px`, height: `${L.h}px`, margin: "0 auto" }}>
           <div aria-hidden="true" style={{ position: "absolute", left: `${L.meet[0]}px`, top: `${L.meet[1]}px`, fontFamily: F.play, fontSize: `${L.meet[2]}px`, lineHeight: "1", color: "#2f2a28", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Meet the</div>
-          {LEAVES.map((l, i) => <MapleLeaf key={l.key} leaf={l} at={L.at[i]} size={L.name} pressed={team === i} onPick={() => setTeam(team === i ? -1 : i)} />)}
+          {LEAVES.map((l, i) => <MapleLeaf key={l.key} leaf={l} at={L.at[i]} pressed={team === i} onPick={() => setTeam(team === i ? -1 : i)} />)}
           <div aria-hidden="true" style={{ position: "absolute", left: `${L.team[0]}px`, top: `${L.team[1]}px`, fontFamily: F.play, fontSize: `${L.team[2]}px`, lineHeight: "1", color: "#2f2a28", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Team!</div>
         </div>
         <p style={{ margin: "0", textAlign: "center", fontFamily: F.hand, fontSize: "22px", color: C.brown }}>tap a leaf to meet a team</p>
