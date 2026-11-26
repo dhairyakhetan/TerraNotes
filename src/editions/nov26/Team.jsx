@@ -21,8 +21,9 @@ const LEAVES = [
 ];
 const WEB = { w: 1100, h: 860, meet: [40, 40, 110], team: [720, 700, 130], at: [[560, -10, 400], [30, 230, 360], [270, 470, 360], [700, 370, 350]], name: 50 };
 const PHONE = { w: 354, h: 600, meet: [4, 10, 50], team: [178, 520, 64], at: [[150, 20, 210], [-10, 160, 200], [10, 360, 200], [170, 290, 190]], name: 30 };
-// crown: true in team.js → the site's crown on their photo, top right (a lead's tape has the top left), mirrored to tilt in
-const CrownOn = ({ small }) => <span aria-hidden="true" style={{ position: "absolute", top: small ? "4px" : "6px", right: small ? "30px" : "34px", zIndex: "7", transform: `scaleX(-1)${small ? ' scale(.8)' : ''}` }}><Crown /></span>;
+// crown: true in team.js → the site's crown on their photo in the profile card only (top right: a lead's tape has the top
+// left), mirrored to tilt in; their badge, too, shows only in the profile card
+const CrownOn = () => <span aria-hidden="true" style={{ position: "absolute", top: "6px", right: "34px", zIndex: "7", transform: "scaleX(-1)" }}><Crown /></span>;
 const TILTS = [-4, 3, -2, 5, -5, 2, -3];
 const TAPES = ['kraft', 'cream', 'amber', 'kraft'];
 const FLOATS = ['fall-float', 'fall-float-b', 'fall-float-c'];
@@ -87,8 +88,6 @@ function Card({ m, j, team, onOpen }) {
       {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
       <span style={{ display: "block", position: "relative" }}>
         <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
-        {m.crown && <CrownOn small />}
-        {m.badge && <img src={m.badge.img} alt="" title={m.badge.text} width="24" height="24" style={{ position: "absolute", right: "6px", bottom: "6px", width: "24px", height: "auto", filter: "drop-shadow(0 2px 3px rgba(0,0,0,.4))" }} />}
       </span>
       <span style={{ display: "block", paddingTop: "9px", textAlign: "center", fontFamily: F.fell, fontSize: "16px", color: C.brown, lineHeight: "1.2" }}>{m.name}</span>
     </button>
