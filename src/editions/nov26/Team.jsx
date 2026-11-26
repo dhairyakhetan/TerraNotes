@@ -7,7 +7,7 @@
 // LEADS: who leads which team (a tape on their polaroid and profile).
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { portalRoot } from '../../lib/dom.js';
+import { portalRoot, flag } from '../../lib/dom.js';
 import { calm } from '../../lib/motion.js';
 import { C, F, img, Slot, Tape, Modal, CloseButton } from './kit.jsx';
 import { teamsOf, instagramUrl } from '../../lib/format.js';
@@ -107,19 +107,21 @@ function TeamBox({ leaf, crew, from, web, profileOpen, onOpen, onClose }) {
     return { move: `translate(${r.left + r.width / 2 - (e.left + e.width / 2)}px, ${r.top + r.height / 2 - (e.top + e.height / 2)}px) rotate(${leaf.r}deg)`, leafShape, boxShape };
   };
   const run = (forward, done) => {
-    const { move, leafShape, boxShape } = start(), ease = forward ? EASE : 'cubic-bezier(.5,0,.75,0)', ms = forward ? 680 : 460;
+    const { move, leafShape, boxShape } = start(), ease = forward ? 'cubic-bezier(.16,1,.3,1)' : 'cubic-bezier(.55,0,.8,.3)', ms = forward ? 440 : 300;
     const k = (a, b) => (forward ? [a, b] : [b, a]);
-    box.current.animate(k({ transform: move, clipPath: leafShape, boxShadow: '0 0 0 rgba(0,0,0,0)' }, { transform: 'none', clipPath: boxShape, boxShadow: '0 30px 80px rgba(0,0,0,.6)' }), { duration: ms, easing: ease, fill: 'forwards' }).onfinish = done;
+    box.current.animate(k({ transform: move, clipPath: leafShape }, { transform: 'none', clipPath: boxShape }), { duration: ms, easing: ease, fill: 'forwards' }).onfinish = done;
     // the photo keeps the leaf's scale at the start (the leaf showed it at its own size), so its texture grows with the box
     const { sw } = start.last, e = box.current.getBoundingClientRect(), z = Math.max(0.05, sw / Math.max(e.width, e.height));
     photo.current.animate(k({ opacity: 1, transform: `scale(${z})` }, { opacity: 0.35, transform: 'scale(1)' }), { duration: ms, easing: ease, fill: 'forwards' });
     shade.current.animate(k({ opacity: 0 }, { opacity: 1 }), { duration: ms, easing: ease, fill: 'forwards' });
     back.current.animate(k({ opacity: 0 }, { opacity: 1 }), { duration: forward ? 360 : ms, easing: 'ease-out', fill: 'forwards' });
-    inner.current.animate(forward ? [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
+    inner.current.animate(forward ? [{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0, offset: 0.25 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
+    box.current.style.boxShadow = 'none'; // shadow back once it has landed (open), gone while it shrinks (close)
   };
+  useEffect(() => { flag('tnTeambox', '1'); return () => flag('tnTeambox', null); }, []); // the window's leaves rest while it's open
   useLayoutEffect(() => {
     shut.current?.focus({ preventScroll: true });
-    if (!calm()) run(true, () => { box.current.getAnimations().forEach((a) => { a.commitStyles?.(); a.cancel(); }); box.current.style.clipPath = 'none'; });
+    if (!calm()) run(true, () => { box.current.getAnimations().forEach((a) => { a.commitStyles?.(); a.cancel(); }); box.current.style.clipPath = 'none'; box.current.style.boxShadow = '0 30px 80px rgba(0,0,0,.6)'; });
   }, []);
   const close = () => {
     if (closing.current) return;
@@ -136,7 +138,7 @@ function TeamBox({ leaf, crew, from, web, profileOpen, onOpen, onClose }) {
   return createPortal(
     <div className="fall" role="dialog" aria-modal="true" aria-label={`The ${leaf.name} team`} style={{ position: "fixed", inset: "0", zIndex: "250", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px 16px", boxSizing: "border-box" }}>
       <div ref={back} onClick={close} style={{ position: "absolute", inset: "0", background: "rgba(20,12,6,.8)", cursor: "zoom-out" }} />
-      <div ref={box} style={{ position: "relative", width: width ? `min(${width}px, 100%)` : "100%", maxHeight: "calc(100dvh - 48px)", display: "flex", flexDirection: "column", borderRadius: "16px", overflow: "hidden", background: "#2a1a10", boxShadow: "0 30px 80px rgba(0,0,0,.6)", transformOrigin: "50% 50%" }}>
+      <div ref={box} style={{ position: "relative", width: width ? `min(${width}px, 100%)` : "100%", maxHeight: "calc(100dvh - 48px)", display: "flex", flexDirection: "column", borderRadius: "16px", overflow: "hidden", background: "#2a1a10", boxShadow: "0 30px 80px rgba(0,0,0,.6)", transformOrigin: "50% 50%", willChange: "transform, clip-path" }}>
         <img ref={photo} src={leaf.src} alt="" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", opacity: ".35", transformOrigin: "50% 50%" }} />
         <div ref={shade} style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(30,16,8,.55), rgba(30,16,8,.85))" }} />
         <div ref={inner} style={{ position: "relative", display: "flex", flexDirection: "column", gap: "24px", padding: "24px 24px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
@@ -187,7 +189,7 @@ export function Profile({ m, teams, onClose }) {
 // a member's polaroid: a button that opens their profile
 function Card({ m, j, team, onOpen }) {
   return (
-    <span className={`fall-reveal fall-reveal-${team}`} style={{ display: "block", justifySelf: "center", width: "100%", maxWidth: "230px", animationDelay: `${300 + j * 80}ms` }}>
+    <span className={`fall-reveal fall-reveal-${team}`} style={{ display: "block", justifySelf: "center", width: "100%", maxWidth: "230px", animationDelay: `${180 + j * 45}ms` }}>
     <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "8px 8px 8px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
       {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
       <span style={{ display: "block", position: "relative" }}>

@@ -19,7 +19,7 @@ export default function Atmosphere() {
       {createPortal(
         <div aria-hidden="true">
           {!still && <div style={{ ...FIXED, zIndex: "3", background: "radial-gradient(120% 80% at 85% 0%, rgba(242,165,22,.10), transparent 60%), radial-gradient(90% 70% at 0% 100%, rgba(200,64,28,.07), transparent 65%)" }} />}
-          {!LITE && <div style={{ ...FIXED, zIndex: "5", opacity: ".09", mixBlendMode: "multiply", backgroundImage: GRAIN }} />}
+          {!LITE && <div style={{ ...FIXED, zIndex: "5", opacity: ".06", backgroundImage: GRAIN }} />}
           <div style={{ ...FIXED, zIndex: "5", boxShadow: "inset 0 0 160px rgba(60,25,8,.28)" }} />
         </div>,
         portalRoot(),
