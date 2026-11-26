@@ -7,7 +7,6 @@
 // LEADS: who leads which team (a tape on their polaroid and profile).
 import { useEffect, useId, useRef, useState } from 'react';
 import { calm } from '../../lib/motion.js';
-import SketchTape from './SketchTape.jsx';
 import { C, F, img, file, Slot, Tape, Modal, CloseButton } from './kit.jsx';
 import { teamsOf, instagramUrl } from '../../lib/format.js';
 import { Crown, Badge } from '../../shared/TeamSection.jsx';
@@ -57,8 +56,6 @@ export function Profile({ m, teams, onClose }) {
   return (
     <Modal label={`${m.name}, ${m.role}`} onClose={onClose} width={660}>
       <div style={{ position: "relative", background: C.polaroid, padding: "16px", rotate: "-1.2deg", boxShadow: "0 30px 80px rgba(0,0,0,.6)", color: C.ink, display: "flex", flexWrap: "wrap", gap: "16px 24px" }}>
-        <SketchTape w={120} h={34} rot={-6} tone="kraft" style={{ top: "-16px", left: "40px" }} />
-        <SketchTape w={100} h={30} rot={-38} tone="amber" style={{ bottom: "6px", left: "-26px" }} />
         <div style={{ position: "relative", flex: "1 1 240px", maxWidth: "320px", margin: "0 auto" }}>
           <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
           {LEADS[m.name] && <Tape style={{ top: "-10px", left: "-10px", rotate: "-8deg", fontSize: "13px" }}>{LEADS[m.name]}</Tape>}
@@ -85,7 +82,6 @@ function Card({ m, j, team, onOpen }) {
   return (
     <span className={`fall-reveal fall-reveal-${team}`} style={{ display: "block", justifySelf: "center", width: "100%", maxWidth: "230px", animationDelay: `${j * 90}ms` }}>
     <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "8px 8px 8px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
-      <SketchTape w={78} h={24} rot={j % 2 ? 6 : -5} tone={TAPES[j % 4]} curl={j % 2 ? 'left' : 'right'} style={{ top: "-12px", left: LEADS[m.name] ? "68%" : "50%", marginLeft: "-39px" }} />
       {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
       <span style={{ display: "block", position: "relative" }}>
         <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />

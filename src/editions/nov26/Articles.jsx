@@ -5,7 +5,6 @@
 import { Link } from '../../router.jsx';
 import { articleLink } from '../../data/editions.js';
 import { cardCover } from '../../shared/ArticleCard.jsx';
-import SketchTape from './SketchTape.jsx';
 import FallingLeaves from './Leaves.jsx';
 import { C, F, Slot } from './kit.jsx';
 
@@ -22,7 +21,6 @@ function Feature({ a }) {
     <Link to={articleLink(a)} className="fall-artcard" aria-label={label(a)} style={{ gridRow: "span 2", display: "flex", flexDirection: "column", gap: "8px", background: C.cream, padding: "16px 16px 16px", boxSizing: "border-box", boxShadow: "0 18px 40px rgba(40,16,4,.35), 8px 8px 0 #f2a516", rotate: "-0.6deg", color: C.ink, textDecoration: "none", minWidth: "0" }}>
       <span style={{ display: "block", position: "relative" }}>
         <Slot src={cover(a)} label={a.cover ? a.alt : 'cover coming soon'} fill={C.sand} textColor={C.ink} style={{ aspectRatio: "4 / 3", boxShadow: "0 6px 14px rgba(61,48,47,.25)" }} />
-        <SketchTape w={110} h={30} rot={-5} tone="kraft" style={{ top: "-16px", left: "50%", marginLeft: "-55px" }} />
       </span>
       <span style={{ ...META, display: "flex", justifyContent: "space-between", gap: "8px" }}><span>{a.tag}{a.featured ? ' · ★ featured' : ''}</span><span>{a.readTime ? `${a.readTime} min` : ''}</span></span>
       <span style={{ fontFamily: F.play, fontSize: "30px", fontWeight: "600", lineHeight: "1.1" }}>{a.title}</span>
@@ -43,7 +41,6 @@ function Compact({ a, i, web }) {
     <Link to={articleLink(a)} className="fall-artcard" aria-label={label(a)} style={{ display: "grid", gridTemplateColumns: `${thumb}px minmax(0, 1fr)`, gap: web ? "16px" : "16px", alignItems: "center", background: C.cream, padding: web ? "16px 16px 16px 16px" : "12px 16px 12px 12px", boxSizing: "border-box", boxShadow: a.featured ? "0 12px 26px rgba(40,16,4,.32), 6px 6px 0 #f2a516" : "0 12px 26px rgba(40,16,4,.32)", rotate: `${i % 2 ? 0.5 : -0.5}deg`, color: C.ink, textDecoration: "none", minWidth: "0" }}>
       <span style={{ display: "block", position: "relative" }}>
         <Slot src={cover(a)} label={a.cover ? a.alt : 'cover soon'} fill={C.sand} textColor={C.ink} style={{ aspectRatio: "3 / 4", boxShadow: "0 4px 10px rgba(61,48,47,.25)" }} />
-        <SketchTape w={web ? 60 : 50} h={web ? 18 : 16} rot={i % 2 ? 6 : -6} tone={i % 2 ? 'cream' : 'kraft'} curl={i % 2 ? 'left' : 'right'} style={{ top: "-9px", left: "50%", marginLeft: web ? "-30px" : "-25px" }} />
       </span>
       <span style={{ display: "flex", flexDirection: "column", gap: web ? "8px" : "4px", minWidth: "0" }}>
         <span style={{ ...META, fontSize: web ? "11px" : "10px" }}>{a.tag}{a.featured ? ' · ★' : ''}{a.readTime ? ` · ${a.readTime} min` : ''}</span>

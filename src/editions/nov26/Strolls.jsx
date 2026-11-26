@@ -5,7 +5,6 @@
 // SHOTS: which photos, in order. p = portrait. place: where it was taken, shown in the closer look; only where it's known
 // for certain (a landmark you can see in the photo), never guessed. WEB / PHONE: where each sits in the collage (x, y, w in px; r = tilt).
 import { useEffect, useState } from 'react';
-import SketchTape from './SketchTape.jsx';
 import { C, F, img, file, Modal, CloseButton } from './kit.jsx';
 
 const SHOTS = [
@@ -35,7 +34,6 @@ function Snap({ s, at, i, web, onOpen }) {
         <img src={file(s.src)} alt="" loading="lazy" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
       </span>
       <span style={{ display: "block", padding: web ? "8px 2px 8px" : "4px 1px 8px", fontFamily: F.hand, fontWeight: "700", fontSize: web ? "21px" : "15px", lineHeight: "1.1", color: C.brown, textAlign: "center" }}>{s.caption}</span>
-      <SketchTape w={web ? 92 : 64} h={web ? 28 : 20} rot={i % 2 ? 7 : -6} tone={TONES[i]} curl={i % 2 ? 'left' : 'right'} style={{ top: web ? "-14px" : "-10px", left: "50%", marginLeft: web ? "-46px" : "-32px" }} />
     </button>
   );
 }
@@ -58,7 +56,6 @@ function Closer({ start, onClose }) {
     <Modal label={`City Strolls: ${s.caption}`} onClose={onClose} width={680}>
       <div style={{ position: "relative", background: C.paper, padding: "16px 16px 16px", boxShadow: "0 30px 80px rgba(0,0,0,.6)", rotate: "-1deg", color: C.ink }}>
         <img key={s.src} className="fall-in" src={file(s.src)} alt={s.caption} style={{ width: "100%", maxHeight: "68vh", objectFit: "contain", display: "block", background: "#efe6d6" }} />
-        <SketchTape w={130} h={36} rot={-3} tone="kraft" style={{ top: "-16px", left: "50%", marginLeft: "-65px" }} />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "12px 4px 0" }}>
           <div>
             <div style={{ fontFamily: F.hand, fontWeight: "700", fontSize: "28px", color: C.rust, lineHeight: "1.1" }}>{s.caption}</div>

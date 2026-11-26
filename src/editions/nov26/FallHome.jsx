@@ -19,7 +19,6 @@ import { calm } from '../../lib/motion.js';
 import { teamsOf } from '../../lib/format.js';
 import { usePauseEach } from '../../lib/pauseOffscreen.js';
 import { articleLink } from '../../data/editions.js';
-import SketchTape from './SketchTape.jsx';
 import FallingLeaves from './Leaves.jsx';
 import Atmosphere from './Atmosphere.jsx';
 import Fun from './Fun.jsx';
@@ -79,8 +78,6 @@ export default function FallHome() {
           <img src={img('contents.jpg')} alt="Terranotes fall issue contents page: @Aquaterra, November 2026, with the read list and a photo of apple pie beside an open book" width="880" height="1245" style={{ width: "100%", height: "auto", display: "block" }} />
           <div className="fall-float dz" style={{ position: "absolute", left: "49.7%", top: "50.6%", width: "44.9%", height: "29.4%" }}>
             <img src={img('contents-pie.jpg')} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", objectFit: "cover", boxShadow: "0 12px 26px rgba(61,48,47,.4)", display: "block" }} />
-            <SketchTape w={92} h={28} rot={-32} tone="kraft" style={{ top: "-6px", left: "-26px" }} />
-            <SketchTape w={92} h={28} rot={-32} tone="kraft" curl="left" style={{ bottom: "-4px", right: "-26px" }} />
           </div>
           {CONTENTS.map(([id, label, top]) => <a key={id} className="fall-hot" href={`#${id}`} onClick={go(id)} aria-label={label} style={{ position: "absolute", left: "8%", top: `${top}%`, width: "35%", height: "3.3%", borderRadius: "4px" }} />)}
         </div>
@@ -95,7 +92,6 @@ export default function FallHome() {
             <div key={e.label} className={`${e.anim} dz`} style={{ position: "absolute", left: `${e.x}%`, top: `${e.y}%`, width: "25%", aspectRatio: "1 / 1" }}>
               <div className="fall-tactile" style={{ position: "absolute", inset: "0" }}>
               <Slot src={e.src} label={e.label} fill={e.tone} fit="contain" textColor={C.cream} style={{ width: "100%", height: "100%", borderRadius: "50%", rotate: `${e.r}deg`, boxShadow: "0 12px 24px rgba(0,0,0,.45), inset 0 0 0 3px rgba(255,240,220,.15)" }} />
-              <SketchTape w={H2(88, 56)} h={H2(27, 18)} rot={e.r * -1 - 18} tone={TAPES[i % 4]} curl={i % 2 ? 'left' : 'right'} style={{ top: "0", left: "50%", marginLeft: `-${H2(44, 28)}px` }} />
               </div>
             </div>
           ))}
@@ -118,7 +114,6 @@ export default function FallHome() {
               {heads.map((m, i) => i % 2 === 0 ? (
                 <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float dz" style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", width: H2("230px", "150px"), background: C.polaroid, padding: H2("12px 12px 16px", "8px 8px 10px"), boxSizing: "border-box", rotate: "6deg", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }}>
                   <Tape style={{ top: "-18px", left: "-20px", rotate: "-10deg", padding: "4px 8px", fontSize: "13px" }}>Head of<br />Department</Tape>
-                  <SketchTape w={96} h={30} rot={7} tone="amber" style={{ top: "-14px", right: "-22px" }} />
                   <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
                   <span style={{ display: "block", paddingTop: H2("12px", "8px"), textAlign: "center", fontFamily: F.fell, fontSize: H2("23px", "16px"), color: C.brown }}>{m.name}</span>
                 </button>
@@ -128,7 +123,6 @@ export default function FallHome() {
                   <span style={{ display: "block", position: "relative", width: H2("210px", "136px"), height: H2("210px", "136px") }}>
                     <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ width: H2("210px", "136px"), height: H2("210px", "136px"), borderRadius: "50%", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }} />
                     <Tape style={{ bottom: "6px", right: "-18px", rotate: "-16deg", padding: "4px 8px", fontSize: "13px" }}>Head of<br />Department</Tape>
-                    <SketchTape w={84} h={26} rot={-36} tone="kraft" style={{ top: "6px", left: "-18px" }} />
                   </span>
                 </button>
               ))}

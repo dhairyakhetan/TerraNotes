@@ -71,7 +71,6 @@ html[data-edition="nov26"] ::selection,:host([data-edition="nov26"]) ::selection
 .fall #contents{background:radial-gradient(ellipse 70% 60% at 50% 38%,#fbf1e2 0%,#f1e1c8 55%,#e7d2b2 100%) !important;padding:32px 0 64px !important}
 .fall #contents>div{rotate:-.6deg}
 .fall #contents>div>img{box-shadow:0 2px 0 #fffaf0,0 28px 60px rgba(74,38,14,.32),0 6px 14px rgba(74,38,14,.18)}
-.fall #contents>div::before{content:"";position:absolute;z-index:2;top:-14px;left:50%;width:150px;height:34px;margin-left:-76px;rotate:2deg;background:rgba(222,176,108,.78);box-shadow:0 2px 4px rgba(0,0,0,.12);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 48%)}
 .fall #essentials{background:radial-gradient(ellipse 60% 55% at 50% 52%,rgba(242,165,22,.32) 0%,transparent 70%),radial-gradient(ellipse at 50% 50%,#8f3d18 0%,#6a2a12 55%,#4e1e0c 100%) !important}
 .fall #strolls{background:radial-gradient(ellipse 80% 50% at 50% 30%,#fbf3e6 0%,#f1e2cb 70%,#eddcc1 100%) !important}
 .fall #cookbook{background:radial-gradient(ellipse 55% 60% at 50% 45%,rgba(242,165,22,.22),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 120px),linear-gradient(#4a2c1a,#3b2415) !important}
