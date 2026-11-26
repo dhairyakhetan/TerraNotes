@@ -3,7 +3,7 @@
 // src/data/articles.js. The writers' pieces, verbatim, typos included (from their Word files and PDFs): only their
 // titles and bylines are lifted out of the text, and "A Hobby, A Hundred Stories" splits at its three interviews. Covers
 // (the team's autumn paintings, 900 × 1200) are in public/editions/nov26/articles/<slug>/ with their WebP copies
-// (tools/make-card-covers.mjs); The Lost Art of Just Because has none yet (the design's placeholder shows).
+// (tools/make-card-covers.mjs).
 
 // fall colours: rust, olive, slate, plum, mustard, terracotta
 export const TAGS = {
@@ -29,7 +29,7 @@ export const ARTICLES = [
     ],
   },
   {
-    slug: "the-lost-art-of-just-because", tag: "Essay", title: "The Lost Art of Just Because", dek: "on doing things for no reason at all", cover: '', alt: "a doodle in the margin of a notebook", author: "Pahal Sethi", date: 'Nov 2026', readTime: "2",
+    slug: "the-lost-art-of-just-because", tag: "Essay", title: "The Lost Art of Just Because", dek: "on doing things for no reason at all", cover: '/editions/nov26/articles/the-lost-art-of-just-because/cover.jpg', alt: "a painting of a notebook full of idle doodles, a pressed maple leaf, a jar of coloured pencils, a paper boat, chai and a half-crocheted square in afternoon sun", author: "Pahal Sethi", date: 'Nov 2026', readTime: "2",
     body: [
       "When was the last time you did something without wondering what it would lead to? Not because it would look good on your résumé, not because it would teach you a valuable skill, and certainly not because it would make you a more productive version of yourself. Just because you wanted to.",
       "Somewhere between growing up and getting our lives together, we seem to have misplaced that ability. Everything needs a reason now. Hobbies need potential, interests need direction, and free time needs to be spent wisely. We have somehow turned even our leisure into another item on an endless to-do list.",
