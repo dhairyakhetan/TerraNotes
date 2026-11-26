@@ -5,7 +5,8 @@
 // - secret words typed anywhere: "chai", "autumn" / "fall" (a leaf storm), "boo" and the Konami code (Buddy flies by),
 //   "pujo".
 // None of it runs while Buddy's games are open (their keys are the games'); the cup sits under the games' backdrop.
-// Inside AQ's website the cup rises clear of AQ's phone dock. Reduced motion: no bursts, storms or ghosts.
+// Inside AQ's website the cup rises clear of AQ's phone dock; it tucks away while the page scrolls (so it never sits on
+// the text being read) and comes back a moment after it stops. Reduced motion: no bursts, storms or ghosts.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { $, portalRoot } from '../../lib/dom.js';
@@ -39,7 +40,8 @@ export default function Fun({ progress = false }) {
   const [toast, setToast] = useState(null);
   const [bursts, setBursts] = useState([]), [storm, setStorm] = useState(0), [ghost, setGhost] = useState(0);
   const bar = useRef(null), cup = useRef(null), again = useRef(null), last = useRef(-1), sips = useRef(0), raked = useRef(0);
-  const toastTimer = useRef(0);
+  const toastTimer = useRef(0), restTimer = useRef(0);
+  const [away, setAway] = useState(false);
 
   const say = (msg) => { setToast(msg); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setToast(null), 2400); };
   const burst = (x, y, n) => {
@@ -85,11 +87,15 @@ export default function Fun({ progress = false }) {
       else if (/pujo$/.test(buf)) { buf = ''; say('Asche bochor abar hobe.'); }
     };
     const draw = () => { ticking = false; const h = document.documentElement, max = h.scrollHeight - innerHeight; if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+    const onScroll = () => {
+      setAway(true); clearTimeout(restTimer.current); restTimer.current = setTimeout(() => setAway(false), 1200);
+      if (progress && !ticking) { ticking = true; requestAnimationFrame(draw); }
+    };
     document.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey);
-    if (progress) { addEventListener('scroll', onScroll, { passive: true }); draw(); }
-    return () => { document.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); clearTimeout(toastTimer.current); };
+    addEventListener('scroll', onScroll, { passive: true });
+    if (progress) draw();
+    return () => { document.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); clearTimeout(toastTimer.current); clearTimeout(restTimer.current); };
   }, [progress]);
 
   const low = HOST.embedded ? 96 : 16; // clear of AQ's phone dock
@@ -105,7 +111,7 @@ export default function Fun({ progress = false }) {
           <svg viewBox="0 0 100 110" width="110"><path d="M50 6C26 6 12 24 12 48v52l12-10 13 10 13-10 13 10 13-10 12 10V48C88 24 74 6 50 6Z" fill="#fffff8" stroke="#3d302f" strokeWidth="3" /><circle cx="38" cy="46" r="6" fill="#3d302f" /><circle cx="62" cy="46" r="6" fill="#3d302f" /><ellipse cx="50" cy="64" rx="7" ry="9" fill="#3d302f" /><circle cx="28" cy="58" r="5" fill="#f2a516" opacity=".6" /><circle cx="72" cy="58" r="5" fill="#f2a516" opacity=".6" /><path d="M70 12l6-8 4 10z" fill="#c8401c" /></svg>
         </div>
       )}
-      <button ref={cup} type="button" className="tnf-cup" style={{ bottom: `${low}px` }} aria-label="Get an autumn fortune" aria-expanded={card != null} aria-controls="tnf-fortune" onClick={() => (card ? closeCard(false) : pour())}>
+      <button ref={cup} type="button" className={`tnf-cup${away && !card ? ' tnf-away' : ''}`} style={{ bottom: `${low}px` }} aria-label="Get an autumn fortune" aria-expanded={card != null} aria-controls="tnf-fortune" onClick={() => (card ? closeCard(false) : pour())}>
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#fffff8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><g className="tnf-steam"><path d="M12 4c-1.5 2 1.5 3 0 5M17 3c-1.5 2 1.5 3 0 5" /></g><path d="M6 12h18l-2.5 14a2 2 0 0 1-2 1.7H10.5a2 2 0 0 1-2-1.7z" /><path d="M7 16h16" /></svg>
       </button>
       {card && (

@@ -110,12 +110,14 @@ export default function FallHome() {
         <div style={{ position: "relative", maxWidth: "1040px", margin: "0 auto", display: "flex", flexWrap: "wrap", gap: "30px" }}>
           <h2 style={{ flex: "1 1 100%", margin: "0", textAlign: "center", fontFamily: F.play, fontWeight: "500", fontSize: H2("100px", "54px"), color: "#1b1410", letterSpacing: "0.02em", textTransform: "none" }}>ARTICLES</h2>
           {edition.articles.map((a, i) => {
-            const text = a.body.filter((b) => typeof b === 'string'), isOpen = !!open[a.slug];
+            // the card shows a short preview; Read more opens the whole piece in place (headings kept), the title opens its page
+            const text = a.body.map((b) => (typeof b === 'string' ? b : b.h2 || null)).filter(Boolean), isOpen = !!open[a.slug];
+            const first = a.body.find((b) => typeof b === 'string') || '', preview = first.length > 280 ? `${first.slice(0, first.lastIndexOf(' ', 270))}…` : first;
             return (
               <article key={a.slug} style={{ flex: "1 1 340px", background: C.cream, padding: "24px 22px 20px", boxShadow: "0 16px 34px rgba(0,0,0,.35)", display: "flex", flexDirection: "column", gap: "12px", rotate: `${i % 2 ? 0.6 : -0.6}deg`, boxSizing: "border-box" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", fontFamily: F.ui, fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: C.brown }}><span>{a.tag}</span><span>{a.date} · placeholder</span></div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontFamily: F.ui, fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: C.brown }}><span>{a.tag}</span><span>{a.author ? `By ${a.author}` : a.date}{a.readTime ? ` · ${a.readTime} min` : ''}</span></div>
                 <h3 style={{ margin: "0", fontFamily: F.play, fontSize: "27px", lineHeight: "1.15", textTransform: "none", letterSpacing: "0" }}><Link to={articleLink(a)} style={{ color: C.ink, textDecoration: "none" }}>{a.title}</Link></h3>
-                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.65", color: C.ink, whiteSpace: "pre-line" }}>{isOpen ? text.join('\n\n') : text[0]}</p>
+                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.65", color: C.ink, whiteSpace: "pre-line" }}>{isOpen ? text.join('\n\n') : preview}</p>
                 <button type="button" aria-expanded={isOpen} onClick={() => setOpen((o) => ({ ...o, [a.slug]: !o[a.slug] }))} style={{ all: "unset", cursor: "pointer", alignSelf: "flex-start", minHeight: "44px", display: "flex", alignItems: "center", fontFamily: F.ui, fontWeight: "600", fontSize: "14px", color: C.brown, textDecoration: "underline", textUnderlineOffset: "4px" }}>{isOpen ? 'Show less' : 'Read more'}</button>
               </article>
             );

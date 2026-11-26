@@ -92,6 +92,8 @@ html[data-edition="nov26"] ::selection,:host([data-edition="nov26"]) ::selection
 @keyframes tnf-pop{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
 .tnf-cup{all:unset;box-sizing:border-box;position:fixed;left:16px;z-index:890;width:56px;height:56px;border-radius:50%;background:#c8401c;border:3px solid #fffff8;box-shadow:0 10px 24px rgba(39,25,13,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
 .tnf-cup:hover{transform:rotate(-10deg) scale(1.06)}
+.tnf-cup{transition:transform .2s,translate .35s ease,opacity .35s ease}
+.tnf-cup.tnf-away{translate:-90px 0;opacity:0;pointer-events:none}
 .tnf-cup:focus-visible{outline:3px solid #f0e19f;outline-offset:3px}
 .tnf-steam{animation:tnf-steam 2.4s ease-in-out infinite}
 @keyframes tnf-steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-2px);opacity:.4}}
