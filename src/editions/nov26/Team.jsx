@@ -9,6 +9,7 @@ import { calm } from '../../lib/motion.js';
 import SketchTape from './SketchTape.jsx';
 import { C, F, img, file, Slot, Tape, Modal, CloseButton } from './kit.jsx';
 import { teamsOf, instagramUrl } from '../../lib/format.js';
+import { Crown, Badge } from '../../shared/TeamSection.jsx';
 
 export const LEADS = { 'Diya Choudhury': 'Head of Design', 'Dhairya Khetan': 'Head of Tech', 'Dhwani Sethia': 'Head of Instagram' };
 // each team's polaroids arrive their own way (fall.css .fall-reveal-<key>), one after another
@@ -20,6 +21,8 @@ const LEAVES = [
 ];
 const WEB = { w: 1100, h: 860, meet: [40, 40, 110], team: [720, 700, 130], at: [[560, -10, 400], [30, 230, 360], [270, 470, 360], [700, 370, 350]], name: 50 };
 const PHONE = { w: 354, h: 600, meet: [4, 10, 50], team: [178, 520, 64], at: [[150, 20, 210], [-10, 160, 200], [10, 360, 200], [170, 290, 190]], name: 30 };
+// crown: true in team.js → the site's crown on their photo, top right (a lead's tape has the top left), mirrored to tilt in
+const CrownOn = ({ small }) => <span aria-hidden="true" style={{ position: "absolute", top: small ? "4px" : "6px", right: small ? "30px" : "34px", zIndex: "7", transform: `scaleX(-1)${small ? ' scale(.8)' : ''}` }}><Crown /></span>;
 const TILTS = [-4, 3, -2, 5, -5, 2, -3];
 const TAPES = ['kraft', 'cream', 'amber', 'kraft'];
 const FLOATS = ['fall-float', 'fall-float-b', 'fall-float-c'];
@@ -53,10 +56,11 @@ export function Profile({ m, teams, onClose }) {
     <Modal label={`${m.name}, ${m.role}`} onClose={onClose} width={660}>
       <div style={{ position: "relative", background: C.polaroid, padding: "16px", rotate: "-1.2deg", boxShadow: "0 30px 80px rgba(0,0,0,.6)", color: C.ink, display: "flex", flexWrap: "wrap", gap: "18px 22px" }}>
         <SketchTape w={120} h={34} rot={-6} tone="kraft" style={{ top: "-16px", left: "40px" }} />
-        <SketchTape w={100} h={30} rot={38} tone="amber" curl="left" style={{ bottom: "6px", right: "-26px" }} />
+        <SketchTape w={100} h={30} rot={-38} tone="amber" style={{ bottom: "6px", left: "-26px" }} />
         <div style={{ position: "relative", flex: "1 1 240px", maxWidth: "320px", margin: "0 auto" }}>
           <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
           {LEADS[m.name] && <Tape style={{ top: "-10px", left: "-10px", rotate: "-8deg", fontSize: "13px" }}>{LEADS[m.name]}</Tape>}
+          {m.crown && <CrownOn />}
         </div>
         <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "10px", minWidth: "0" }}>
           <div style={{ fontFamily: F.fell, fontSize: "34px", lineHeight: "1.05", color: C.brown }}>{m.name}</div>
@@ -67,6 +71,7 @@ export function Profile({ m, teams, onClose }) {
           <p style={{ margin: "0", fontFamily: F.lora, fontStyle: "italic", fontSize: "16px", lineHeight: "1.55" }}>{m.bio || '[a few words about them]'}</p>
           {m.instagram && <a href={instagramUrl(m.instagram)} target="_blank" rel="noreferrer" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", minHeight: "44px", fontFamily: F.ui, fontWeight: "600", fontSize: "14px", color: C.brown, textDecoration: "underline", textUnderlineOffset: "4px" }}>@{m.instagram} ↗</a>}
         </div>
+        {m.badge && <Badge b={m.badge} />}
         <CloseButton onClose={onClose} style={{ top: "-14px", right: "-12px" }} />
       </div>
     </Modal>
@@ -80,7 +85,11 @@ function Card({ m, j, team, onOpen }) {
     <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "9px 9px 10px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
       <SketchTape w={78} h={24} rot={j % 2 ? 6 : -5} tone={TAPES[j % 4]} curl={j % 2 ? 'left' : 'right'} style={{ top: "-12px", left: LEADS[m.name] ? "68%" : "50%", marginLeft: "-39px" }} />
       {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
-      <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
+      <span style={{ display: "block", position: "relative" }}>
+        <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
+        {m.crown && <CrownOn small />}
+        {m.badge && <img src={m.badge.img} alt="" title={m.badge.text} width="24" height="24" style={{ position: "absolute", right: "6px", bottom: "6px", width: "24px", height: "auto", filter: "drop-shadow(0 2px 3px rgba(0,0,0,.4))" }} />}
+      </span>
       <span style={{ display: "block", paddingTop: "9px", textAlign: "center", fontFamily: F.fell, fontSize: "16px", color: C.brown, lineHeight: "1.2" }}>{m.name}</span>
     </button>
     </span>
