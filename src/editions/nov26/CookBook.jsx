@@ -1,83 +1,28 @@
 // November's Cooking Journal (FallHome.jsx): a 3D recipe book lying open, always in the middle of its section, that turns
-// its pages. Drawn in CSS 3D (no WebGL, so the recipes stay real text): leather boards, page stacks whose edges thicken
-// on the side the pages pile up, a shadow down the spine, a ribbon bookmark, and paper leaves that swing over the spine
+// its pages. Drawn in CSS 3D (no WebGL): leather boards, page stacks whose edges thicken
+// on the side the pages pile up, a shadow down the spine, the design's binder clip, and paper leaves that swing over the spine
 // with a slight bend and their own shading. The reader can't move the book; the arrows (or a tap on the left / right
 // page), and on phones a swipe. Web: an open two-page spread. Phone: one page at a time, the turned page swinging away to the left.
-// PAGES: the book's pages in order (a recipe is its title + ingredients page and its method page). Its photo spots are
-// placeholders until their photos are in (src on the Slot).
+// PAGES: the book's pages in order, the design team's own (their Cooking Journal, Pumpkin Spice latte and Cinnamon rolls
+// spreads, each a left and a right page).
 import { useEffect, useRef, useState } from 'react';
 import { calm } from '../../lib/motion.js';
-import { C, F, Slot } from './kit.jsx';
+import { C, F, img } from './kit.jsx';
 
-const T = { fontFamily: F.play, color: C.honey, lineHeight: "1" };
-const H = { fontFamily: F.hand, fontWeight: "700", color: C.honey };
-const LIST = { margin: "0", paddingLeft: "20px", fontFamily: F.fell, color: C.honey };
-const LABEL = ({ children, right, small }) => (
-  <div style={{ alignSelf: right ? "flex-end" : "flex-start", background: C.amber, padding: small ? "8px 16px" : "8px 16px", rotate: right ? "3deg" : "-4deg", boxShadow: "0 4px 8px rgba(0,0,0,.2)" }}>
-    <div style={{ fontFamily: F.play, fontSize: small ? "10px" : "11px", color: "#fff", textAlign: "right" }}>aquaterra</div>
-    <div style={{ fontFamily: F.hand, fontSize: small ? "24px" : "30px", color: C.ink, lineHeight: "1" }}>{children}</div>
-  </div>
-);
-
-const PAGES = [
-  <>
-    <div style={{ ...T, fontSize: "48px" }}>COOKING</div>
-    <div style={{ ...T, fontFamily: F.script, fontSize: "48px", paddingLeft: "26%", marginTop: "-8px" }}>Journal</div>
-    <div style={{ fontFamily: F.hand, fontSize: "21px", color: C.honey, lineHeight: "1.15", paddingLeft: "26%" }}>A cozy look at whats trending in this season's cookbook</div>
-    <div style={{ flex: "1", display: "flex", gap: "12px", alignItems: "flex-end" }}>
-      <Slot label="photo: baker with pumpkin bread" fill="#c98a52" style={{ flex: "1", aspectRatio: "3 / 4" }} />
-      <div style={{ flex: "1", aspectRatio: "1 / 1", background: "#fff", padding: "8px", boxSizing: "border-box", boxShadow: "0 4px 10px rgba(0,0,0,.2)", rotate: "-3deg" }}><Slot label="photo: pumpkin soup" fill="#b86a2c" style={{ width: "100%", height: "100%" }} /></div>
-    </div>
-  </>,
-  <>
-    <LABEL>Homemade<br />Treats</LABEL>
-    <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px", marginTop: "8px" }}>
-      <Slot label="photo: kneading dough" fill="#cfa77a" />
-      <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        <Slot label="photo: pie slice" fill="#a85a2a" style={{ flex: "1" }} />
-        <Slot label="photo: orange drink" fill="#d9863a" style={{ flex: "1" }} />
-      </div>
-    </div>
-  </>,
-  <>
-    <div style={{ ...T, fontSize: "34px", textTransform: "uppercase" }}>Pumpkin Spice</div>
-    <div style={{ ...T, fontFamily: F.script, fontSize: "42px", paddingLeft: "34%" }}>latte</div>
-    <div style={{ ...H, fontSize: "30px", marginTop: "8px" }}>Ingredients</div>
-    <ul style={{ ...LIST, fontSize: "17px", lineHeight: "1.45" }}>
-      {['1 tbsp brown sugar', '1/2 tbsp pumpkin puree', '1/2 tsp pumpkin pie spice', '1 tsp vanilla syrup', '1–2 shots espresso', '6 oz hot milk of your choice', 'Cinnamon (optional)', 'Whipped cream (optional)'].map((t) => <li key={t}>{t}</li>)}
-    </ul>
-  </>,
-  <>
-    <LABEL right small>Homemade Treats</LABEL>
-    <div style={{ ...H, fontSize: "32px" }}>what to do?</div>
-    <ul style={{ ...LIST, fontSize: "17px", lineHeight: "1.5" }}>
-      <li>Mix the brown sugar, pumpkin puree, pumpkin pie spice, and vanilla syrup together until well blended, with no lumps.</li>
-      <li>Add in the coffee and milk and stir until blended.</li>
-      <li>Top with whipped cream and cinnamon, if you like.</li>
-    </ul>
-  </>,
-  <>
-    <div style={{ ...T, fontSize: "38px", textTransform: "uppercase" }}>Cinnamon</div>
-    <div style={{ ...T, fontFamily: F.script, fontSize: "42px", paddingLeft: "44%" }}>rolls</div>
-    <div style={{ ...H, fontSize: "30px", marginTop: "4px" }}>Ingredients</div>
-    <div style={{ fontFamily: F.fell, fontSize: "16px", color: C.honey, lineHeight: "1.4" }}>
-      <div style={{ fontStyle: "italic" }}>Dough:</div>
-      <div>500 g flour · 250 ml warm milk · 7 g dry yeast · 75 g sugar · 1 egg · 75 g butter · ½ tsp salt</div>
-      <div style={{ fontStyle: "italic", marginTop: "8px" }}>Filling:</div>
-      <div>100 g butter · 150 g brown sugar · 2 tbsp cinnamon</div>
-      <div style={{ fontStyle: "italic", marginTop: "8px" }}>Frosting:</div>
-      <div>100 g cream cheese · 40 g butter · 100 g powdered sugar · 1 tsp vanilla extract</div>
-      <div style={{ marginTop: "8px" }}>*makes 12*</div>
-    </div>
-  </>,
-  <>
-    <div style={{ fontFamily: F.play, fontSize: "11px", color: C.honey, textAlign: "center" }}>aquaterra</div>
-    <div style={{ ...H, fontSize: "30px" }}>what to do?</div>
-    <ol style={{ ...LIST, paddingLeft: "24px", fontSize: "15px", lineHeight: "1.4" }}>
-      {['Mix warm milk, yeast and sugar.', 'Add flour, egg and salt.', 'Add butter and knead for 8–10 minutes.', 'Let the dough rise for 1 hour.', 'Mix butter, brown sugar and cinnamon.', 'Roll out the dough, spread the filling and roll it up.', 'Cut into 12 rolls and let rise for 30–45 minutes.', 'Bake at 180°C for 20–25 minutes.', 'Mix the frosting ingredients and spread over warm rolls.'].map((t) => <li key={t}>{t}</li>)}
-    </ol>
-  </>,
+// the design team's pages (public/editions/nov26/fall/cookbook/), cut from their three spreads at the spine. The recipes
+// are part of each picture, so each page also carries its words for screen readers and search (alt).
+const PAGE_FILES = [
+  ['journal-left', 'Cooking Journal: a cozy look at whats trending in this season\'s cookbook. Photos of a baker sifting flour, sliced pumpkin bread, pumpkin soup and fresh bread rolls'],
+  ['journal-right', 'Homemade Treats, aquaterra. Photos of kneading dough, cracking eggs into flour, a pumpkin pie, an apple crumble and a glass of hot cider'],
+  ['latte-left', 'Pumpkin Spice latte. Ingredients: 1 tbsp brown sugar; 1/2 tbsp pumpkin puree; 1/2 tsp pumpkin pie spice; 1 tsp vanilla syrup; 1-2 shots espresso; 6 oz Hot milk of your choice; Cinnamon (optional); Whipped cream (optional)'],
+  ['latte-right', 'Homemade Treats, aquaterra. What to do? Mix the brown sugar, pumpkin puree, pumpkin pie spice, and vanilla syrup together until well blended, with no lumps. Add in the coffee and milk and stir until blended. Top with whipped cream and cinnamon, if you like.'],
+  ['rolls-left', 'Cinnamon rolls. Ingredients. Dough: 500 g flour; 250 ml warm milk; 7 g dry yeast; 75 g sugar; 1 egg; 75 g butter; ½ tsp salt. Filling: 100 g butter; 150 g brown sugar; 2 tbsp cinnamon. *makes 12*'],
+  ['rolls-right', 'aquaterra. Frosting: 100 g cream cheese; 40 g butter; 100 g powdered sugar; 1 tsp vanilla extract. What to do? Mix warm milk, yeast and sugar. Add flour, egg and salt. Add butter and knead for 8-10 minutes. Let the dough rise for 1 hour. Mix butter, brown sugar and cinnamon. Roll out the dough, spread the filling and roll it up. Cut into 12 rolls and let rise for 30-45 minutes. Bake at 180°C for 20-25 minutes. Mix the frosting ingredients and spread over warm rolls.'],
 ];
+const PAGES = PAGE_FILES.map(([name, words]) => <img key={name} src={img(`cookbook/${name}.webp`)} alt={words} loading="lazy" decoding="async" draggable="false" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />);
+// the pictures' page shape (581 × 788) and the binder clip on top of the spine, in the same picture pixels
+const RATIO = 788 / 581;
+const CLIP = { w: 290, h: 238, x: 446, y: -234, spine: 581 };
 const TURN = 1100; // ms a page takes to turn (fall.css .fall-leaf3d)
 
 // a page's paper, with the spine's shadow on its spine side ('left' = the spine is on its left)
@@ -102,7 +47,8 @@ export default function CookBook({ web }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setMoving(-1), calm() ? 0 : TURN + 60);
   };
-  const PW = web ? 420 : 330, PH = Math.round(PW / 0.72);
+  const PW = web ? 420 : 330, PH = Math.round(PW * RATIO), k = PW / CLIP.spine; // k: picture pixels to page pixels
+  const clipW = spread ? Math.round(CLIP.w * k) : Math.round(PW * 0.42); // phones: a smaller clip, centred on the page
   const front = (k) => (spread ? PAGES[2 * k + 1] : PAGES[k]);
   const back = (k) => (spread ? PAGES[2 * k + 2] : null);
   const label = spread ? `${2 * turned + 1}–${2 * turned + 2} of ${n}` : `${turned + 1} of ${n}`;
@@ -117,7 +63,7 @@ export default function CookBook({ web }) {
     <section id="cookbook" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.bark, backgroundImage: "radial-gradient(ellipse at 50% 40%, rgba(255,214,150,.12), rgba(0,0,0,0) 60%)", padding: web ? "56px 0 48px" : "40px 0 40px", display: "flex", flexDirection: "column", alignItems: "center", gap: web ? "32px" : "24px", overflow: "hidden" }}>
       <div style={{ width: `${W}px`, display: "flex", justifyContent: "space-between", fontFamily: F.ui, fontSize: "12px", color: C.cream }}><span>Aquaterra</span><span>Autumn Edition</span></div>
       {/* the stage: the book lies back a little, never moves, and stays centred */}
-      <div style={{ perspective: "2200px", perspectiveOrigin: "50% 30%" }}>
+      <div style={{ perspective: "2200px", perspectiveOrigin: "50% 30%", paddingTop: web ? "64px" : "20px" }}>
         <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} role="group" aria-roledescription="book" aria-label={`Cooking Journal, pages ${label}`} style={{ position: "relative", width: `${W}px`, height: `${PH}px`, transform: "rotateX(14deg)", transformOrigin: "50% 100%", perspective: "2600px" }}>
           {/* the boards and their shadow on the table */}
           <div aria-hidden="true" style={{ position: "absolute", inset: "-12px -14px -16px -14px", borderRadius: "8px", background: "linear-gradient(160deg, #7a4a2a, #4f2e19 60%, #3f2414)", boxShadow: "0 40px 60px rgba(0,0,0,.55), 0 10px 16px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,220,170,.12)" }} />
@@ -137,8 +83,8 @@ export default function CookBook({ web }) {
               </div>
             );
           })}
-          {/* the ribbon */}
-          <div aria-hidden="true" style={{ position: "absolute", left: spread ? `${PW - 7}px` : "-7px", top: "-14px", width: "14px", height: `${PH + 50}px`, background: "linear-gradient(to right, #8e1a12, #b3271b 50%, #8e1a12)", clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 94%, 0 100%)", zIndex: "60", opacity: ".92", pointerEvents: "none" }} />
+          {/* the binder clip on the spine (the design's) */}
+          <img src={img('cookbook/clip.png')} alt="" aria-hidden="true" draggable="false" style={{ position: "absolute", left: `${spread ? Math.round(CLIP.x * k) : Math.round((PW - clipW) / 2)}px`, top: `${spread ? Math.round(CLIP.y * k) : -Math.round(clipW * CLIP.h / CLIP.w * 0.86)}px`, width: `${clipW}px`, height: "auto", zIndex: "60", pointerEvents: "none", filter: "drop-shadow(0 6px 8px rgba(0,0,0,.35))" }} />
           {/* a tap on the left page turns back, on the right turns on */}
           <div aria-hidden="true" onClick={() => turn(-1)} style={{ position: "absolute", left: "0", top: "0", width: spread ? `${PW}px` : "30%", height: "100%", zIndex: "70", cursor: turned > 0 ? "w-resize" : "default" }} />
           <div aria-hidden="true" onClick={() => turn(1)} style={{ position: "absolute", right: "0", top: "0", width: spread ? `${PW}px` : "70%", height: "100%", zIndex: "70", cursor: turned < L ? "e-resize" : "default" }} />
