@@ -27,6 +27,7 @@ import Strolls from './Strolls.jsx';
 import CookBook from './CookBook.jsx';
 import Team, { Profile } from './Team.jsx';
 import { C, F, img, Slot, Tape } from './kit.jsx';
+import { cardCover } from '../../shared/ArticleCard.jsx';
 
 // Autumn Essentials: six of the design's stickers in circles round the title
 const ESSENTIALS = [
@@ -114,6 +115,10 @@ export default function FallHome() {
             const first = a.body.find((b) => typeof b === 'string') || '', preview = first.length > 280 ? `${first.slice(0, first.lastIndexOf(' ', 270))}…` : first;
             return (
               <Link key={a.slug} to={articleLink(a)} className="fall-artcard" aria-label={`${a.title}${a.author ? `, by ${a.author}` : ''}: read the article`} style={{ flex: "1 1 340px", background: C.cream, padding: "24px 22px 20px", boxShadow: "0 16px 34px rgba(0,0,0,.35)", display: "flex", flexDirection: "column", gap: "12px", rotate: `${i % 2 ? 0.6 : -0.6}deg`, boxSizing: "border-box", color: C.ink, textDecoration: "none" }}>
+                <span style={{ display: "block", position: "relative", margin: "0 0 4px" }}>
+                  <Slot src={a.cover ? cardCover(a.cover) : ''} label={a.cover ? a.alt : 'cover coming soon'} fill={C.sand} textColor={C.ink} style={{ aspectRatio: "16 / 10", boxShadow: "0 6px 14px rgba(61,48,47,.25)" }} />
+                  <SketchTape w={96} h={28} rot={i % 2 ? 4 : -5} tone={i % 2 ? 'cream' : 'kraft'} curl={i % 2 ? 'left' : 'right'} style={{ top: "-16px", left: "50%", marginLeft: "-48px" }} />
+                </span>
                 <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontFamily: F.ui, fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: C.brown }}><span>{a.tag}{a.featured ? ' · ★ featured' : ''}</span><span>{a.author ? `By ${a.author}` : a.date}{a.readTime ? ` · ${a.readTime} min` : ''}</span></span>
                 <span style={{ fontFamily: F.play, fontSize: "27px", fontWeight: "700", lineHeight: "1.15" }}>{a.title}</span>
                 {a.dek && <span style={{ fontFamily: F.hand, fontSize: "21px", lineHeight: "1.15", color: C.rust }}>{a.dek}</span>}

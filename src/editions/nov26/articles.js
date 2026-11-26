@@ -2,7 +2,8 @@
 // tags they use (tag colours: color = the tag, ink = text on it). Every field is explained at the top of
 // src/data/articles.js. The writers' pieces, verbatim, typos included (from their Word files and PDFs): only their
 // titles and bylines are lifted out of the text, and "A Hobby, A Hundred Stories" splits at its three interviews. Covers
-// go in public/editions/nov26/articles/<slug>/cover.jpg (none yet: the design's placeholder shows).
+// (the team's autumn paintings, 900 × 1200) are in public/editions/nov26/articles/<slug>/ with their WebP copies
+// (tools/make-card-covers.mjs); The Lost Art of Just Because has none yet (the design's placeholder shows).
 
 // fall colours: rust, olive, slate, plum, mustard, terracotta
 export const TAGS = {
@@ -16,7 +17,7 @@ export const TAGS = {
 
 export const ARTICLES = [
   {
-    slug: "what-once-was", tag: "Essay", title: "What Once Was", dek: "on November, nostalgia, and the last times nobody marks", cover: '', alt: "a journal open on a desk at dusk", author: "Priyadarshini Hazra", featured: true, date: 'Nov 2026', readTime: "3",
+    slug: "what-once-was", tag: "Essay", title: "What Once Was", dek: "on November, nostalgia, and the last times nobody marks", cover: '/editions/nov26/articles/what-once-was/cover.jpg', alt: "a painting of an open journal with a fallen maple leaf on a desk by a window at dusk, summer polaroids pinned to the wall", author: "Priyadarshini Hazra", featured: true, date: 'Nov 2026', readTime: "3",
     body: [
       "“I guess I knew this would happen to you\nInside I did, but I refuse to know the truth”",
       "Her’s opens “What Once Was” with a confession: the narrator knew this was coming, and refuses to admit it anyway. That refusal is the whole song. Time doesn’t stop, not for anyone, and the only thing we get to choose is whether we look at it. I understand that refusal better now than I did a few months ago.",
@@ -41,7 +42,7 @@ export const ARTICLES = [
     ],
   },
   {
-    slug: "a-hobby-a-hundred-stories", tag: "Reportage", title: "A Hobby, A Hundred Stories", dek: "three people who found their thing, and kept at it", cover: '', alt: "a microphone, a paintbrush and an aerial silk", author: "", date: 'Nov 2026', readTime: "5",
+    slug: "a-hobby-a-hundred-stories", tag: "Reportage", title: "A Hobby, A Hundred Stories", dek: "three people who found their thing, and kept at it", cover: '/editions/nov26/articles/a-hobby-a-hundred-stories/cover.jpg', alt: "a painting of a vintage microphone, an easel with brushes, and a rust aerial silk and hoop, linked by drifting autumn leaves", author: "", date: 'Nov 2026', readTime: "5",
     body: [
       "Let’s skip the usual clichés. I’m not here to drop generic lines about how \"some paint to express what words cannot\"—we’ve all heard that before. This post is for people like me. People who have tried a million different hobbies—crocheting, aerial arts, dance, you name it—only to get lazy three weeks in, start overthinking every detail, and decide, \"Yeah, I can’t do this, this isn't for me.\" My room is basically a graveyard of abandoned hyperfixations. So, I got curious about the people who didn't give up. I decided to interview three people who actually found their thing—that one hobby that romanticizes their everyday life,keeps them grounded, and lets them escape this toxic world for a bit.",
       "In a world where almost everything is measured by productivity, achievements and results, hobbies offer something rather refreshing: the freedom to do something simply because we love it.",
@@ -63,13 +64,13 @@ export const ARTICLES = [
     ],
   },
   {
-    slug: "gen-z-and-digital-burnout", tag: "Field notes", title: "Gen Z’s & Digital Burnout: A Love-Hate Relationship", dek: "the phone in our hand, a blessing and a curse", cover: '', alt: "a phone screen glowing in a dark room", author: "Dhriti Agarwal", date: 'Nov 2026', readTime: "2",
+    slug: "gen-z-and-digital-burnout", tag: "Field notes", title: "Gen Z’s & Digital Burnout: A Love-Hate Relationship", dek: "the phone in our hand, a blessing and a curse", cover: '/editions/nov26/articles/gen-z-and-digital-burnout/cover.jpg', alt: "a painting of a phone glowing on a bed at night, hearts and message bubbles rising from it and turning into autumn leaves", author: "Dhriti Agarwal", date: 'Nov 2026', readTime: "2",
     body: [
       "A Gen Z’s relationship with technology is the ultimate love-hate paradox: the very devices that connects them to globally, keeps them updated, and provides them with instant information are also the very source of mental burnout and exhaustion. For Gen Z, having a phone in hand feels like a blessing and a curse all at once. On one hand, the internet is where they find people who might become friends, share emojis and inside jokes on a group chat, stay up late debating whether they are going to that one concert that might empty their pockets, share playlists and discover new songs to listen to during that boring assignment, and finally feel like they belong when real life makes them lonely. The internet is their safe place, where they feel understood and seen, a space where they feel like someone actually gets them and cares about them. The internet provides a voice to those who are otherwise silenced in the real world. On the other hand, because their entire life-homework, group chats, entertainment, and endless breaking news, is limited to that small black screen, stepping away from it feels almost impossible without getting hit by a massive wave of FOMO. It often gets genuinely exhausting trying to keep up with every new trend, replying to texts as soon as the notification goes ‘ping!’, and maintain a picture-perfect profile that looks effortless, that eventually, that constant typing, deleting, liking, commenting, drafting turns less into leisure and feels more like work. That is why so many of the youngsters are starting to slowly push back, in their own small, practical ways—whether that means leaving their phones locked in another room until they finish studying, prioritising themselves and not others, having a designated screen time and living out life on their own terms not Instagram’s. Gen Z’s do still follow the trends and the hypes, it just that their filters have increased. Them helps remember how silence was once peaceful. At the end of the day, Gen Z will never ditch technology completely; but do set boundaries for their online life so that it doesn’t feel like they are chained to a glowing screens twenty-four hours a day.",
     ],
   },
   {
-    slug: "the-things-we-cant-put-into-words", tag: "Prose", title: "The Things We Can't Put Into Words", dek: "on music, and saying what words cannot", cover: '', alt: "headphones resting on an open songbook", author: "Utsavi", date: 'Nov 2026', readTime: "1",
+    slug: "the-things-we-cant-put-into-words", tag: "Prose", title: "The Things We Can't Put Into Words", dek: "on music, and saying what words cannot", cover: '/editions/nov26/articles/the-things-we-cant-put-into-words/cover.jpg', alt: "a painting of headphones on open sheet music by a window at sunset, ribbons of music carrying leaves outside", author: "Utsavi", date: 'Nov 2026', readTime: "1",
     body: [
       "Some feelings deserve much more than words alone can offer. They deserve a tune, a rhythm of their own. Music does exactly that; it gives expression to emotions we often struggle to articulate, making us feel seen and heard. Be it an orchestral symphony or a lyrical masterpiece, music holds a significant place in our lives. Its influence on us is perhaps far greater than we realise.",
       "A song like I Can Do It With a Broken Heart or Shut Up and Dance can instantly elevate one's mood. And as for the songs we find ourselves turning to on the gloomiest of days, I don't think examples are necessary. We all have them.",
