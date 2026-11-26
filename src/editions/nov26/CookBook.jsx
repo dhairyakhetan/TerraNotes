@@ -13,7 +13,7 @@ const T = { fontFamily: F.play, color: C.honey, lineHeight: "1" };
 const H = { fontFamily: F.hand, fontWeight: "700", color: C.honey };
 const LIST = { margin: "0", paddingLeft: "20px", fontFamily: F.fell, color: C.honey };
 const LABEL = ({ children, right, small }) => (
-  <div style={{ alignSelf: right ? "flex-end" : "flex-start", background: C.amber, padding: small ? "8px 14px" : "10px 18px", rotate: right ? "3deg" : "-4deg", boxShadow: "0 4px 8px rgba(0,0,0,.2)" }}>
+  <div style={{ alignSelf: right ? "flex-end" : "flex-start", background: C.amber, padding: small ? "8px 16px" : "8px 16px", rotate: right ? "3deg" : "-4deg", boxShadow: "0 4px 8px rgba(0,0,0,.2)" }}>
     <div style={{ fontFamily: F.play, fontSize: small ? "10px" : "11px", color: "#fff", textAlign: "right" }}>aquaterra</div>
     <div style={{ fontFamily: F.hand, fontSize: small ? "24px" : "30px", color: C.ink, lineHeight: "1" }}>{children}</div>
   </div>
@@ -22,16 +22,16 @@ const LABEL = ({ children, right, small }) => (
 const PAGES = [
   <>
     <div style={{ ...T, fontSize: "48px" }}>COOKING</div>
-    <div style={{ ...T, fontFamily: F.script, fontSize: "48px", paddingLeft: "26%", marginTop: "-6px" }}>Journal</div>
+    <div style={{ ...T, fontFamily: F.script, fontSize: "48px", paddingLeft: "26%", marginTop: "-8px" }}>Journal</div>
     <div style={{ fontFamily: F.hand, fontSize: "21px", color: C.honey, lineHeight: "1.15", paddingLeft: "26%" }}>A cozy look at whats trending in this season's cookbook</div>
     <div style={{ flex: "1", display: "flex", gap: "12px", alignItems: "flex-end" }}>
       <Slot label="photo: baker with pumpkin bread" fill="#c98a52" style={{ flex: "1", aspectRatio: "3 / 4" }} />
-      <div style={{ flex: "1", aspectRatio: "1 / 1", background: "#fff", padding: "7px", boxSizing: "border-box", boxShadow: "0 4px 10px rgba(0,0,0,.2)", rotate: "-3deg" }}><Slot label="photo: pumpkin soup" fill="#b86a2c" style={{ width: "100%", height: "100%" }} /></div>
+      <div style={{ flex: "1", aspectRatio: "1 / 1", background: "#fff", padding: "8px", boxSizing: "border-box", boxShadow: "0 4px 10px rgba(0,0,0,.2)", rotate: "-3deg" }}><Slot label="photo: pumpkin soup" fill="#b86a2c" style={{ width: "100%", height: "100%" }} /></div>
     </div>
   </>,
   <>
     <LABEL>Homemade<br />Treats</LABEL>
-    <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px", marginTop: "6px" }}>
+    <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px", marginTop: "8px" }}>
       <Slot label="photo: kneading dough" fill="#cfa77a" />
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
         <Slot label="photo: pie slice" fill="#a85a2a" style={{ flex: "1" }} />
@@ -42,7 +42,7 @@ const PAGES = [
   <>
     <div style={{ ...T, fontSize: "34px", textTransform: "uppercase" }}>Pumpkin Spice</div>
     <div style={{ ...T, fontFamily: F.script, fontSize: "42px", paddingLeft: "34%" }}>latte</div>
-    <div style={{ ...H, fontSize: "30px", marginTop: "6px" }}>Ingredients</div>
+    <div style={{ ...H, fontSize: "30px", marginTop: "8px" }}>Ingredients</div>
     <ul style={{ ...LIST, fontSize: "17px", lineHeight: "1.45" }}>
       {['1 tbsp brown sugar', '1/2 tbsp pumpkin puree', '1/2 tsp pumpkin pie spice', '1 tsp vanilla syrup', '1–2 shots espresso', '6 oz hot milk of your choice', 'Cinnamon (optional)', 'Whipped cream (optional)'].map((t) => <li key={t}>{t}</li>)}
     </ul>
@@ -67,13 +67,13 @@ const PAGES = [
       <div>100 g butter · 150 g brown sugar · 2 tbsp cinnamon</div>
       <div style={{ fontStyle: "italic", marginTop: "8px" }}>Frosting:</div>
       <div>100 g cream cheese · 40 g butter · 100 g powdered sugar · 1 tsp vanilla extract</div>
-      <div style={{ marginTop: "10px" }}>*makes 12*</div>
+      <div style={{ marginTop: "8px" }}>*makes 12*</div>
     </div>
   </>,
   <>
     <div style={{ fontFamily: F.play, fontSize: "11px", color: C.honey, textAlign: "center" }}>aquaterra</div>
     <div style={{ ...H, fontSize: "30px" }}>what to do?</div>
-    <ol style={{ ...LIST, paddingLeft: "22px", fontSize: "15px", lineHeight: "1.4" }}>
+    <ol style={{ ...LIST, paddingLeft: "24px", fontSize: "15px", lineHeight: "1.4" }}>
       {['Mix warm milk, yeast and sugar.', 'Add flour, egg and salt.', 'Add butter and knead for 8–10 minutes.', 'Let the dough rise for 1 hour.', 'Mix butter, brown sugar and cinnamon.', 'Roll out the dough, spread the filling and roll it up.', 'Cut into 12 rolls and let rise for 30–45 minutes.', 'Bake at 180°C for 20–25 minutes.', 'Mix the frosting ingredients and spread over warm rolls.'].map((t) => <li key={t}>{t}</li>)}
     </ol>
   </>,
@@ -81,7 +81,7 @@ const PAGES = [
 const TURN = 1100; // ms a page takes to turn (fall.css .fall-leaf3d)
 
 // a page's paper, with the spine's shadow on its spine side ('left' = the spine is on its left)
-const paper = (spine) => ({ background: "#fdfbf6", backgroundImage: `linear-gradient(to ${spine === 'left' ? 'right' : 'left'}, rgba(60,40,20,.2), rgba(60,40,20,.05) 7%, rgba(60,40,20,0) 14%)`, borderRadius: spine === 'left' ? "2px 6px 6px 2px" : "6px 2px 2px 6px", padding: spine === 'left' ? "26px 24px 24px 34px" : "26px 34px 24px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "10px" });
+const paper = (spine) => ({ background: "#fdfbf6", backgroundImage: `linear-gradient(to ${spine === 'left' ? 'right' : 'left'}, rgba(60,40,20,.2), rgba(60,40,20,.05) 7%, rgba(60,40,20,0) 14%)`, borderRadius: spine === 'left' ? "2px 6px 6px 2px" : "6px 2px 2px 6px", padding: spine === 'left' ? "24px 24px 24px 32px" : "24px 32px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "8px" });
 // the edges of a stack of `n` sheets under a page, drawn as stepped hard shadows (side: -1 left stack, 1 right)
 const edges = (n, side) => Array.from({ length: Math.min(12, 2 + n * 3) }, (_, i) => `${side * (i + 1) * 0.8}px ${(i + 1) * 0.7}px 0 ${i % 2 ? '#e7dfcc' : '#d6cab2'}`).join(', ');
 
@@ -114,7 +114,7 @@ export default function CookBook({ web }) {
   );
 
   return (
-    <section id="cookbook" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.bark, backgroundImage: "radial-gradient(ellipse at 50% 40%, rgba(255,214,150,.12), rgba(0,0,0,0) 60%)", padding: web ? "56px 0 50px" : "40px 0 40px", display: "flex", flexDirection: "column", alignItems: "center", gap: web ? "34px" : "26px", overflow: "hidden" }}>
+    <section id="cookbook" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.bark, backgroundImage: "radial-gradient(ellipse at 50% 40%, rgba(255,214,150,.12), rgba(0,0,0,0) 60%)", padding: web ? "56px 0 48px" : "40px 0 40px", display: "flex", flexDirection: "column", alignItems: "center", gap: web ? "32px" : "24px", overflow: "hidden" }}>
       <div style={{ width: `${W}px`, display: "flex", justifyContent: "space-between", fontFamily: F.ui, fontSize: "12px", color: C.cream }}><span>Aquaterra</span><span>Autumn Edition</span></div>
       {/* the stage: the book lies back a little, never moves, and stays centred */}
       <div style={{ perspective: "2200px", perspectiveOrigin: "50% 30%" }}>

@@ -56,7 +56,7 @@ export function Profile({ m, teams, onClose }) {
   const made = m.credit || list.find((t) => t.credit)?.credit;
   return (
     <Modal label={`${m.name}, ${m.role}`} onClose={onClose} width={660}>
-      <div style={{ position: "relative", background: C.polaroid, padding: "16px", rotate: "-1.2deg", boxShadow: "0 30px 80px rgba(0,0,0,.6)", color: C.ink, display: "flex", flexWrap: "wrap", gap: "18px 22px" }}>
+      <div style={{ position: "relative", background: C.polaroid, padding: "16px", rotate: "-1.2deg", boxShadow: "0 30px 80px rgba(0,0,0,.6)", color: C.ink, display: "flex", flexWrap: "wrap", gap: "16px 24px" }}>
         <SketchTape w={120} h={34} rot={-6} tone="kraft" style={{ top: "-16px", left: "40px" }} />
         <SketchTape w={100} h={30} rot={-38} tone="amber" style={{ bottom: "6px", left: "-26px" }} />
         <div style={{ position: "relative", flex: "1 1 240px", maxWidth: "320px", margin: "0 auto" }}>
@@ -64,10 +64,10 @@ export function Profile({ m, teams, onClose }) {
           {LEADS[m.name] && <Tape style={{ top: "-10px", left: "-10px", rotate: "-8deg", fontSize: "13px" }}>{LEADS[m.name]}</Tape>}
           {m.crown && <CrownOn />}
         </div>
-        <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "10px", minWidth: "0" }}>
+        <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "8px", minWidth: "0" }}>
           <div style={{ fontFamily: F.fell, fontSize: "34px", lineHeight: "1.05", color: C.brown }}>{m.name}</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-            {list.map((t) => <span key={t.label} style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "3px 10px", borderRadius: "999px", background: "#e7c9a4", fontFamily: F.ui, fontSize: "12px", fontWeight: "600", letterSpacing: ".04em", textTransform: "uppercase" }}><span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: t.color }} />{t.label}</span>)}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            {list.map((t) => <span key={t.label} style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "3px 8px", borderRadius: "999px", background: "#e7c9a4", fontFamily: F.ui, fontSize: "12px", fontWeight: "600", letterSpacing: ".04em", textTransform: "uppercase" }}><span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: t.color }} />{t.label}</span>)}
           </div>
           {made && <div style={{ fontFamily: F.hand, fontSize: "22px", lineHeight: "1.15", color: C.rust }}>{made}</div>}
           <p style={{ margin: "0", fontFamily: F.lora, fontStyle: "italic", fontSize: "16px", lineHeight: "1.55" }}>{m.bio || '[a few words about them]'}</p>
@@ -84,13 +84,13 @@ export function Profile({ m, teams, onClose }) {
 function Card({ m, j, team, onOpen }) {
   return (
     <span className={`fall-reveal fall-reveal-${team}`} style={{ display: "block", justifySelf: "center", width: "100%", maxWidth: "230px", animationDelay: `${j * 90}ms` }}>
-    <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "9px 9px 10px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
+    <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "8px 8px 8px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
       <SketchTape w={78} h={24} rot={j % 2 ? 6 : -5} tone={TAPES[j % 4]} curl={j % 2 ? 'left' : 'right'} style={{ top: "-12px", left: LEADS[m.name] ? "68%" : "50%", marginLeft: "-39px" }} />
       {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
       <span style={{ display: "block", position: "relative" }}>
         <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
       </span>
-      <span style={{ display: "block", paddingTop: "9px", textAlign: "center", fontFamily: F.fell, fontSize: "16px", color: C.brown, lineHeight: "1.2" }}>{m.name}</span>
+      <span style={{ display: "block", paddingTop: "8px", textAlign: "center", fontFamily: F.fell, fontSize: "16px", color: C.brown, lineHeight: "1.2" }}>{m.name}</span>
     </button>
     </span>
   );
@@ -105,8 +105,8 @@ export default function Team({ web, members, teams, onOpen }) {
   const crew = cur ? members.filter((m) => teamsOf(m).includes(cur.key)).sort((a, b) => (LEADS[b.name] ? 1 : 0) - (LEADS[a.name] ? 1 : 0)) : [];
   return (
     <>
-      <section id="members" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.paper, padding: web ? "36px 0 22px" : "26px 18px 20px", overflow: "hidden" }}>
-        <h2 style={{ margin: "0 0 10px", textAlign: "center", fontFamily: F.play, fontWeight: "400", fontSize: web ? "52px" : "28px", lineHeight: "1.1", color: "#2f2a28", textTransform: "none", letterSpacing: "0", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Quick, Before Fall Leaves!</h2>
+      <section id="members" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.paper, padding: web ? "36px 0 24px" : "24px 16px 20px", overflow: "hidden" }}>
+        <h2 style={{ margin: "0 0 8px", textAlign: "center", fontFamily: F.play, fontWeight: "400", fontSize: web ? "52px" : "28px", lineHeight: "1.1", color: "#2f2a28", textTransform: "none", letterSpacing: "0", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Quick, Before Fall Leaves!</h2>
         <div style={{ position: "relative", width: `${L.w}px`, height: `${L.h}px`, margin: "0 auto" }}>
           <div aria-hidden="true" style={{ position: "absolute", left: `${L.meet[0]}px`, top: `${L.meet[1]}px`, fontFamily: F.play, fontSize: `${L.meet[2]}px`, lineHeight: "1", color: "#2f2a28", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Meet the</div>
           {LEAVES.map((l, i) => <MapleLeaf key={l.key} leaf={l} at={L.at[i]} size={L.name} pressed={team === i} onPick={() => setTeam(team === i ? -1 : i)} />)}
@@ -115,13 +115,13 @@ export default function Team({ web, members, teams, onOpen }) {
         <p style={{ margin: "0", textAlign: "center", fontFamily: F.hand, fontSize: "22px", color: C.brown }}>tap a leaf to meet a team</p>
       </section>
       {cur && (
-        <section key={cur.key} ref={panel} id="team-grid" aria-live="polite" aria-label={`${cur.name} team`} className="fall-in" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: "#4a2a18", backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 20%, rgba(242,165,22,.12), rgba(242,165,22,0) 70%)", padding: "36px 18px 50px" }}>
-          <div style={{ maxWidth: "1040px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "26px" }}>
+        <section key={cur.key} ref={panel} id="team-grid" aria-live="polite" aria-label={`${cur.name} team`} className="fall-in" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: "#4a2a18", backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 20%, rgba(242,165,22,.12), rgba(242,165,22,0) 70%)", padding: "36px 16px 48px" }}>
+          <div style={{ maxWidth: "1040px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "24px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
               <h3 style={{ margin: "0", fontFamily: F.play, fontWeight: "500", fontSize: "44px", color: "#f2f1eb", textTransform: "none", letterSpacing: "0" }}>{cur.name}</h3>
               <button type="button" onClick={() => setTeam(-1)} style={{ all: "unset", cursor: "pointer", minHeight: "44px", padding: "0 16px", border: `1.5px solid ${C.sand}`, borderRadius: "999px", display: "flex", alignItems: "center", fontFamily: F.ui, fontSize: "13px", color: C.sand }}>Close</button>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "34px 24px", paddingTop: "10px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "32px 24px", paddingTop: "8px" }}>
               {crew.map((m, j) => <Card key={m.name} m={m} j={j} team={cur.key} onOpen={() => onOpen(m)} />)}
             </div>
           </div>

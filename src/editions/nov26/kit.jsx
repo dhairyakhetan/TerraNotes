@@ -19,13 +19,13 @@ export function Slot({ src, label, fill, textColor = '#fff', fit = 'cover', styl
   return (
     <div style={{ position: "relative", overflow: "hidden", background: fill, ...style }}>
       {src ? <img src={src} alt={label} loading="lazy" style={{ position: "absolute", inset: fit === 'contain' ? "12%" : "0", width: fit === 'contain' ? "76%" : "100%", height: fit === 'contain' ? "76%" : "100%", objectFit: fit, display: "block", filter: fit === 'contain' ? "drop-shadow(0 6px 8px rgba(0,0,0,.35))" : undefined }} />
-        : <span style={{ position: "absolute", left: "0", right: "0", bottom: "0", padding: "6px", fontFamily: F.ui, fontSize: "10px", lineHeight: "1.15", textAlign: "center", color: textColor }}>[{label}]</span>}
+        : <span style={{ position: "absolute", left: "0", right: "0", bottom: "0", padding: "8px", fontFamily: F.ui, fontSize: "10px", lineHeight: "1.15", textAlign: "center", color: textColor }}>[{label}]</span>}
     </div>
   );
 }
 
 // a small paper label ("Head of Design")
-export const Tape = ({ children, style }) => <div style={{ position: "absolute", background: "#e7c9a4", padding: "3px 8px", fontFamily: F.play, fontWeight: "700", fontSize: "11px", color: C.ink, boxShadow: "0 3px 6px rgba(0,0,0,.3)", lineHeight: "1.1", textAlign: "center", zIndex: "6", ...style }}>{children}</div>;
+export const Tape = ({ children, style }) => <div style={{ position: "absolute", background: "#e7c9a4", padding: "3px 8px", fontFamily: F.play, fontWeight: "600", fontSize: "11px", color: C.ink, boxShadow: "0 3px 6px rgba(0,0,0,.3)", lineHeight: "1.1", textAlign: "center", zIndex: "6", ...style }}>{children}</div>;
 
 // the round orange close button
 export const CloseButton = ({ onClose, label = 'Close', style }) => (
@@ -39,7 +39,7 @@ export function Modal({ label, onClose, width = 640, children }) {
   const box = useRef(null);
   useDialogA11y(true, box, onClose);
   return createPortal(
-    <div ref={box} role="dialog" aria-modal="true" aria-label={label} className="fall" style={{ position: "fixed", inset: "0", zIndex: "300", background: "rgba(20,12,6,.86)", display: "flex", padding: "28px 18px", boxSizing: "border-box", overflowY: "auto", overscrollBehavior: "contain" }}>
+    <div ref={box} role="dialog" aria-modal="true" aria-label={label} className="fall" style={{ position: "fixed", inset: "0", zIndex: "300", background: "rgba(20,12,6,.86)", display: "flex", padding: "28px 16px", boxSizing: "border-box", overflowY: "auto", overscrollBehavior: "contain" }}>
       <div onClick={onClose} style={{ position: "fixed", inset: "0", cursor: "zoom-out" }} />
       <div className="fall-in" style={{ position: "relative", width: "100%", maxWidth: `${width}px`, margin: "auto" }}>{children}</div>
     </div>,

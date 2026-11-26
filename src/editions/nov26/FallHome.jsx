@@ -42,8 +42,6 @@ const ESSENTIALS = [
 const TAPES = ['kraft', 'cream', 'amber', 'kraft'];
 // the contents page's read list: where each line sits on the picture (% of it)
 const CONTENTS = [['essentials', 'Autumn essentials', 62.8], ['strolls', 'City Strolls', 66.2], ['cookbook', 'Cooking journal', 69.5], ['articles', 'Articles', 72.8], ['members', 'Meet the team', 76.1], ['games', 'Games', 79.4]];
-// warm late-afternoon light over the dark sections: a low golden glow, very faint (painted under their content)
-const GLOW = (x, y) => `radial-gradient(ellipse 70% 55% at ${x} ${y}, rgba(242,165,22,.13), rgba(242,165,22,0) 70%)`;
 
 const go = (id) => (e) => { e.preventDefault(); byId(id)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); };
 const GAP = { scrollMarginTop: 'var(--nav-h, 0px)' }; // under AQ's nav inside AQ's website
@@ -69,7 +67,7 @@ export default function FallHome() {
       <Fun progress />
 
       {/* ---- the page's own menu ---- */}
-      <nav aria-label="Sections" style={{ display: "flex", flexWrap: "wrap", gap: "0 22px", justifyContent: "center", alignItems: "center", padding: "2px 16px", background: C.nav, fontFamily: F.ui, fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+      <nav aria-label="Sections" style={{ display: "flex", flexWrap: "wrap", gap: "0 24px", justifyContent: "center", alignItems: "center", padding: "2px 16px", background: C.nav, fontFamily: F.ui, fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
         <a href="#contents" onClick={go('contents')} style={{ ...NAV, color: C.gold, fontWeight: "600" }}>Terranotes</a>
         {[['essentials', 'Essentials'], ['strolls', 'Strolls'], ['cookbook', 'Cookbook'], ['articles', 'Articles'], ['members', 'Team'], ['games', 'Games']].map(([id, t]) => <a key={id} href={`#${id}`} onClick={go(id)} style={NAV}>{t}</a>)}
       </nav>
@@ -89,10 +87,10 @@ export default function FallHome() {
       </section>
 
       {/* ---- autumn essentials ---- */}
-      <section id="essentials" style={{ ...GAP, position: "relative", background: C.film, backgroundImage: GLOW('50%', '45%'), padding: "40px 14px 50px 38px", overflow: "hidden" }}>
+      <section id="essentials" style={{ ...GAP, position: "relative", background: C.film, padding: "40px 16px 48px 40px", overflow: "hidden" }}>
         <div aria-hidden="true" style={{ position: "absolute", left: "10px", top: "0", bottom: "0", width: "14px", backgroundImage: "radial-gradient(circle, #111 0 3px, transparent 4px)", backgroundSize: "14px 22px", backgroundRepeat: "repeat-y" }} />
         <div style={{ position: "relative", width: "100%", maxWidth: "680px", margin: "0 auto", aspectRatio: "1 / 1.1" }}>
-          <h2 style={{ position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", rotate: "-8deg", margin: "0", width: "90%", textAlign: "center", fontFamily: F.play, fontStyle: "italic", fontWeight: "700", fontSize: H2("84px", "42px"), lineHeight: "1.05", color: C.cream, textTransform: "none", letterSpacing: "0" }}>Autumn<br />Essentials</h2>
+          <h2 style={{ position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", rotate: "-8deg", margin: "0", width: "90%", textAlign: "center", fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: H2("84px", "42px"), lineHeight: "1.05", color: C.cream, textTransform: "none", letterSpacing: "0" }}>Autumn<br />Essentials</h2>
           {ESSENTIALS.map((e, i) => (
             <div key={e.label} className={`${e.anim} dz`} style={{ position: "absolute", left: `${e.x}%`, top: `${e.y}%`, width: "25%", aspectRatio: "1 / 1" }}>
               <div className="fall-tactile" style={{ position: "absolute", inset: "0" }}>
@@ -113,23 +111,23 @@ export default function FallHome() {
 
       {/* ---- the heads ---- */}
       {heads.length > 0 && (
-        <section id="heads" style={{ background: C.soil, backgroundImage: GLOW('50%', '30%'), padding: H2("46px 18px 60px", "32px 12px 44px") }}>
+        <section id="heads" style={{ background: C.soil, padding: H2("48px 16px 60px", "32px 12px 44px") }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: H2("44px", "30px") }}>
             <h2 style={{ margin: "0", fontFamily: F.play, fontWeight: "500", fontSize: H2("84px", "52px"), color: "#f2f1eb", textTransform: "none", letterSpacing: "0" }}>Heads</h2>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: H2("48px 72px", "26px 22px"), flexWrap: H2("wrap", "nowrap") }}>
               {heads.map((m, i) => i % 2 === 0 ? (
-                <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float dz" style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", width: H2("230px", "150px"), background: C.polaroid, padding: H2("13px 13px 15px", "8px 8px 10px"), boxSizing: "border-box", rotate: "6deg", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }}>
-                  <Tape style={{ top: "-18px", left: "-20px", rotate: "-10deg", padding: "5px 10px", fontSize: "13px" }}>Head of<br />Department</Tape>
+                <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float dz" style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", width: H2("230px", "150px"), background: C.polaroid, padding: H2("12px 12px 16px", "8px 8px 10px"), boxSizing: "border-box", rotate: "6deg", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }}>
+                  <Tape style={{ top: "-18px", left: "-20px", rotate: "-10deg", padding: "4px 8px", fontSize: "13px" }}>Head of<br />Department</Tape>
                   <SketchTape w={96} h={30} rot={7} tone="amber" style={{ top: "-14px", right: "-22px" }} />
                   <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
                   <span style={{ display: "block", paddingTop: H2("12px", "8px"), textAlign: "center", fontFamily: F.fell, fontSize: H2("23px", "16px"), color: C.brown }}>{m.name}</span>
                 </button>
               ) : (
-                <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float-b dz" style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+                <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float-b dz" style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
                   <span style={{ fontFamily: F.fell, fontSize: H2("28px", "18px"), color: C.sand, rotate: "-12deg" }}>{m.name}</span>
                   <span style={{ display: "block", position: "relative", width: H2("210px", "136px"), height: H2("210px", "136px") }}>
                     <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ width: H2("210px", "136px"), height: H2("210px", "136px"), borderRadius: "50%", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }} />
-                    <Tape style={{ bottom: "6px", right: "-18px", rotate: "-16deg", padding: "5px 10px", fontSize: "13px" }}>Head of<br />Department</Tape>
+                    <Tape style={{ bottom: "6px", right: "-18px", rotate: "-16deg", padding: "4px 8px", fontSize: "13px" }}>Head of<br />Department</Tape>
                     <SketchTape w={84} h={26} rot={-36} tone="kraft" style={{ top: "6px", left: "-18px" }} />
                   </span>
                 </button>
@@ -141,7 +139,7 @@ export default function FallHome() {
       {profile && <Profile m={profile} teams={edition.teams} onClose={() => setProfile(null)} />}
 
       {/* ---- games: Buddy's, and (inside AQ's website) the editions ---- */}
-      <section id="games" style={{ ...GAP, position: "relative", background: C.night, backgroundImage: GLOW('50%', '25%'), padding: "80px 18px 90px", overflow: "hidden" }}>
+      <section id="games" style={{ ...GAP, position: "relative", background: C.night, padding: "80px 16px 88px", overflow: "hidden" }}>
         <FallingLeaves count={H2(14, 8)} size={H2(18, 14)} opacity={0.8} seed={2} />
         <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: "28px", textAlign: "center" }}>
           <h2 style={{ margin: "0", fontFamily: F.play, fontWeight: "500", fontSize: H2("100px", "54px"), color: C.cream, letterSpacing: "0.02em", textTransform: "none" }}>GAMES</h2>
