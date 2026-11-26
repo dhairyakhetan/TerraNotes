@@ -90,7 +90,7 @@ function Card({ m, j, team, onOpen }) {
 export default function Team({ web, members, teams, onOpen }) {
   const [team, setTeam] = useState(-1);
   const panel = useRef(null);
-  useEffect(() => { if (team >= 0) panel.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' }); }, [team]); // bring the team into view
+  useEffect(() => { if (team >= 0) panel.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); }, [team]); // bring the team into view, its top under the nav
   const L = web ? WEB : PHONE;
   const cur = team >= 0 ? LEAVES[team] : null;
   const crew = cur ? members.filter((m) => teamsOf(m).includes(cur.key)).sort((a, b) => (LEADS[b.name] ? 1 : 0) - (LEADS[a.name] ? 1 : 0)) : [];
@@ -106,7 +106,7 @@ export default function Team({ web, members, teams, onOpen }) {
         <p style={{ margin: "0", textAlign: "center", fontFamily: F.hand, fontSize: "22px", color: C.brown }}>tap a leaf to meet a team</p>
       </section>
       {cur && (
-        <section key={cur.key} ref={panel} aria-live="polite" aria-label={`${cur.name} team`} className="fall-in" style={{ background: "#241810", backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 20%, rgba(242,165,22,.12), rgba(242,165,22,0) 70%)", padding: "36px 18px 50px" }}>
+        <section key={cur.key} ref={panel} id="team-grid" aria-live="polite" aria-label={`${cur.name} team`} className="fall-in" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: "#4a2a18", backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 20%, rgba(242,165,22,.12), rgba(242,165,22,0) 70%)", padding: "36px 18px 50px" }}>
           <div style={{ maxWidth: "1040px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "26px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
               <h3 style={{ margin: "0", fontFamily: F.play, fontWeight: "500", fontSize: "44px", color: "#f2f1eb", textTransform: "none", letterSpacing: "0" }}>{cur.name}</h3>

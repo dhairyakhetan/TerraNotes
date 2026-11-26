@@ -21,6 +21,8 @@ import { usePauseEach } from '../../lib/pauseOffscreen.js';
 import { articleLink } from '../../data/editions.js';
 import SketchTape from './SketchTape.jsx';
 import FallingLeaves from './Leaves.jsx';
+import Atmosphere from './Atmosphere.jsx';
+import Fun from './Fun.jsx';
 import Strolls from './Strolls.jsx';
 import CookBook from './CookBook.jsx';
 import Team, { Profile } from './Team.jsx';
@@ -61,6 +63,8 @@ export default function FallHome() {
       {web ? <WebHeader /> : <PhoneHeader current="home" />}
       {web ? <WebBuddy /> : <PhoneBuddy at={{ left: 330, top: 138 }} />}
       <EditionPills web={web} />
+      <Atmosphere />
+      <Fun progress />
 
       {/* ---- the page's own menu ---- */}
       <nav aria-label="Sections" style={{ display: "flex", flexWrap: "wrap", gap: "0 22px", justifyContent: "center", alignItems: "center", padding: "2px 16px", background: C.nav, fontFamily: F.ui, fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
