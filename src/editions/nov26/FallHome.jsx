@@ -1,7 +1,7 @@
 // November 2026's home page, "Fall" (src/editions/pages.js OWN_PAGES: both layouts use this one page). From the design
 // team's Fall Issue design: a cover contents page (a clickable read list), Autumn Essentials (the design's stickers),
 // City Strolls (Strolls.jsx: the site's own photos, tap for a closer look), the Cooking Journal (CookBook.jsx: a 3D
-// book that turns its pages), Articles, "Meet the team" (Team.jsx: photo maple leaves, tap a polaroid for a profile),
+// book that turns its pages), Articles (each card opens its page), "Meet the team" (Team.jsx: photo maple leaves, tap a polaroid for a profile),
 // the Heads, and Games. Everything flows top to bottom inside a fixed artboard (web 1440, phone 390) like every page
 // here; `web` picks the sizes. Palette, type and the pop-up: kit.jsx. Loops and hover states: fall.css (class "fall",
 // loops carry "dz"). Pictures: public/editions/nov26/fall/. The opening animation is the site's own (shared/IntroNotebook).
@@ -49,7 +49,7 @@ const GAP = { scrollMarginTop: 'var(--nav-h, 0px)' }; // under AQ's nav inside A
 export default function FallHome() {
   const web = useIsWeb();
   const edition = useEdition();
-  const [open, setOpen] = useState({}), [profile, setProfile] = useState(null);
+  const [profile, setProfile] = useState(null);
   const page = useRef(null);
   useEffect(() => { document.title = homeTitle(edition); }, [edition]);
   usePauseEach(page, '.dz'); // loops hold still once scrolled away
@@ -110,16 +110,16 @@ export default function FallHome() {
         <div style={{ position: "relative", maxWidth: "1040px", margin: "0 auto", display: "flex", flexWrap: "wrap", gap: "30px" }}>
           <h2 style={{ flex: "1 1 100%", margin: "0", textAlign: "center", fontFamily: F.play, fontWeight: "500", fontSize: H2("100px", "54px"), color: "#1b1410", letterSpacing: "0.02em", textTransform: "none" }}>ARTICLES</h2>
           {edition.articles.map((a, i) => {
-            // the card shows a short preview; Read more opens the whole piece in place (headings kept), the title opens its page
-            const text = a.body.map((b) => (typeof b === 'string' ? b : b.h2 || null)).filter(Boolean), isOpen = !!open[a.slug];
+            // the whole card is a link to the article's own page; it shows the start of the piece as a teaser
             const first = a.body.find((b) => typeof b === 'string') || '', preview = first.length > 280 ? `${first.slice(0, first.lastIndexOf(' ', 270))}…` : first;
             return (
-              <article key={a.slug} style={{ flex: "1 1 340px", background: C.cream, padding: "24px 22px 20px", boxShadow: "0 16px 34px rgba(0,0,0,.35)", display: "flex", flexDirection: "column", gap: "12px", rotate: `${i % 2 ? 0.6 : -0.6}deg`, boxSizing: "border-box" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", fontFamily: F.ui, fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: C.brown }}><span>{a.tag}</span><span>{a.author ? `By ${a.author}` : a.date}{a.readTime ? ` · ${a.readTime} min` : ''}</span></div>
-                <h3 style={{ margin: "0", fontFamily: F.play, fontSize: "27px", lineHeight: "1.15", textTransform: "none", letterSpacing: "0" }}><Link to={articleLink(a)} style={{ color: C.ink, textDecoration: "none" }}>{a.title}</Link></h3>
-                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.65", color: C.ink, whiteSpace: "pre-line" }}>{isOpen ? text.join('\n\n') : preview}</p>
-                <button type="button" aria-expanded={isOpen} onClick={() => setOpen((o) => ({ ...o, [a.slug]: !o[a.slug] }))} style={{ all: "unset", cursor: "pointer", alignSelf: "flex-start", minHeight: "44px", display: "flex", alignItems: "center", fontFamily: F.ui, fontWeight: "600", fontSize: "14px", color: C.brown, textDecoration: "underline", textUnderlineOffset: "4px" }}>{isOpen ? 'Show less' : 'Read more'}</button>
-              </article>
+              <Link key={a.slug} to={articleLink(a)} className="fall-artcard" aria-label={`${a.title}${a.author ? `, by ${a.author}` : ''}: read the article`} style={{ flex: "1 1 340px", background: C.cream, padding: "24px 22px 20px", boxShadow: "0 16px 34px rgba(0,0,0,.35)", display: "flex", flexDirection: "column", gap: "12px", rotate: `${i % 2 ? 0.6 : -0.6}deg`, boxSizing: "border-box", color: C.ink, textDecoration: "none" }}>
+                <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontFamily: F.ui, fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: C.brown }}><span>{a.tag}{a.featured ? ' · ★ featured' : ''}</span><span>{a.author ? `By ${a.author}` : a.date}{a.readTime ? ` · ${a.readTime} min` : ''}</span></span>
+                <span style={{ fontFamily: F.play, fontSize: "27px", fontWeight: "700", lineHeight: "1.15" }}>{a.title}</span>
+                {a.dek && <span style={{ fontFamily: F.hand, fontSize: "21px", lineHeight: "1.15", color: C.rust }}>{a.dek}</span>}
+                <span style={{ fontSize: "16px", lineHeight: "1.65", whiteSpace: "pre-line" }}>{preview}</span>
+                <span className="fall-artcard-go" style={{ marginTop: "auto", alignSelf: "flex-start", minHeight: "44px", display: "flex", alignItems: "center", gap: "8px", fontFamily: F.ui, fontWeight: "600", fontSize: "14px", color: C.brown }}>Read the article <span aria-hidden="true">→</span></span>
+              </Link>
             );
           })}
         </div>
