@@ -27,7 +27,7 @@ export const MEMBERS = [
   { name: 'Priyadarshini Hazra', role: 'Writing team', team: 'writing', photo: '/team/priyadarshini.webp', bio: 'Writing things I’d want to read myself.', instagram: 'pr1yadxrshini_' },
   { name: 'Rishavi Banerjee', role: 'Writing team', team: 'writing', photo: '/team/rishavi.webp', bio: 'Writer at heart, storyteller by nature, finding meaning in every word', instagram: 'the_awful_moon' },
   { name: 'Harshita', role: 'Design team', team: 'design', photo: '', bio: '', instagram: '' },
-  { name: 'Alisha Ahmed', role: 'Design team', team: 'design', photo: '', bio: '', instagram: '' },
+  { name: 'Alisha Ahmed', role: 'Design team', team: 'design', photo: '/team/alisha.webp', bio: 'visuals made with love, caffeine & an unhealthy obsession with making things look cool. ★', instagram: 'al.cvre' },
   { name: 'Diya Choudhury', role: 'Design team', team: 'design', photo: '', bio: '', instagram: '' },
   { name: 'Dhwani Sethia', role: 'Insta team', team: 'insta', photo: '', bio: '', instagram: '' },
   { name: 'Manya Chhabra', role: 'Insta team', team: 'insta', photo: '', bio: '', instagram: '' },
