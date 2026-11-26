@@ -19,7 +19,7 @@ const PAGE_FILES = [
   ['rolls-left', 'Cinnamon rolls. Ingredients. Dough: 500 g flour; 250 ml warm milk; 7 g dry yeast; 75 g sugar; 1 egg; 75 g butter; ½ tsp salt. Filling: 100 g butter; 150 g brown sugar; 2 tbsp cinnamon. *makes 12*'],
   ['rolls-right', 'aquaterra. Frosting: 100 g cream cheese; 40 g butter; 100 g powdered sugar; 1 tsp vanilla extract. What to do? Mix warm milk, yeast and sugar. Add flour, egg and salt. Add butter and knead for 8-10 minutes. Let the dough rise for 1 hour. Mix butter, brown sugar and cinnamon. Roll out the dough, spread the filling and roll it up. Cut into 12 rolls and let rise for 30-45 minutes. Bake at 180°C for 20-25 minutes. Mix the frosting ingredients and spread over warm rolls.'],
 ];
-const PAGES = PAGE_FILES.map(([name, words]) => <img key={name} src={img(`cookbook/${name}.webp`)} alt={words} loading="lazy" decoding="async" draggable="false" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />);
+const PAGES = PAGE_FILES.map(([name, words]) => <img key={name} src={img(`cookbook/${name}.webp`)} alt={words} decoding="async" draggable="false" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />);
 // the pictures' page shape (581 × 788) and the binder clip on top of the spine, in the same picture pixels
 const RATIO = 788 / 581;
 const CLIP = { w: 290, h: 238, x: 446, y: -234, spine: 581 };

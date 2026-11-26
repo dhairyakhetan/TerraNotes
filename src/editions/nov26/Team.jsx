@@ -203,12 +203,18 @@ function Card({ m, j, team, onOpen }) {
 
 export default function Team({ web, members, teams, onOpen, profileOpen }) {
   const [open, setOpen] = useState(null); // { i, from: the leaf's button }
+  const section = useRef(null);
+  useEffect(() => { // fetch the team's photos once the section is near, so a box never opens on blank polaroids
+    const el = section.current; if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); members.forEach((m) => { if (m.photo) { const i = new Image(); i.src = m.photo; } }); }, { rootMargin: '800px 0px' });
+    io.observe(el); return () => io.disconnect();
+  }, [members]);
   const L = web ? WEB : PHONE;
   const cur = open ? LEAVES[open.i] : null;
   const crew = cur ? members.filter((m) => teamsOf(m).includes(cur.key)).sort((a, b) => (LEADS[b.name] ? 1 : 0) - (LEADS[a.name] ? 1 : 0)) : [];
   return (
     <>
-      <section id="members" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.paper, padding: web ? "36px 0 24px" : "24px 16px 20px", overflow: "hidden" }}>
+      <section id="members" ref={section} style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.paper, padding: web ? "36px 0 24px" : "24px 16px 20px", overflow: "hidden" }}>
         <h2 style={{ margin: "0 0 8px", textAlign: "center", fontFamily: F.play, fontWeight: "400", fontSize: web ? "52px" : "28px", lineHeight: "1.1", color: "#2f2a28", textTransform: "none", letterSpacing: "0", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Quick, Before Fall Leaves!</h2>
         <div style={{ position: "relative", width: `${L.w}px`, height: `${L.h}px`, margin: "0 auto" }}>
           <div aria-hidden="true" style={{ position: "absolute", left: `${L.meet[0]}px`, top: `${L.meet[1]}px`, fontFamily: F.play, fontSize: `${L.meet[2]}px`, lineHeight: "1", color: "#2f2a28", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Meet the</div>

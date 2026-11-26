@@ -1,7 +1,8 @@
 // November's small surprises (FallHome.jsx and Article.jsx draw it), in the pop-up layer:
 // - a reading-progress line along the top of the home page (progress: the article pages have their own);
 // - a kulhad cup (bottom left) that pours an autumn fortune, as many as you like;
-// - clicking empty page space rakes up a little pile of leaves (toasts at 10 and 30 piles);
+// - clicking empty page space (not text, not right after a scroll, one pile per 0.7s) rakes up a little pile of leaves
+//   (toasts at 10 and 30 piles);
 // - secret words typed anywhere: "chai", "autumn" / "fall" (a leaf storm), "boo" and the Konami code (Buddy flies by),
 //   "pujo".
 // None of it runs while Buddy's games are open (their keys are the games'); the cup sits under the games' backdrop.
@@ -40,7 +41,7 @@ export default function Fun({ progress = false }) {
   const [toast, setToast] = useState(null);
   const [bursts, setBursts] = useState([]), [storm, setStorm] = useState(0), [ghost, setGhost] = useState(0);
   const bar = useRef(null), cup = useRef(null), again = useRef(null), last = useRef(-1), sips = useRef(0), raked = useRef(0);
-  const toastTimer = useRef(0), restTimer = useRef(0);
+  const toastTimer = useRef(0), restTimer = useRef(0), lastRake = useRef(0), lastScroll = useRef(0);
   const [away, setAway] = useState(false);
 
   const say = (msg) => { setToast(msg); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setToast(null), 2400); };
@@ -66,7 +67,10 @@ export default function Fun({ progress = false }) {
     const onClick = (e) => { // a click on empty page space rakes up leaves
       if (e.defaultPrevented || gameOpen()) return;
       const t = e.composedPath()[0];
-      if (t?.closest?.('a,button,input,textarea,select,label,[role=button],[role=dialog],img,svg,video,canvas')) return;
+      if (t?.closest?.('a,button,input,textarea,select,label,[role=button],[role=dialog],img,svg,video,canvas,p,h1,h2,h3,h4,li,blockquote')) return;
+      const now = performance.now();
+      if (now - lastRake.current < 700 || now - lastScroll.current < 400) return; // one pile per tap: not a quick repeat, not the tap that stops a scroll
+      lastRake.current = now;
       burst(e.clientX, e.clientY, 9);
       raked.current += 1;
       if (raked.current === 10) say('10 piles raked. Fall is proud of you.');
@@ -88,6 +92,7 @@ export default function Fun({ progress = false }) {
     };
     const draw = () => { ticking = false; const h = document.documentElement, max = h.scrollHeight - innerHeight; if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; };
     const onScroll = () => {
+      lastScroll.current = performance.now();
       setAway(true); clearTimeout(restTimer.current); restTimer.current = setTimeout(() => setAway(false), 1200);
       if (progress && !ticking) { ticking = true; requestAnimationFrame(draw); }
     };

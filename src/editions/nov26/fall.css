@@ -55,12 +55,12 @@ html[data-tn-teambox] .fall-drift,html[data-tn-teambox] .fall-sway,:host([data-t
 .fall-reveal-design{animation-name:fall-rv-drop}
 .fall-reveal-tech{animation-name:fall-rv-rise}
 .fall-reveal-insta{animation-name:fall-rv-pop}
-.fall-reveal-writing{animation-name:fall-rv-flutter;animation-duration:.6s}
+.fall-reveal-writing{animation-name:fall-rv-flutter}
 .fall-reveal-heads{animation-name:fall-rv-rise}
 @keyframes fall-rv-drop{from{opacity:0;transform:translateY(-60px) rotate(-14deg)}to{opacity:1;transform:none}}
 @keyframes fall-rv-rise{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
 @keyframes fall-rv-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.06)}100%{transform:none}}
-@keyframes fall-rv-flutter{0%{opacity:0;transform:translate(-30px,-70px) rotate(-18deg)}35%{opacity:1;transform:translate(22px,-34px) rotate(10deg)}70%{transform:translate(-10px,-8px) rotate(-4deg)}100%{transform:none}}
+@keyframes fall-rv-flutter{from{opacity:0;transform:translate(-18px,-36px) rotate(-8deg)}to{opacity:1;transform:none}}
 .fall .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.fall-artcard,.fall-artcard .fall-artcard-go>span{transition:none}.fall-tactile{transition:none}.fall-reveal{animation:none}.fall-pop,.fall-hot,.fall-leafbtn,.fall-card,.fall-snap,.fall-leaf3d{transition:none}.fall-in,.fall-turning .fall-bend,.fall-turning .fall-shade{animation:none}}
 

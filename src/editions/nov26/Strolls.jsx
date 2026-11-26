@@ -31,7 +31,7 @@ function Snap({ s, at, i, web, onOpen }) {
   return (
     <button type="button" className={`fall-snap ${FLOATS[i % 3]} dz`} onClick={onOpen} aria-label={`Closer look: ${s.caption}`} style={{ all: "unset", display: "block", cursor: "zoom-in", ...place, width: `${w}px`, boxSizing: "border-box", padding: `${pad}px ${pad}px 0`, background: "#fffef8", rotate: `${r}deg`, boxShadow: "0 10px 24px rgba(61,48,47,.3)", zIndex: "2" }}>
       <span style={{ display: "block", position: "relative", aspectRatio: s.p ? "3 / 4" : "4 / 3", overflow: "hidden", background: "#d8c7b1" }}>
-        <img src={file(s.src)} alt="" loading="lazy" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        <img src={file(s.src)} alt="" decoding="async" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
       </span>
       <span style={{ display: "block", padding: web ? "8px 2px 8px" : "4px 1px 8px", fontFamily: F.hand, fontWeight: "700", fontSize: web ? "21px" : "15px", lineHeight: "1.1", color: C.brown, textAlign: "center" }}>{s.caption}</span>
     </button>
