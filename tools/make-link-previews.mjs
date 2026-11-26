@@ -40,8 +40,14 @@ const SIZE = new Map(); // picture → [w, h], so every frame takes its picture'
 const fit = (src, maxW, maxH) => { const [w, h] = SIZE.get(src); const k = Math.min(maxW / w, maxH / h); return [Math.round(w * k), Math.round(h * k)]; };
 
 // the edition's paper: September a ruled notebook page, October bright Pujo cream with its ribbon, dots and a toran;
-// an edition not listed here gets its plain page colour until it's given its own (and its own line in TAGLINE)
+// November a torn band of autumn leaves on warm cream; an edition not listed here gets its plain page colour until it's given its own (and its own line in TAGLINE)
 function paper(id, C) {
+  if (id === 'nov26') { // the fall issue: warm cream paper with a soft vignette, a torn band of fallen leaves along the top
+    const zig = Array.from({ length: 41 }, (_, i) => `${(i * 2.5).toFixed(1)}% ${i % 2 ? 78 : 100}%`).join(',');
+    return `body{background:radial-gradient(ellipse 85% 75% at 42% 45%,#fbf1e2 0%,#f1e1c8 60%,#e3cba6 100%)}
+    body::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(90,45,15,.22);pointer-events:none}
+    .fallband{position:absolute;left:0;right:0;top:0;height:58px;background:url(${data(withBase('/editions/nov26/fall/leaves-1.webp'))}) center 40%/cover;clip-path:polygon(0 0,100% 0,${zig.split(',').reverse().join(',')});filter:drop-shadow(0 3px 2px rgba(60,25,8,.3))}`;
+  }
   if (id !== 'sep26' && id !== 'oct26') return `body{background:${C.page}}`;
   if (id === 'sep26') return `
     body{background:${C.page};background-image:linear-gradient(to right,transparent 0 108px,rgba(229,72,77,.55) 108px 110px,transparent 110px),repeating-linear-gradient(to bottom,transparent 0 31px,rgba(61,123,253,.18) 31px 32px);background-position:0 0,0 14px}
@@ -67,7 +73,7 @@ function shell(e, inner, extraCss = '') {
   .badge b{display:block;font:400 64px/1 ${F.head};letter-spacing:-1px;margin:2px 0}
   .logo{display:flex;align-items:center;gap:12px} .logo .g{width:58px;height:58px} .logo .w{height:32px;display:block}
   ${extraCss}
-  </style></head><body>${sep ? '<div class="holes"><i style="top:120px"></i><i style="top:300px"></i><i style="top:480px"></i></div>' : e.id === 'oct26' ? toran(C) : ''}${inner}</body></html>`;
+  </style></head><body>${sep ? '<div class="holes"><i style="top:120px"></i><i style="top:300px"></i><i style="top:480px"></i></div>' : e.id === 'oct26' ? toran(C) : e.id === 'nov26' ? '<div class="fallband"></div>' : ''}${inner}</body></html>`;
 }
 
 function editionCard(e) {
@@ -100,6 +106,8 @@ function editionCard(e) {
     <div class="foot logo"><img class="g" src="${globe}"><img class="w" src="${word}"></div>`, css);
 }
 
+// November's article cards also quote the piece's opening lines (the writer's words, as written)
+const teaser = (a) => { const t = a.body.find((b) => typeof b === 'string') || ''; return t.length > 210 ? `${t.slice(0, t.lastIndexOf(' ', 200))}…` : t; };
 function articleCard(e, a) {
   const d = editionData(e.number), { colors: C, fonts: F } = d.look, sep = e.id === 'sep26', t = tagOf(a);
   const src = cover(a), [w, h] = fit(src, 400, 440), x0 = sep ? 150 : 76, top = Math.round((630 - h - 24) / 2) + 14;
@@ -113,11 +121,12 @@ function articleCard(e, a) {
   .tag{align-self:flex-start;margin-top:22px;background:${t.color};color:${t.ink};border:2.5px solid ${C.ink};border-radius:999px;padding:6px 16px;font:700 16px/1 ${F.mono};letter-spacing:2px;text-transform:uppercase}
   h1{margin:16px 0 0;font:400 60px/0.98 ${F.head};text-transform:uppercase;letter-spacing:-1px;color:${C.ink}}
   .dek{margin-top:14px;font:700 32px/1.05 ${F.hand};color:${C.hand}}
+  .ex{margin-top:20px;font:400 21px/1.45 ${F.read};color:${C.text};display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
   .by{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font:700 16px/1 ${F.mono};letter-spacing:2px;text-transform:uppercase;color:${C.text}}`;
   return shell(e, `
     <div class="hang"><div class="rope"></div><div class="peg"></div><img src="${src}"></div>
     <div class="right"><div class="ed">TerraNotes · No. ${pad(e.number)} · ${esc(e.month)}</div><div class="tag">${esc(a.tag)}</div>
-      <h1 id="t">${esc(a.title)}</h1><div class="dek">${esc(a.dek)}</div>
+      <h1 id="t">${esc(a.title)}</h1><div class="dek">${esc(a.dek)}</div>${e.id === 'nov26' ? `<div class="ex">${esc(teaser(a))}</div>` : ''}
       <div class="by"><span>${a.author ? `By ${esc(a.author)}` : 'TerraNotes'}</span><span class="logo"><img class="g" src="${globe}" style="width:44px;height:44px"><img class="w" src="${word}" style="height:24px"></span></div></div>`, css);
 }
 

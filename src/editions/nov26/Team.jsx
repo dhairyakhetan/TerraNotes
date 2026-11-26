@@ -71,55 +71,82 @@ function MapleLeaf({ leaf, at, pressed, onPick }) {
   );
 }
 
-// a team, opened from its leaf: the leaf zooms out (it grows, turns and fades) while a box of the leaf's own photo grows
-// from the leaf's spot into a card in the middle of the window, holding the team's polaroids; closing shrinks it back
-// into the leaf. Esc, the ✕ or a click outside closes it (not while a member's profile is open over it).
+// a team, opened from its leaf: the leaf itself turns into the box. One element starts clipped to the leaf's outline, at
+// the leaf's spot and tilt, showing the leaf's photo; in one motion its outline stretches out to the box's edges (every
+// point of the leaf slides out to the box's edge, a clip-path morph), it straightens and moves to the middle of the window,
+// the photo darkens, and the team's polaroids come in. Closing runs it back into the leaf. Esc, the ✕ or a click outside
+// closes it (not while a member's profile is open over it). Reduced motion: it simply opens and closes.
 const EASE = 'cubic-bezier(.22,1,.36,1)';
-function TeamBox({ leaf, crew, from, profileOpen, onOpen, onClose }) {
-  const box = useRef(null), ghost = useRef(null), back = useRef(null), inner = useRef(null), shut = useRef(null), closing = useRef(false);
-  const toLeaf = (r) => { // the transform that puts the box over the leaf's spot
-    const e = box.current.getBoundingClientRect();
-    return `translate(${r.left + r.width / 2 - (e.left + e.width / 2)}px, ${r.top + r.height / 2 - (e.top + e.height / 2)}px) scale(${r.width / e.width}, ${r.height / e.height})`;
+// the box, sized to each team (this edition's teams don't change): web [columns, width]; phones: two columns, full width
+const SIZE = { writing: [5, 1000], design: [4, 840], tech: [2, 480], insta: [2, 480], heads: [2, 480] };
+const PTS = [...HALF, ...HALF.slice(1).reverse().map(([x, y]) => [100 - x, y])]; // the leaf's outline (0-100), clockwise from its tip
+// the two clip-path polygons (px in the box): the leaf (size s, centred on the box) and the box's own edge, point for point,
+// with the box's corners added as extra points (in the leaf they sit on top of a neighbour, so they don't show)
+function shapes(W, H, s) {
+  const cx = W / 2, cy = H / 2, ang = ([x, y]) => Math.atan2(y - 50, x - 50);
+  const pts = PTS.map((p) => ({ leaf: [cx + ((p[0] - 50) * s) / 100, cy + ((p[1] - 50) * s) / 100], a: ang(p) }));
+  const edge = (a) => { const dx = Math.cos(a), dy = Math.sin(a), t = Math.min(cx / Math.abs(dx || 1e-9), cy / Math.abs(dy || 1e-9)); return [cx + dx * t, cy + dy * t]; };
+  pts.forEach((p) => { p.box = edge(p.a); });
+  for (const [x, y] of [[W, 0], [W, H], [0, H], [0, 0]]) { // corners: after the outline point just before their angle
+    const a = Math.atan2(y - cy, x - cx), norm = (v) => (v - pts[0].a + 4 * Math.PI) % (2 * Math.PI);
+    let i = 0; while (i + 1 < pts.length && norm(pts[i + 1].a) <= norm(a)) i++;
+    pts.splice(i + 1, 0, { leaf: pts[i].leaf, box: [x, y], a });
+  }
+  const poly = (k) => `polygon(${pts.map((p) => `${p[k][0].toFixed(1)}px ${p[k][1].toFixed(1)}px`).join(', ')})`;
+  return [poly('leaf'), poly('box')];
+}
+function TeamBox({ leaf, crew, from, web, profileOpen, onOpen, onClose }) {
+  const box = useRef(null), photo = useRef(null), shade = useRef(null), back = useRef(null), inner = useRef(null), shut = useRef(null), closing = useRef(false);
+  const [cols, width] = web ? SIZE[leaf.key] || [4, 840] : [2, null];
+  // where the leaf is, relative to the box (its tilt undone: the box turns as it goes)
+  const start = () => {
+    const r = from.getBoundingClientRect(), e = box.current.getBoundingClientRect(), t = (Math.abs(leaf.r) * Math.PI) / 180;
+    const s = r.width / (Math.cos(t) + Math.sin(t));
+    const [leafShape, boxShape] = shapes(e.width, e.height, s);
+    start.last = { sw: s };
+    return { move: `translate(${r.left + r.width / 2 - (e.left + e.width / 2)}px, ${r.top + r.height / 2 - (e.top + e.height / 2)}px) rotate(${leaf.r}deg)`, leafShape, boxShape };
+  };
+  const run = (forward, done) => {
+    const { move, leafShape, boxShape } = start(), ease = forward ? EASE : 'cubic-bezier(.5,0,.75,0)', ms = forward ? 680 : 460;
+    const k = (a, b) => (forward ? [a, b] : [b, a]);
+    box.current.animate(k({ transform: move, clipPath: leafShape, boxShadow: '0 0 0 rgba(0,0,0,0)' }, { transform: 'none', clipPath: boxShape, boxShadow: '0 30px 80px rgba(0,0,0,.6)' }), { duration: ms, easing: ease, fill: 'forwards' }).onfinish = done;
+    // the photo keeps the leaf's scale at the start (the leaf showed it at its own size), so its texture grows with the box
+    const { sw } = start.last, e = box.current.getBoundingClientRect(), z = Math.max(0.05, sw / Math.max(e.width, e.height));
+    photo.current.animate(k({ opacity: 1, transform: `scale(${z})` }, { opacity: 0.35, transform: 'scale(1)' }), { duration: ms, easing: ease, fill: 'forwards' });
+    shade.current.animate(k({ opacity: 0 }, { opacity: 1 }), { duration: ms, easing: ease, fill: 'forwards' });
+    back.current.animate(k({ opacity: 0 }, { opacity: 1 }), { duration: forward ? 360 : ms, easing: 'ease-out', fill: 'forwards' });
+    inner.current.animate(forward ? [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
   };
   useLayoutEffect(() => {
     shut.current?.focus({ preventScroll: true });
-    if (calm()) return;
-    const r = from.getBoundingClientRect();
-    box.current.animate([{ transform: toLeaf(r), borderRadius: '50%' }, { transform: 'none', borderRadius: '16px' }], { duration: 620, easing: EASE });
-    inner.current.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' });
-    back.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
-    ghost.current.animate([{ transform: `rotate(${leaf.r}deg) scale(1)`, opacity: 1 }, { transform: `rotate(${leaf.r + 30}deg) scale(3.2)`, opacity: 0 }], { duration: 640, easing: EASE, fill: 'forwards' });
+    if (!calm()) run(true, () => { box.current.getAnimations().forEach((a) => { a.commitStyles?.(); a.cancel(); }); box.current.style.clipPath = 'none'; });
   }, []);
   const close = () => {
     if (closing.current) return;
     closing.current = true;
     if (calm()) { onClose(); return; }
-    const r = from.getBoundingClientRect();
-    inner.current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
-    back.current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'forwards' });
-    box.current.animate([{ transform: 'none', borderRadius: '16px' }, { transform: toLeaf(r), borderRadius: '50%', opacity: 0.2 }], { duration: 380, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards' }).onfinish = onClose;
+    box.current.style.clipPath = '';
+    run(false, onClose);
   };
   useEffect(() => {
     const key = (e) => { if (e.key === 'Escape' && !profileOpen) { e.stopPropagation(); close(); } };
     document.addEventListener('keydown', key, true);
     return () => document.removeEventListener('keydown', key, true);
   }, [profileOpen]);
-  const r = from.getBoundingClientRect();
   return createPortal(
     <div className="fall" role="dialog" aria-modal="true" aria-label={`The ${leaf.name} team`} style={{ position: "fixed", inset: "0", zIndex: "250", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px 16px", boxSizing: "border-box" }}>
       <div ref={back} onClick={close} style={{ position: "absolute", inset: "0", background: "rgba(20,12,6,.8)", cursor: "zoom-out" }} />
-      <div ref={ghost} aria-hidden="true" style={{ position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, pointerEvents: "none", zIndex: "2" }}><LeafArt leaf={leaf} /></div>
-      <div ref={box} style={{ position: "relative", width: "min(1000px, 100%)", maxHeight: "calc(100dvh - 48px)", display: "flex", flexDirection: "column", borderRadius: "16px", overflow: "hidden", background: "#2a1a10", boxShadow: "0 30px 80px rgba(0,0,0,.6)", transformOrigin: "50% 50%" }}>
-        <img src={leaf.src} alt="" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", opacity: ".35" }} />
-        <div style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(30,16,8,.55), rgba(30,16,8,.85))" }} />
+      <div ref={box} style={{ position: "relative", width: width ? `min(${width}px, 100%)` : "100%", maxHeight: "calc(100dvh - 48px)", display: "flex", flexDirection: "column", borderRadius: "16px", overflow: "hidden", background: "#2a1a10", boxShadow: "0 30px 80px rgba(0,0,0,.6)", transformOrigin: "50% 50%" }}>
+        <img ref={photo} src={leaf.src} alt="" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", opacity: ".35", transformOrigin: "50% 50%" }} />
+        <div ref={shade} style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(30,16,8,.55), rgba(30,16,8,.85))" }} />
         <div ref={inner} style={{ position: "relative", display: "flex", flexDirection: "column", gap: "24px", padding: "24px 24px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
-            <h3 style={{ margin: "0", fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: "40px", lineHeight: "1.1", color: "#fff6e6", textTransform: "none", letterSpacing: "0" }}>{leaf.name}</h3>
+            <h3 style={{ margin: "0", fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: web ? "40px" : "32px", lineHeight: "1.1", color: "#fff6e6", textTransform: "none", letterSpacing: "0" }}>{leaf.name}</h3>
             <button ref={shut} type="button" onClick={close} aria-label="Close the team" style={{ all: "unset", cursor: "pointer", flex: "none", width: "44px", height: "44px", borderRadius: "50%", background: C.orange, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(124px, 1fr))", gap: "28px 20px", padding: "8px 4px 4px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: web ? "28px 24px" : "24px 16px", padding: "8px 4px 4px" }}>
             {crew.map((m, j) => <Card key={m.name} m={m} j={j} team={leaf.key} onOpen={() => onOpen(m)} />)}
           </div>
         </div>
@@ -188,7 +215,7 @@ export default function Team({ web, members, teams, onOpen, profileOpen }) {
         </div>
         <p style={{ margin: "0", textAlign: "center", fontFamily: F.hand, fontSize: "22px", color: C.brown }}>tap a leaf to meet a team</p>
       </section>
-      {cur && <TeamBox key={cur.key} leaf={cur} crew={crew} from={open.from} profileOpen={profileOpen} onOpen={onOpen} onClose={() => setOpen(null)} />}
+      {cur && <TeamBox key={cur.key} leaf={cur} crew={crew} from={open.from} web={web} profileOpen={profileOpen} onOpen={onOpen} onClose={() => setOpen(null)} />}
     </>
   );
 }

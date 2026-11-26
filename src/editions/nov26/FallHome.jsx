@@ -16,7 +16,6 @@ import { homeTitle, useEdition } from '../../lib/edition.js';
 import { useIsWeb } from '../../lib/layoutMode.js';
 import { byId } from '../../lib/dom.js';
 import { calm } from '../../lib/motion.js';
-import { teamsOf } from '../../lib/format.js';
 import { usePauseEach } from '../../lib/pauseOffscreen.js';
 import { articleLink } from '../../data/editions.js';
 import FallingLeaves from './Leaves.jsx';
@@ -26,7 +25,7 @@ import Strolls from './Strolls.jsx';
 import Articles from './Articles.jsx';
 import CookBook from './CookBook.jsx';
 import Team, { Profile } from './Team.jsx';
-import { C, F, img, Slot, Tape } from './kit.jsx';
+import { C, F, img, Slot } from './kit.jsx';
 import { cardCover } from '../../shared/ArticleCard.jsx';
 
 // Autumn Essentials: six of the design's stickers in circles round the title
@@ -55,7 +54,6 @@ export default function FallHome() {
 
   const H2 = (onWeb, onPhone) => (web ? onWeb : onPhone); // a size by layout
   const NAV = { color: "#e8dcc8", textDecoration: "none", minHeight: "44px", display: "flex", alignItems: "center" };
-  const heads = edition.members.filter((m) => teamsOf(m).includes('heads'));
 
   const body = (
     <div id="top" ref={page} className="fall" style={{ position: "relative", width: `${web ? 1440 : 390}px`, margin: "0 auto", overflow: "clip", background: C.dark, fontFamily: F.lora, color: C.ink }}>
@@ -105,31 +103,6 @@ export default function FallHome() {
 
       <Team web={web} members={edition.members} teams={edition.teams} onOpen={setProfile} profileOpen={!!profile} />
 
-      {/* ---- the heads ---- */}
-      {heads.length > 0 && (
-        <section id="heads" style={{ background: C.soil, padding: H2("48px 16px 60px", "32px 12px 44px") }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: H2("44px", "30px") }}>
-            <h2 style={{ margin: "0", fontFamily: F.play, fontWeight: "500", fontSize: H2("84px", "52px"), color: "#f2f1eb", textTransform: "none", letterSpacing: "0" }}>Heads</h2>
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: H2("48px 72px", "26px 22px"), flexWrap: H2("wrap", "nowrap") }}>
-              {heads.map((m, i) => i % 2 === 0 ? (
-                <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float dz" style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", width: H2("230px", "150px"), background: C.polaroid, padding: H2("12px 12px 16px", "8px 8px 10px"), boxSizing: "border-box", rotate: "6deg", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }}>
-                  <Tape style={{ top: "-18px", left: "-20px", rotate: "-10deg", padding: "4px 8px", fontSize: "13px" }}>Head of<br />Department</Tape>
-                  <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
-                  <span style={{ display: "block", paddingTop: H2("12px", "8px"), textAlign: "center", fontFamily: F.fell, fontSize: H2("23px", "16px"), color: C.brown }}>{m.name}</span>
-                </button>
-              ) : (
-                <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float-b dz" style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
-                  <span style={{ fontFamily: F.fell, fontSize: H2("28px", "18px"), color: C.sand, rotate: "-12deg" }}>{m.name}</span>
-                  <span style={{ display: "block", position: "relative", width: H2("210px", "136px"), height: H2("210px", "136px") }}>
-                    <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ width: H2("210px", "136px"), height: H2("210px", "136px"), borderRadius: "50%", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }} />
-                    <Tape style={{ bottom: "6px", right: "-18px", rotate: "-16deg", padding: "4px 8px", fontSize: "13px" }}>Head of<br />Department</Tape>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
       {profile && <Profile m={profile} teams={edition.teams} onClose={() => setProfile(null)} />}
 
       {/* ---- games: Buddy's, and (inside AQ's website) the editions ---- */}
