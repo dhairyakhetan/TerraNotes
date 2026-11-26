@@ -2,7 +2,8 @@
 // round four maple leaves, each cut out of an autumn photo with the team's name in gold script. Tap a leaf and that
 // team's polaroids drop in underneath; tap a polaroid (or a Head) for their profile in a themed pop-up (photo, team,
 // what they made, bio, Instagram).
-// LEAVES: the four teams (key: the team in team.js), each leaf's photo, tilt and spot (WEB / PHONE: x, y, size in px).
+// LEAVES: the four teams (key: the team in team.js), each leaf's photo, tilt and spot (WEB / PHONE: x, y, size in px),
+// sized so the whole section fits one screen.
 // LEADS: who leads which team (a tape on their polaroid and profile).
 import { useEffect, useId, useRef, useState } from 'react';
 import { calm } from '../../lib/motion.js';
@@ -19,8 +20,8 @@ const LEAVES = [
   { key: 'insta', name: 'Instagram', src: file('/editions/oct26/photos/misty-hills.webp'), tint: "sepia(1) saturate(2.6) hue-rotate(-14deg) contrast(1.35) brightness(.55)", r: -8, tr: 40 },
   { key: 'writing', name: 'Writing', src: file('/editions/oct26/photos/sky-on-fire.webp'), tint: "sepia(.4) saturate(1.5) hue-rotate(-8deg) contrast(1.1) brightness(.85)", r: 10, tr: -62 },
 ];
-const WEB = { w: 1100, h: 860, meet: [40, 40, 110], team: [720, 700, 130], at: [[560, -10, 400], [30, 230, 360], [270, 470, 360], [700, 370, 350]], name: 50 };
-const PHONE = { w: 354, h: 600, meet: [4, 10, 50], team: [178, 520, 64], at: [[150, 20, 210], [-10, 160, 200], [10, 360, 200], [170, 290, 190]], name: 30 };
+const WEB = { w: 1060, h: 640, meet: [40, 10, 92], team: [740, 518, 96], at: [[600, -20, 320], [60, 150, 290], [330, 320, 280], [700, 250, 280]], name: 42 };
+const PHONE = { w: 354, h: 470, meet: [4, 6, 44], team: [186, 402, 56], at: [[158, 10, 180], [-6, 118, 172], [26, 290, 170], [178, 218, 166]], name: 26 };
 // crown: true in team.js → the site's crown on their photo in the profile card only (top right: a lead's tape has the top
 // left), mirrored to tilt in; their badge, too, shows only in the profile card
 const CrownOn = () => <span aria-hidden="true" style={{ position: "absolute", top: "6px", right: "34px", zIndex: "7", transform: "scaleX(-1)" }}><Crown /></span>;
@@ -104,8 +105,8 @@ export default function Team({ web, members, teams, onOpen }) {
   const crew = cur ? members.filter((m) => teamsOf(m).includes(cur.key)).sort((a, b) => (LEADS[b.name] ? 1 : 0) - (LEADS[a.name] ? 1 : 0)) : [];
   return (
     <>
-      <section id="members" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.paper, padding: web ? "56px 0 40px" : "36px 18px 30px", overflow: "hidden" }}>
-        <h2 style={{ margin: "0 0 10px", textAlign: "center", fontFamily: F.play, fontWeight: "400", fontSize: web ? "64px" : "32px", lineHeight: "1.1", color: "#2f2a28", textTransform: "none", letterSpacing: "0", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Quick, Before Fall Leaves!</h2>
+      <section id="members" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.paper, padding: web ? "36px 0 22px" : "26px 18px 20px", overflow: "hidden" }}>
+        <h2 style={{ margin: "0 0 10px", textAlign: "center", fontFamily: F.play, fontWeight: "400", fontSize: web ? "52px" : "28px", lineHeight: "1.1", color: "#2f2a28", textTransform: "none", letterSpacing: "0", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Quick, Before Fall Leaves!</h2>
         <div style={{ position: "relative", width: `${L.w}px`, height: `${L.h}px`, margin: "0 auto" }}>
           <div aria-hidden="true" style={{ position: "absolute", left: `${L.meet[0]}px`, top: `${L.meet[1]}px`, fontFamily: F.play, fontSize: `${L.meet[2]}px`, lineHeight: "1", color: "#2f2a28", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Meet the</div>
           {LEAVES.map((l, i) => <MapleLeaf key={l.key} leaf={l} at={L.at[i]} size={L.name} pressed={team === i} onPick={() => setTeam(team === i ? -1 : i)} />)}

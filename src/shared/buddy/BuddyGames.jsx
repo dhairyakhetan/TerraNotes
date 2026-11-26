@@ -18,7 +18,7 @@ import { GAME_SKIN, GAMES_DECOR } from '../../editions/pages.js';
 // Buddy's games popup (mounted once in App.jsx; opened by openGames() in lib/buddyState.js, event 'aq-games').
 // Two tabs, each a <canvas> game drawn every frame with requestAnimationFrame (only while the popup is open):
 //   Snake: Buddy's head + a tail of wisps eating stars; arrows / WASD / swipe / the on-screen pad (keys light up while
-//          held, big screens). Made to feel quick: he glides between cells, turns queue (two), a turn past halfway to the
+//          held, big screens). Made to feel quick: classic blocky steps, cell to cell; turns queue (two), a turn past halfway to the
 //          next cell happens at once, swipes act mid-drag, the pad acts on press, a step's grace at walls; it speeds up a
 //          little per star; only the Play again button restarts.
 //   Float: flappy style; tap / click / space floats him up between the posts.
@@ -94,7 +94,7 @@ function Snake({ W, small }) {
       } else snake.pop();
     };
     const draw = (t, dt) => {
-      const a = state === 'playing' && !grace ? Math.min(1, acc / step()) : 1; // how far between the last cell and this one
+      const a = 1; // classic blocky movement: he jumps cell to cell on each step (no gliding in between)
       const at = (i) => { const c = snake[i], p = was[i] || was[was.length - 1] || c; return [(p[0] + (c[0] - p[0]) * a + 0.5) * C, (p[1] + (c[1] - p[1]) * a + 0.5) * C]; };
       g.save();
       if (shake > 0) { g.translate((Math.random() - 0.5) * 8 * shake, (Math.random() - 0.5) * 8 * shake); shake = Math.max(0, shake - dt * 3); }
@@ -110,7 +110,7 @@ function Snake({ W, small }) {
         g.closePath(); g.fillStyle = K.yellow; g.fill(); g.strokeStyle = K.ink; g.lineWidth = 1.5; g.stroke();
       }
       g.restore();
-      // tail: wisps that glide cell to cell, smaller and fainter towards the end (or the edition's beads)
+      // tail: wisps that step cell to cell, smaller and fainter towards the end (or the edition's beads)
       for (let i = snake.length - 1; i > 0; i--) {
         const [x, y] = at(i), k = 1 - i / (snake.length + 2);
         if (SK) { g.save(); g.translate(x, y); g.rotate(t / 1400 + i); SK.tail(g, C * (0.26 + 0.12 * k), K, A, i); g.restore(); continue; }

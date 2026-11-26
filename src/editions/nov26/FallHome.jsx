@@ -24,6 +24,7 @@ import FallingLeaves from './Leaves.jsx';
 import Atmosphere from './Atmosphere.jsx';
 import Fun from './Fun.jsx';
 import Strolls from './Strolls.jsx';
+import Articles from './Articles.jsx';
 import CookBook from './CookBook.jsx';
 import Team, { Profile } from './Team.jsx';
 import { C, F, img, Slot, Tape } from './kit.jsx';
@@ -75,7 +76,8 @@ export default function FallHome() {
 
       {/* ---- contents: the cover page, its read list is clickable ---- */}
       <section id="contents" style={{ ...GAP, background: C.cream, lineHeight: "0", display: "flex", justifyContent: "center" }}>
-        <div style={{ position: "relative", width: "100%", maxWidth: "640px" }}>
+        {/* on web the page is sized to the window's height (the artboard is zoomed: --web-zoom), so it all shows at once */}
+        <div style={{ position: "relative", width: web ? "clamp(440px, calc((100vh / var(--web-zoom, 1) - 190px) * 0.707), 640px)" : "100%", maxWidth: "640px" }}>
           <img src={img('contents.jpg')} alt="Terranotes fall issue contents page: @Aquaterra, November 2026, with the read list and a photo of apple pie beside an open book" width="880" height="1245" style={{ width: "100%", height: "auto", display: "block" }} />
           <div className="fall-float dz" style={{ position: "absolute", left: "49.7%", top: "50.6%", width: "44.9%", height: "29.4%" }}>
             <img src={img('contents-pie.jpg')} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", objectFit: "cover", boxShadow: "0 12px 26px rgba(61,48,47,.4)", display: "block" }} />
@@ -105,51 +107,28 @@ export default function FallHome() {
       <Strolls web={web} />
       <CookBook web={web} />
 
-      {/* ---- articles ---- */}
-      <section id="articles" style={{ ...GAP, position: "relative", background: C.brown, backgroundImage: GLOW('30%', '20%'), padding: "64px 18px 70px", overflow: "hidden" }}>
-        <FallingLeaves count={H2(14, 8)} size={H2(18, 14)} opacity={0.8} />
-        <div style={{ position: "relative", maxWidth: "1040px", margin: "0 auto", display: "flex", flexWrap: "wrap", gap: "30px" }}>
-          <h2 style={{ flex: "1 1 100%", margin: "0", textAlign: "center", fontFamily: F.play, fontWeight: "500", fontSize: H2("100px", "54px"), color: "#1b1410", letterSpacing: "0.02em", textTransform: "none" }}>ARTICLES</h2>
-          {edition.articles.map((a, i) => {
-            // the whole card is a link to the article's own page; it shows the start of the piece as a teaser
-            const first = a.body.find((b) => typeof b === 'string') || '', preview = first.length > 280 ? `${first.slice(0, first.lastIndexOf(' ', 270))}…` : first;
-            return (
-              <Link key={a.slug} to={articleLink(a)} className="fall-artcard" aria-label={`${a.title}${a.author ? `, by ${a.author}` : ''}: read the article`} style={{ flex: "1 1 340px", background: C.cream, padding: "24px 22px 20px", boxShadow: "0 16px 34px rgba(0,0,0,.35)", display: "flex", flexDirection: "column", gap: "12px", rotate: `${i % 2 ? 0.6 : -0.6}deg`, boxSizing: "border-box", color: C.ink, textDecoration: "none" }}>
-                <span style={{ display: "block", position: "relative", margin: "0 0 4px" }}>
-                  <Slot src={a.cover ? cardCover(a.cover) : ''} label={a.cover ? a.alt : 'cover coming soon'} fill={C.sand} textColor={C.ink} style={{ aspectRatio: "16 / 10", boxShadow: "0 6px 14px rgba(61,48,47,.25)" }} />
-                  <SketchTape w={96} h={28} rot={i % 2 ? 4 : -5} tone={i % 2 ? 'cream' : 'kraft'} curl={i % 2 ? 'left' : 'right'} style={{ top: "-16px", left: "50%", marginLeft: "-48px" }} />
-                </span>
-                <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontFamily: F.ui, fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: C.brown }}><span>{a.tag}{a.featured ? ' · ★ featured' : ''}</span><span>{a.author ? `By ${a.author}` : a.date}{a.readTime ? ` · ${a.readTime} min` : ''}</span></span>
-                <span style={{ fontFamily: F.play, fontSize: "27px", fontWeight: "700", lineHeight: "1.15" }}>{a.title}</span>
-                {a.dek && <span style={{ fontFamily: F.hand, fontSize: "21px", lineHeight: "1.15", color: C.rust }}>{a.dek}</span>}
-                <span style={{ fontSize: "16px", lineHeight: "1.65", whiteSpace: "pre-line" }}>{preview}</span>
-                <span className="fall-artcard-go" style={{ marginTop: "auto", alignSelf: "flex-start", minHeight: "44px", display: "flex", alignItems: "center", gap: "8px", fontFamily: F.ui, fontWeight: "600", fontSize: "14px", color: C.brown }}>Read the article <span aria-hidden="true">→</span></span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      <Articles web={web} articles={edition.articles} />
 
       <Team web={web} members={edition.members} teams={edition.teams} onOpen={setProfile} />
 
       {/* ---- the heads ---- */}
       {heads.length > 0 && (
-        <section id="heads" style={{ background: C.soil, backgroundImage: GLOW('50%', '30%'), padding: "46px 18px 60px" }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "44px" }}>
+        <section id="heads" style={{ background: C.soil, backgroundImage: GLOW('50%', '30%'), padding: H2("46px 18px 60px", "32px 12px 44px") }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: H2("44px", "30px") }}>
             <h2 style={{ margin: "0", fontFamily: F.play, fontWeight: "500", fontSize: H2("84px", "52px"), color: "#f2f1eb", textTransform: "none", letterSpacing: "0" }}>Heads</h2>
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "48px 72px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: H2("48px 72px", "26px 22px"), flexWrap: H2("wrap", "nowrap") }}>
               {heads.map((m, i) => i % 2 === 0 ? (
-                <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float dz" style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", width: "230px", background: C.polaroid, padding: "13px 13px 15px", boxSizing: "border-box", rotate: "6deg", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }}>
+                <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float dz" style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", width: H2("230px", "150px"), background: C.polaroid, padding: H2("13px 13px 15px", "8px 8px 10px"), boxSizing: "border-box", rotate: "6deg", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }}>
                   <Tape style={{ top: "-18px", left: "-20px", rotate: "-10deg", padding: "5px 10px", fontSize: "13px" }}>Head of<br />Department</Tape>
                   <SketchTape w={96} h={30} rot={7} tone="amber" style={{ top: "-14px", right: "-22px" }} />
                   <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
-                  <span style={{ display: "block", paddingTop: "12px", textAlign: "center", fontFamily: F.fell, fontSize: "23px", color: C.brown }}>{m.name}</span>
+                  <span style={{ display: "block", paddingTop: H2("12px", "8px"), textAlign: "center", fontFamily: F.fell, fontSize: H2("23px", "16px"), color: C.brown }}>{m.name}</span>
                 </button>
               ) : (
                 <button key={m.name} type="button" onClick={() => setProfile(m)} aria-label={`${m.name}: open profile`} className="fall-card fall-float-b dz" style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
-                  <span style={{ fontFamily: F.fell, fontSize: "28px", color: C.sand, rotate: "-12deg" }}>{m.name}</span>
-                  <span style={{ display: "block", position: "relative", width: "210px", height: "210px" }}>
-                    <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ width: "210px", height: "210px", borderRadius: "50%", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }} />
+                  <span style={{ fontFamily: F.fell, fontSize: H2("28px", "18px"), color: C.sand, rotate: "-12deg" }}>{m.name}</span>
+                  <span style={{ display: "block", position: "relative", width: H2("210px", "136px"), height: H2("210px", "136px") }}>
+                    <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ width: H2("210px", "136px"), height: H2("210px", "136px"), borderRadius: "50%", boxShadow: "0 18px 40px rgba(0,0,0,.55)" }} />
                     <Tape style={{ bottom: "6px", right: "-18px", rotate: "-16deg", padding: "5px 10px", fontSize: "13px" }}>Head of<br />Department</Tape>
                     <SketchTape w={84} h={26} rot={-36} tone="kraft" style={{ top: "6px", left: "-18px" }} />
                   </span>
