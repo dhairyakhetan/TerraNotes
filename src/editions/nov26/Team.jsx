@@ -7,19 +7,19 @@
 // LEADS: who leads which team (a tape on their polaroid and profile).
 import { useEffect, useId, useRef, useState } from 'react';
 import { calm } from '../../lib/motion.js';
-import { C, F, img, file, Slot, Tape, Modal, CloseButton } from './kit.jsx';
+import { C, F, img, Slot, Tape, Modal, CloseButton } from './kit.jsx';
 import { teamsOf, instagramUrl } from '../../lib/format.js';
 import { Crown, Badge } from '../../shared/TeamSection.jsx';
 
 export const LEADS = { 'Diya Choudhury': 'Head of Design', 'Dhairya Khetan': 'Head of Tech', 'Dhwani Sethia': 'Head of Instagram' };
 // each team's polaroids arrive their own way (fall.css .fall-reveal-<key>), one after another
 const LEAVES = [
-  { key: 'design', name: 'Design', src: file('/editions/oct26/photos/sun-through-leaves.webp'), tint: "sepia(.85) saturate(2.4) hue-rotate(-18deg) contrast(1.15) brightness(.72)", r: 12, tr: -18 },
-  { key: 'tech', name: 'Tech', src: img('leaf-pile.jpg'), tint: "saturate(1.1)", r: -20, tr: 32 },
-  { key: 'insta', name: 'Instagram', src: file('/editions/oct26/photos/misty-hills.webp'), tint: "sepia(1) saturate(2.6) hue-rotate(-14deg) contrast(1.35) brightness(.55)", r: -8, tr: 40 },
-  { key: 'writing', name: 'Writing', src: file('/editions/oct26/photos/sky-on-fire.webp'), tint: "sepia(.4) saturate(1.5) hue-rotate(-8deg) contrast(1.1) brightness(.85)", r: 10, tr: -62 },
+  { key: 'design', name: 'Design', src: img('leaves-1.webp'), r: 12, tr: -4 },
+  { key: 'tech', name: 'Tech', src: img('leaves-2.webp'), r: -20, tr: 4 },
+  { key: 'insta', name: 'Instagram', src: img('leaves-3.webp'), r: -8, tr: -3 },
+  { key: 'writing', name: 'Writing', src: img('leaves-4.webp'), r: 10, tr: 3 },
 ];
-const WEB = { w: 1060, h: 640, meet: [40, 10, 92], team: [740, 518, 96], at: [[600, -20, 320], [60, 150, 290], [330, 320, 280], [700, 250, 280]], name: 42 };
+const WEB = { w: 1060, h: 640, meet: [40, 10, 92], team: [740, 518, 96], at: [[600, -20, 320], [60, 150, 290], [330, 320, 280], [700, 250, 280]], name: 44 };
 const PHONE = { w: 354, h: 470, meet: [4, 6, 44], team: [186, 402, 56], at: [[158, 10, 180], [-6, 118, 172], [26, 290, 170], [178, 218, 166]], name: 26 };
 // crown: true in team.js → the site's crown on their photo in the profile card only (top right: a lead's tape has the top
 // left), mirrored to tilt in; their badge, too, shows only in the profile card
@@ -39,12 +39,19 @@ function MapleLeaf({ leaf, at, size, pressed, onPick }) {
     <button type="button" className="fall-leafbtn" onClick={onPick} aria-pressed={pressed} aria-label={`Show the ${leaf.name} team`} style={{ all: "unset", cursor: "pointer", position: "absolute", left: `${at[0]}px`, top: `${at[1]}px`, width: `${at[2]}px`, height: `${at[2]}px`, rotate: `${leaf.r}deg`, zIndex: "2" }}>
       <svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style={{ display: "block", overflow: "visible" }}>
         <defs><clipPath id={`${id}m`}><path d={LEAF} /><path d={STEM} /></clipPath></defs>
+        <defs>
+          <radialGradient id={`${id}d`} cx="50%" cy="46%" r="42%"><stop offset="0" stopColor="#1a0e06" stopOpacity=".62" /><stop offset=".7" stopColor="#1a0e06" stopOpacity=".28" /><stop offset="1" stopColor="#1a0e06" stopOpacity="0" /></radialGradient>
+        </defs>
         <g clipPath={`url(#${id}m)`}>
           <rect width="100" height="100" style={{ fill: C.brown }} />
-          <image href={leaf.src} width="100" height="100" preserveAspectRatio="xMidYMid slice" style={{ filter: leaf.tint }} />
+          <image href={leaf.src} width="100" height="100" preserveAspectRatio="xMidYMid slice" />
+          {/* a darker centre under the name, so it reads on any part of the photo */}
+          <rect width="100" height="100" style={{ fill: `url(#${id}d)` }} />
         </g>
+        <path d={LEAF} style={{ fill: "none", stroke: "rgba(40,20,8,.55)", strokeWidth: ".8", strokeLinejoin: "round" }} />
       </svg>
-      <span style={{ position: "absolute", left: "0", right: "0", top: "38%", textAlign: "center", fontFamily: F.script, fontSize: `${size}px`, color: C.gold, rotate: `${leaf.tr - leaf.r}deg`, textShadow: "0 2px 6px rgba(20,10,4,.7)", pointerEvents: "none" }}>{leaf.name}</span>
+      {/* the team's name: upright (the leaf's tilt undone, a little lean of its own), cream on the dark centre, with a dark edge */}
+      <span style={{ position: "absolute", left: "8%", right: "8%", top: "50%", translate: "0 -62%", textAlign: "center", fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: `${size}px`, lineHeight: "1", color: "#fff6e6", rotate: `${leaf.tr - leaf.r}deg`, textShadow: "0 0 2px #1a0e06, 0 1px 2px #1a0e06, 0 2px 10px rgba(26,14,6,.85)", WebkitTextStroke: "0.5px rgba(26,14,6,.6)", pointerEvents: "none", whiteSpace: "nowrap" }}>{leaf.name}</span>
     </button>
   );
 }
