@@ -5,7 +5,9 @@
 // LEAVES: the four teams (key: the team in team.js), each leaf's photo, tilt and spot (WEB / PHONE: x, y, size in px),
 // sized so the whole section fits one screen.
 // LEADS: who leads which team (a tape on their polaroid and profile).
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { portalRoot } from '../../lib/dom.js';
 import { calm } from '../../lib/motion.js';
 import { C, F, img, Slot, Tape, Modal, CloseButton } from './kit.jsx';
 import { teamsOf, instagramUrl } from '../../lib/format.js';
@@ -19,9 +21,10 @@ const LEAVES = [
   { key: 'tech', name: 'Tech', src: img('leaves-2.webp'), r: 12 },
   { key: 'insta', name: 'Instagram', src: img('leaves-3.webp'), r: -12 },
   { key: 'writing', name: 'Writing', src: img('leaves-4.webp'), r: 12 },
+  { key: 'heads', name: 'Heads', src: img('leaves-5.webp'), r: -12 },
 ];
-const WEB = { w: 1060, h: 700, meet: [40, 10, 92], team: [744, 584, 96], at: [[40, 160, 250], [290, 300, 250], [540, 160, 250], [790, 300, 250]] };
-const PHONE = { w: 354, h: 584, meet: [4, 6, 44], team: [188, 512, 56], at: [[8, 72, 164], [182, 152, 164], [8, 264, 164], [182, 344, 164]] };
+const WEB = { w: 1060, h: 700, meet: [40, 10, 92], team: [744, 584, 96], at: [[8, 170, 216], [220, 300, 216], [432, 170, 216], [644, 300, 216], [856, 170, 216]] };
+const PHONE = { w: 354, h: 668, meet: [4, 6, 44], team: [188, 580, 56], at: [[8, 72, 164], [182, 152, 164], [8, 264, 164], [182, 344, 164], [8, 456, 164]] };
 // crown: true in team.js → the site's crown on their photo in the profile card only (top right: a lead's tape has the top
 // left), mirrored to tilt in; their badge, too, shows only in the profile card
 const CrownOn = () => <span aria-hidden="true" style={{ position: "absolute", top: "6px", right: "34px", zIndex: "7", transform: "scaleX(-1)" }}><Crown /></span>;
@@ -36,29 +39,93 @@ const STEM = 'M49 66 Q54 82 64 97 L68 95.5 Q58 81 53 66 Z';
 
 // one leaf: the photo cut to its shape, and the team's name pressed into it: it lies across the leaf, tilts with it and
 // bends a little with its surface (a text path), cream with a dark edge, over a slightly darker centre so it reads
-function MapleLeaf({ leaf, at, pressed, onPick }) {
+function LeafArt({ leaf }) {
   const id = useId().replace(/:/g, '');
   const fs = Math.min(17, 66 / (leaf.name.length * 0.52)); // long names get smaller to stay inside the leaf
   return (
-    <button type="button" className="fall-leafbtn" onClick={onPick} aria-pressed={pressed} aria-label={`Show the ${leaf.name} team`} style={{ all: "unset", cursor: "pointer", position: "absolute", left: `${at[0]}px`, top: `${at[1]}px`, width: `${at[2]}px`, height: `${at[2]}px`, rotate: `${leaf.r}deg`, zIndex: "2" }}>
-      <svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style={{ display: "block", overflow: "visible" }}>
-        <defs>
-          <clipPath id={`${id}m`}><path d={LEAF} /><path d={STEM} /></clipPath>
-          <radialGradient id={`${id}d`} cx="50%" cy="46%" r="40%"><stop offset="0" stopColor="#1a0e06" stopOpacity=".5" /><stop offset=".7" stopColor="#1a0e06" stopOpacity=".2" /><stop offset="1" stopColor="#1a0e06" stopOpacity="0" /></radialGradient>
-          <path id={`${id}t`} d="M14 51 Q50 43 86 51" />
-          <filter id={`${id}s`} x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy=".6" stdDeviation=".7" floodColor="#1a0e06" floodOpacity=".8" /></filter>
-        </defs>
-        <g clipPath={`url(#${id}m)`}>
-          <rect width="100" height="100" style={{ fill: C.brown }} />
-          <image href={leaf.src} width="100" height="100" preserveAspectRatio="xMidYMid slice" />
-          <rect width="100" height="100" style={{ fill: `url(#${id}d)` }} />
-        </g>
-        <path d={LEAF} style={{ fill: "none", stroke: "rgba(40,20,8,.55)", strokeWidth: ".8", strokeLinejoin: "round" }} />
-        <text filter={`url(#${id}s)`} style={{ fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: `${fs}px`, fill: "#fff6e6", stroke: "rgba(26,14,6,.7)", strokeWidth: ".5", paintOrder: "stroke", letterSpacing: ".2px" }}>
-          <textPath href={`#${id}t`} startOffset="50%" textAnchor="middle">{leaf.name}</textPath>
-        </text>
-      </svg>
+    <svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style={{ display: "block", overflow: "visible" }}>
+      <defs>
+        <clipPath id={`${id}m`}><path d={LEAF} /><path d={STEM} /></clipPath>
+        <radialGradient id={`${id}d`} cx="50%" cy="46%" r="40%"><stop offset="0" stopColor="#1a0e06" stopOpacity=".5" /><stop offset=".7" stopColor="#1a0e06" stopOpacity=".2" /><stop offset="1" stopColor="#1a0e06" stopOpacity="0" /></radialGradient>
+        <path id={`${id}t`} d="M14 51 Q50 43 86 51" />
+        <filter id={`${id}s`} x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy=".6" stdDeviation=".7" floodColor="#1a0e06" floodOpacity=".8" /></filter>
+      </defs>
+      <g clipPath={`url(#${id}m)`}>
+        <rect width="100" height="100" style={{ fill: C.brown }} />
+        <image href={leaf.src} width="100" height="100" preserveAspectRatio="xMidYMid slice" />
+        <rect width="100" height="100" style={{ fill: `url(#${id}d)` }} />
+      </g>
+      <path d={LEAF} style={{ fill: "none", stroke: "rgba(40,20,8,.55)", strokeWidth: ".8", strokeLinejoin: "round" }} />
+      <text filter={`url(#${id}s)`} style={{ fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: `${fs}px`, fill: "#fff6e6", stroke: "rgba(26,14,6,.7)", strokeWidth: ".5", paintOrder: "stroke", letterSpacing: ".2px" }}>
+        <textPath href={`#${id}t`} startOffset="50%" textAnchor="middle">{leaf.name}</textPath>
+      </text>
+    </svg>
+  );
+}
+
+function MapleLeaf({ leaf, at, pressed, onPick }) {
+  return (
+    <button type="button" className="fall-leafbtn" onClick={(e) => onPick(e.currentTarget)} aria-pressed={pressed} aria-haspopup="dialog" aria-label={`Show the ${leaf.name} team`} style={{ all: "unset", cursor: "pointer", position: "absolute", left: `${at[0]}px`, top: `${at[1]}px`, width: `${at[2]}px`, height: `${at[2]}px`, rotate: `${leaf.r}deg`, zIndex: "2", visibility: pressed ? "hidden" : "visible" }}>
+      <LeafArt leaf={leaf} />
     </button>
+  );
+}
+
+// a team, opened from its leaf: the leaf zooms out (it grows, turns and fades) while a box of the leaf's own photo grows
+// from the leaf's spot into a card in the middle of the window, holding the team's polaroids; closing shrinks it back
+// into the leaf. Esc, the ✕ or a click outside closes it (not while a member's profile is open over it).
+const EASE = 'cubic-bezier(.22,1,.36,1)';
+function TeamBox({ leaf, crew, from, profileOpen, onOpen, onClose }) {
+  const box = useRef(null), ghost = useRef(null), back = useRef(null), inner = useRef(null), shut = useRef(null), closing = useRef(false);
+  const toLeaf = (r) => { // the transform that puts the box over the leaf's spot
+    const e = box.current.getBoundingClientRect();
+    return `translate(${r.left + r.width / 2 - (e.left + e.width / 2)}px, ${r.top + r.height / 2 - (e.top + e.height / 2)}px) scale(${r.width / e.width}, ${r.height / e.height})`;
+  };
+  useLayoutEffect(() => {
+    shut.current?.focus({ preventScroll: true });
+    if (calm()) return;
+    const r = from.getBoundingClientRect();
+    box.current.animate([{ transform: toLeaf(r), borderRadius: '50%' }, { transform: 'none', borderRadius: '16px' }], { duration: 620, easing: EASE });
+    inner.current.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' });
+    back.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    ghost.current.animate([{ transform: `rotate(${leaf.r}deg) scale(1)`, opacity: 1 }, { transform: `rotate(${leaf.r + 30}deg) scale(3.2)`, opacity: 0 }], { duration: 640, easing: EASE, fill: 'forwards' });
+  }, []);
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    if (calm()) { onClose(); return; }
+    const r = from.getBoundingClientRect();
+    inner.current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+    back.current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'forwards' });
+    box.current.animate([{ transform: 'none', borderRadius: '16px' }, { transform: toLeaf(r), borderRadius: '50%', opacity: 0.2 }], { duration: 380, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards' }).onfinish = onClose;
+  };
+  useEffect(() => {
+    const key = (e) => { if (e.key === 'Escape' && !profileOpen) { e.stopPropagation(); close(); } };
+    document.addEventListener('keydown', key, true);
+    return () => document.removeEventListener('keydown', key, true);
+  }, [profileOpen]);
+  const r = from.getBoundingClientRect();
+  return createPortal(
+    <div className="fall" role="dialog" aria-modal="true" aria-label={`The ${leaf.name} team`} style={{ position: "fixed", inset: "0", zIndex: "250", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px 16px", boxSizing: "border-box" }}>
+      <div ref={back} onClick={close} style={{ position: "absolute", inset: "0", background: "rgba(20,12,6,.8)", cursor: "zoom-out" }} />
+      <div ref={ghost} aria-hidden="true" style={{ position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, pointerEvents: "none", zIndex: "2" }}><LeafArt leaf={leaf} /></div>
+      <div ref={box} style={{ position: "relative", width: "min(1000px, 100%)", maxHeight: "calc(100dvh - 48px)", display: "flex", flexDirection: "column", borderRadius: "16px", overflow: "hidden", background: "#2a1a10", boxShadow: "0 30px 80px rgba(0,0,0,.6)", transformOrigin: "50% 50%" }}>
+        <img src={leaf.src} alt="" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", opacity: ".35" }} />
+        <div style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(30,16,8,.55), rgba(30,16,8,.85))" }} />
+        <div ref={inner} style={{ position: "relative", display: "flex", flexDirection: "column", gap: "24px", padding: "24px 24px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+            <h3 style={{ margin: "0", fontFamily: F.play, fontStyle: "italic", fontWeight: "600", fontSize: "40px", lineHeight: "1.1", color: "#fff6e6", textTransform: "none", letterSpacing: "0" }}>{leaf.name}</h3>
+            <button ref={shut} type="button" onClick={close} aria-label="Close the team" style={{ all: "unset", cursor: "pointer", flex: "none", width: "44px", height: "44px", borderRadius: "50%", background: C.orange, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(124px, 1fr))", gap: "28px 20px", padding: "8px 4px 4px" }}>
+            {crew.map((m, j) => <Card key={m.name} m={m} j={j} team={leaf.key} onOpen={() => onOpen(m)} />)}
+          </div>
+        </div>
+      </div>
+    </div>,
+    portalRoot(),
   );
 }
 
@@ -93,7 +160,7 @@ export function Profile({ m, teams, onClose }) {
 // a member's polaroid: a button that opens their profile
 function Card({ m, j, team, onOpen }) {
   return (
-    <span className={`fall-reveal fall-reveal-${team}`} style={{ display: "block", justifySelf: "center", width: "100%", maxWidth: "230px", animationDelay: `${j * 90}ms` }}>
+    <span className={`fall-reveal fall-reveal-${team}`} style={{ display: "block", justifySelf: "center", width: "100%", maxWidth: "230px", animationDelay: `${300 + j * 80}ms` }}>
     <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "8px 8px 8px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
       {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
       <span style={{ display: "block", position: "relative" }}>
@@ -105,12 +172,10 @@ function Card({ m, j, team, onOpen }) {
   );
 }
 
-export default function Team({ web, members, teams, onOpen }) {
-  const [team, setTeam] = useState(-1);
-  const panel = useRef(null);
-  useEffect(() => { if (team >= 0) panel.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); }, [team]); // bring the team into view, its top under the nav
+export default function Team({ web, members, teams, onOpen, profileOpen }) {
+  const [open, setOpen] = useState(null); // { i, from: the leaf's button }
   const L = web ? WEB : PHONE;
-  const cur = team >= 0 ? LEAVES[team] : null;
+  const cur = open ? LEAVES[open.i] : null;
   const crew = cur ? members.filter((m) => teamsOf(m).includes(cur.key)).sort((a, b) => (LEADS[b.name] ? 1 : 0) - (LEADS[a.name] ? 1 : 0)) : [];
   return (
     <>
@@ -118,24 +183,12 @@ export default function Team({ web, members, teams, onOpen }) {
         <h2 style={{ margin: "0 0 8px", textAlign: "center", fontFamily: F.play, fontWeight: "400", fontSize: web ? "52px" : "28px", lineHeight: "1.1", color: "#2f2a28", textTransform: "none", letterSpacing: "0", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Quick, Before Fall Leaves!</h2>
         <div style={{ position: "relative", width: `${L.w}px`, height: `${L.h}px`, margin: "0 auto" }}>
           <div aria-hidden="true" style={{ position: "absolute", left: `${L.meet[0]}px`, top: `${L.meet[1]}px`, fontFamily: F.play, fontSize: `${L.meet[2]}px`, lineHeight: "1", color: "#2f2a28", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Meet the</div>
-          {LEAVES.map((l, i) => <MapleLeaf key={l.key} leaf={l} at={L.at[i]} pressed={team === i} onPick={() => setTeam(team === i ? -1 : i)} />)}
+          {LEAVES.map((l, i) => <MapleLeaf key={l.key} leaf={l} at={L.at[i]} pressed={open?.i === i} onPick={(from) => setOpen({ i, from })} />)}
           <div aria-hidden="true" style={{ position: "absolute", left: `${L.team[0]}px`, top: `${L.team[1]}px`, fontFamily: F.play, fontSize: `${L.team[2]}px`, lineHeight: "1", color: "#2f2a28", textShadow: "0 2px 3px rgba(0,0,0,.12)" }}>Team!</div>
         </div>
         <p style={{ margin: "0", textAlign: "center", fontFamily: F.hand, fontSize: "22px", color: C.brown }}>tap a leaf to meet a team</p>
       </section>
-      {cur && (
-        <section key={cur.key} ref={panel} id="team-grid" aria-live="polite" aria-label={`${cur.name} team`} className="fall-in" style={{ scrollMarginTop: "var(--nav-h, 0px)", background: "#4a2a18", backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 20%, rgba(242,165,22,.12), rgba(242,165,22,0) 70%)", padding: "36px 16px 48px" }}>
-          <div style={{ maxWidth: "1040px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "24px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
-              <h3 style={{ margin: "0", fontFamily: F.play, fontWeight: "500", fontSize: "44px", color: "#f2f1eb", textTransform: "none", letterSpacing: "0" }}>{cur.name}</h3>
-              <button type="button" onClick={() => setTeam(-1)} style={{ all: "unset", cursor: "pointer", minHeight: "44px", padding: "0 16px", border: `1.5px solid ${C.sand}`, borderRadius: "999px", display: "flex", alignItems: "center", fontFamily: F.ui, fontSize: "13px", color: C.sand }}>Close</button>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "32px 24px", paddingTop: "8px" }}>
-              {crew.map((m, j) => <Card key={m.name} m={m} j={j} team={cur.key} onOpen={() => onOpen(m)} />)}
-            </div>
-          </div>
-        </section>
-      )}
+      {cur && <TeamBox key={cur.key} leaf={cur} crew={crew} from={open.from} profileOpen={profileOpen} onOpen={onOpen} onClose={() => setOpen(null)} />}
     </>
   );
 }

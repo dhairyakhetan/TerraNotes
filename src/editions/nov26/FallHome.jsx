@@ -103,7 +103,7 @@ export default function FallHome() {
 
       <Articles web={web} articles={edition.articles} />
 
-      <Team web={web} members={edition.members} teams={edition.teams} onOpen={setProfile} />
+      <Team web={web} members={edition.members} teams={edition.teams} onOpen={setProfile} profileOpen={!!profile} />
 
       {/* ---- the heads ---- */}
       {heads.length > 0 && (
