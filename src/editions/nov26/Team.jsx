@@ -14,7 +14,7 @@ import { teamsOf, instagramUrl } from '../../lib/format.js';
 import { Crown, Badge } from '../../shared/TeamSection.jsx';
 
 // LEADS: name → { team: their label in that team }
-export const LEADS = { 'Diya Choudhury': { design: 'Head of Design' }, 'Divya Rathi': { writing: 'Writing POC' }, 'Dhairya Khetan': { tech: 'Head of Tech' }, 'Dhwani Sethia': { insta: 'Head of Instagram' } };
+export const LEADS = { 'Diya Choudhury': { design: 'Head of Design' }, 'Divya Rathi': { writing: 'Head of Writing' }, 'Dhairya Khetan': { tech: 'Head of Tech' }, 'Dhwani Sethia': { insta: 'Head of Instagram' } };
 const leadIn = (name, team) => LEADS[name]?.[team]; // their label in this team's box
 const leadAll = (name) => Object.values(LEADS[name] || {}).join(' · '); // every label, for their profile
 // each team's polaroids arrive their own way (fall.css .fall-reveal-<key>), one after another
