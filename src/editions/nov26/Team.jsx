@@ -13,7 +13,10 @@ import { C, F, img, Slot, Tape, Modal, CloseButton } from './kit.jsx';
 import { teamsOf, instagramUrl } from '../../lib/format.js';
 import { Crown, Badge } from '../../shared/TeamSection.jsx';
 
-export const LEADS = { 'Diya Choudhury': 'Head of Design', 'Dhairya Khetan': 'Head of Tech', 'Dhwani Sethia': 'Head of Instagram' };
+// LEADS: name → { team: their label in that team }
+export const LEADS = { 'Diya Choudhury': { design: 'Head of Design', writing: 'Writing POC' }, 'Dhairya Khetan': { tech: 'Head of Tech' }, 'Dhwani Sethia': { insta: 'Head of Instagram' } };
+const leadIn = (name, team) => LEADS[name]?.[team]; // their label in this team's box
+const leadAll = (name) => Object.values(LEADS[name] || {}).join(' · '); // every label, for their profile
 // each team's polaroids arrive their own way (fall.css .fall-reveal-<key>), one after another
 // alternating: tilted left, right, left, right, and stepping high, low, high, low across the section (two columns on phones)
 const LEAVES = [
@@ -78,7 +81,7 @@ function MapleLeaf({ leaf, at, pressed, onPick }) {
 // closes it (not while a member's profile is open over it). Reduced motion: it simply opens and closes.
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 // the box, sized to each team (this edition's teams don't change): web [columns, width]; phones: two columns, full width
-const SIZE = { writing: [5, 1000], design: [5, 1000], tech: [2, 480], insta: [2, 480], heads: [2, 480] };
+const SIZE = { writing: [6, 1100], design: [5, 1000], tech: [2, 480], insta: [2, 480], heads: [2, 480] };
 const PTS = [...HALF, ...HALF.slice(1).reverse().map(([x, y]) => [100 - x, y])]; // the leaf's outline (0-100), clockwise from its tip
 // the two clip-path polygons (px in the box): the leaf (size s, centred on the box) and the box's own edge, point for point,
 // with the box's corners added as extra points (in the leaf they sit on top of a neighbour, so they don't show)
@@ -167,7 +170,7 @@ export function Profile({ m, teams, onClose }) {
       <div style={{ position: "relative", background: C.polaroid, padding: "16px", rotate: "-1.2deg", boxShadow: "0 30px 80px rgba(0,0,0,.6)", color: C.ink, display: "flex", flexWrap: "wrap", gap: "16px 24px" }}>
         <div style={{ position: "relative", flex: "1 1 240px", maxWidth: "320px", margin: "0 auto" }}>
           <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
-          {LEADS[m.name] && <Tape style={{ top: "-10px", left: "-10px", rotate: "-8deg", fontSize: "13px" }}>{LEADS[m.name]}</Tape>}
+          {LEADS[m.name] && <Tape style={{ top: "-10px", left: "-10px", rotate: "-8deg", fontSize: "13px" }}>{leadAll(m.name)}</Tape>}
           {m.crown && <CrownOn />}
         </div>
         <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "8px", minWidth: "0" }}>
@@ -191,7 +194,7 @@ function Card({ m, j, team, onOpen }) {
   return (
     <span className={`fall-reveal fall-reveal-${team}`} style={{ display: "block", justifySelf: "center", width: "100%", maxWidth: "230px", animationDelay: `${180 + j * 45}ms` }}>
     <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "8px 8px 8px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
-      {LEADS[m.name] && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{LEADS[m.name]}</Tape>}
+      {leadIn(m.name, team) && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{leadIn(m.name, team)}</Tape>}
       <span style={{ display: "block", position: "relative" }}>
         <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
       </span>
@@ -211,7 +214,7 @@ export default function Team({ web, members, teams, onOpen, profileOpen }) {
   }, [members]);
   const L = web ? WEB : PHONE;
   const cur = open ? LEAVES[open.i] : null;
-  const crew = cur ? members.filter((m) => teamsOf(m).includes(cur.key)).sort((a, b) => (LEADS[b.name] ? 1 : 0) - (LEADS[a.name] ? 1 : 0)) : [];
+  const crew = cur ? members.filter((m) => teamsOf(m).includes(cur.key)).sort((a, b) => (leadIn(b.name, cur.key) ? 1 : 0) - (leadIn(a.name, cur.key) ? 1 : 0)) : [];
   return (
     <>
       <section id="members" ref={section} style={{ scrollMarginTop: "var(--nav-h, 0px)", background: C.paper, padding: web ? "36px 0 24px" : "24px 16px 20px", overflow: "hidden" }}>
