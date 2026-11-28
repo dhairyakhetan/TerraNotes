@@ -78,7 +78,7 @@ function MapleLeaf({ leaf, at, pressed, onPick }) {
 // closes it (not while a member's profile is open over it). Reduced motion: it simply opens and closes.
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 // the box, sized to each team (this edition's teams don't change): web [columns, width]; phones: two columns, full width
-const SIZE = { writing: [5, 1000], design: [4, 840], tech: [2, 480], insta: [2, 480], heads: [2, 480] };
+const SIZE = { writing: [5, 1000], design: [5, 1000], tech: [2, 480], insta: [2, 480], heads: [2, 480] };
 const PTS = [...HALF, ...HALF.slice(1).reverse().map(([x, y]) => [100 - x, y])]; // the leaf's outline (0-100), clockwise from its tip
 // the two clip-path polygons (px in the box): the leaf (size s, centred on the box) and the box's own edge, point for point,
 // with the box's corners added as extra points (in the leaf they sit on top of a neighbour, so they don't show)
