@@ -20,11 +20,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .pill{position:absolute;font-family:SM;font-weight:700;font-size:30px;letter-spacing:2px;padding:14px 22px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);color:#fff;text-transform:uppercase}
 .ph{position:absolute;width:310px;height:560px;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:#241810;overflow:hidden}
 .ph img{position:absolute;left:0;width:310px;display:block}
+.el{position:absolute}
 .clip{position:absolute;left:50%;top:-14px;width:54px;height:30px;margin-left:-27px;border:3px solid var(--ink);border-radius:6px;z-index:3}
-.cv{position:absolute;width:500px;background:var(--card);border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:18px 18px 24px;transform-origin:50% -40px}
+.cv{position:absolute;width:580px;background:var(--card);border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:18px 18px 24px;transform-origin:50% -20px}
 .cv img{width:100%;display:block;border:3px solid var(--ink)}
-.cv b{display:block;margin-top:14px;font:800 40px/1.05 PF;color:var(--ink)}
-.cv i{display:block;margin-top:8px;font:700 24px SM;letter-spacing:1px;color:var(--hand);text-transform:uppercase;font-style:normal}
+.cv b{display:block;margin-top:14px;font:800 46px/1.05 PF;color:var(--ink)}
+.cv i{display:block;margin-top:8px;font:700 26px SM;letter-spacing:1px;color:var(--hand);text-transform:uppercase;font-style:normal}
 </style>
 <div id="st">
  <!-- S4 outro (bottom) -->
@@ -53,13 +54,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  <div class="sc" id="s2" style="background:var(--cream)">
   <div id="s2h" class="abs" style="left:70px;top:190px;width:940px;font:600 96px/1.05 PF;color:var(--ink)">Essays, reportage <i>&amp;</i> field notes.</div>
   <div id="s2d" class="hand abs" style="left:74px;top:470px;font-size:78px">fresh off the line ↓</div>
-  <svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="s2str" fill="none" stroke="#8A4A24" stroke-width="4"/></svg>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1920"><line id="s2str" x1="0" x2="1080" y1="930" y2="930" stroke="#8A4A24" stroke-width="5"/></svg>
   <div id="s2cards"></div>
  </div>
  <!-- S1 yellow -->
  <div class="sc" id="s1" style="background:var(--amber)">
   <div id="l1"></div>
-  <div class="mono abs" style="left:70px;top:90px;font-size:28px">TerraNotes</div>
+  <div id="s1logo" class="abs" style="left:150px;top:170px;width:780px;height:230px;background:var(--card);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);display:flex;align-items:center;justify-content:center;gap:26px;transform-origin:50% 50%">
+   <img src="a/aquaterra-globe.webp" style="width:150px;height:150px"><div style="display:flex;flex-direction:column;gap:6px"><img src="a/aquaterra-wordmark.webp" style="height:72px;width:479px"><span style="font:italic 500 100px/1 PF;color:var(--ink)">TerraNotes</span></div></div>
   <div id="s1a" class="pf abs" style="left:70px;top:620px;font-size:330px">Fall</div>
   <div id="s1b" class="pf abs" style="left:70px;top:900px;font-size:330px">Issue</div>
   <div id="s1c" class="pf abs" style="left:70px;top:1230px;font-size:150px;background:var(--ink);color:var(--amber);padding:26px 38px 14px;letter-spacing:0">Is out.</div>
@@ -67,6 +69,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  </div>
  <div id="sw" class="abs" style="left:0;top:0;width:1080px;height:1920px;pointer-events:none"></div>
 </div>
+<script src="a/el/leaves.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -86,17 +89,15 @@ function fall(L,t,t0,a){L.forEach(l=>{const y=((t-t0)*l.sp+l.ph)%2200-160;const 
 const COV=[['what-once-was','What Once Was','Priyadarshini Hazra'],['the-lost-art-of-just-because','The Lost Art of Just Because','Pahal Sethi'],['a-hobby-a-hundred-stories','A Hobby, A Hundred Stories','Reportage'],['gen-z-and-digital-burnout','Gen Z’s & Digital Burnout','Dhriti Agarwal'],['the-things-we-cant-put-into-words','The Things We Can’t Put Into Words','Utsavi']];
 const clipCols=['#F2A516','#6B7F3A','#C2531F','#4F6D7A','#7A4E6B'];
 const S2=COV.map((c,i)=>{const d=document.createElement('div');d.className='cv';d.innerHTML=`<div class="clip" style="background:${clipCols[i]}"></div><img src="a/${c[0]}.webp"><b>${c[1]}</b><i>${c[2]}</i>`;$('s2cards').appendChild(d);return d});
-const SX=620, SPAN=5*SX;
+const SX=700, SPAN=5*SX;
 const strY=x=>880+Math.pow((x-540)/540,2)*80;
-// S3 cards
-const TRIOS=[
- [['s1',0,300,''],['s2',0,300,''],['s3',0,300,'']],
- [['s1',150,300,''],['s4',0,300,''],['s5',300,300,'']]];
-// pills
-const PILLS=[[['Cookbook.','#C2531F'],['Articles.','#4F6D7A'],['Strolls.','#6B7F3A']],[['Team.','#7A4E6B'],['Games.','#860606'],['Fling it.','#C2531F']]];
-const S3=TRIOS.map(tr=>tr.map((c,i)=>{const d=document.createElement('div');d.className='ph';d.innerHTML=`<img src="a/${c[0]}.jpg" style="top:${-(128+c[1])*0.3974}px;width:310px">`;$('s3cards').appendChild(d);return d}));
-const S3P=PILLS.map(tr=>tr.map(p=>{const d=document.createElement('div');d.className='pill';d.textContent=p[0];d.style.background=p[1];$('s3pills').appendChild(d);return d}));
-const CX=[35,385,735], CY=[700,790,720], CR=[-3,1.5,3];
+// S3: real page elements (cutouts of the live /nov26 page, a/el/*.png; the team leaves are the page's own SVG)
+const mk=(html,cls='')=>{const d=document.createElement('div');d.className='el '+cls;d.innerHTML=html;$('s3cards').appendChild(d);return d};
+const BOOK=mk('<img src="a/el/book.png" style="width:100%;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))">');
+const TAC=['tac0','tac1','tac2'].map(n=>mk(`<img src="a/el/${n}.png" style="width:100%;display:block;border-radius:50%;box-shadow:0 14px 24px rgba(0,0,0,.45)">`));
+const CARDS=[0,1,3].map(i=>mk(`<img src="a/el/card${i}.png" style="width:100%;display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))">`));
+const LEAFEL=[0,1,3].map(i=>mk(LEAVES[i].replace('width="100%" height="100%"','width="100%" height="100%"')));
+const PILLS=[['Cookbook.','#C2531F',250,1560],['Essentials.','#6B7F3A',600,1620]].map(([tx,c,x,y])=>{const d=document.createElement('div');d.className='pill';d.textContent=tx;d.style.background=c;d.style.left=x+'px';d.style.top=y+'px';$('s3pills').appendChild(d);return d});
 function render(t){
  // visibility by scene
  const sc=[$('s1'),$('s2'),$('s3'),$('s4')];
@@ -105,6 +106,7 @@ function render(t){
  for(let i=1;i<4;i++){const p=eio(prog(t,T[i],.4));sc[i].style.clipPath=`inset(${(1-p)*100}% 0 0 0)`;}
  // S1
  const a=bk(prog(t,0,.35)),b=bk(prog(t,.5,.35)),c=bk(prog(t,1.5,.35)),n=bk(prog(t,2.0,.4));
+ const lg=bk(prog(t,0,.4));$('s1logo').style.transform=`rotate(${-2*lg}deg) scale(${.5+.5*lg})`;$('s1logo').style.opacity=cl(prog(t,0,.1)*3);
  $('s1a').style.transform=`translateY(${(1-a)*-60}px) scale(${.6+.4*a})`;$('s1a').style.opacity=cl(prog(t,0,.12)*2);$('s1a').style.transformOrigin='0 50%';
  $('s1b').style.transform=`translateY(${(1-b)*-60}px) scale(${.6+.4*b})`;$('s1b').style.opacity=cl(prog(t,.5,.12)*2);$('s1b').style.transformOrigin='0 50%';
  $('s1c').style.transform=`scale(${.4+.6*c})`;$('s1c').style.opacity=cl(prog(t,1.5,.1)*3);$('s1c').style.transformOrigin='0 50%';
@@ -114,24 +116,20 @@ function render(t){
  const t2=t-T[1];
  $('s2h').style.transform=`translateY(${(1-eo(prog(t,4.05,.4)))*40}px)`;$('s2h').style.opacity=prog(t,4.05,.3);
  $('s2d').style.opacity=prog(t,5.0,.25);$('s2d').style.transform=`translateY(${(1-eo(prog(t,5,.4)))*20}px) rotate(-2deg)`;
- const off=1120-eio(prog(t,4.1,3.7))*(SPAN+420);
- let d='';for(let x=-20;x<=1100;x+=20)d+=(x==-20?'M':'L')+x+' '+strY(x);$('s2str').setAttribute('d',d);
- S2.forEach((e,i)=>{const x=off+i*SX;const cx=x+250;const y=strY(Math.min(1080,Math.max(0,cx)))+22;
-  const pop=bk(prog(t,4.2+i*.0,.001));const sway=Math.sin(t*3.2+i*1.3)*3.2*(1-.4*eo(prog(t,7,1)));
-  e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`rotate(${sway+(i%2?1.5:-1.5)}deg)`});
+ const off=1150-(0.5-0.5*Math.cos(Math.PI*prog(t,4.1,3.7)))*(SPAN+420);
+ S2.forEach((e,i)=>{e.style.left=(off+i*SX)+'px';e.style.top='952px';e.style.transform=`rotate(${i%2?.8:-.8}deg)`});
  // S3
- const sub=t<11?0:1;
  $('s3h').style.opacity=prog(t,8.1,.3);$('s3h').style.transform=`translateY(${(1-eo(prog(t,8.1,.5)))*40}px)`;
- S3.forEach((tr,k)=>tr.forEach((e,i)=>{const ts=(k?11.0:8.0)+.5+i*.5,tout=k?99:11.0;
-  const pin=bk(prog(t,ts,.45));const pout=eio(prog(t,tout,.35));
-  const vis=(k==sub||(k==0&&t<11.4))&&t>=ts-.01&&!(k==0&&t>=11.4);
-  e.style.display=(t>=ts&&!(k==0&&pout>=1))?'block':'none';
-  e.style.left=CX[i]-pout*1300+'px';e.style.top=CY[i]+(1-pin)*500+'px';
-  e.style.transform=`rotate(${CR[i]*(1)}deg) scale(${.7+.3*pin})`;e.style.opacity=cl(pin)}));
- S3P.forEach((tr,k)=>tr.forEach((e,i)=>{const ts=(k?12.9:9.9)+i*.25,tout=k?99:11.0;const pin=bk(prog(t,ts,.3));
-  e.style.display=(t>=ts&&!(k==0&&t>=11.4))?'block':'none';
-  e.style.left=[110,420,730][i]-(k==0?eio(prog(t,tout,.35))*1300:0)+'px';e.style.top=1470+(i%2)*80+'px';
-  e.style.transform=`rotate(${[-3,2,-2][i]}deg) scale(${pin})`}));
+ const place=(e,x,y,w,rot,ts,tout,mode)=>{const pin=mode==='slide'?eo(prog(t,ts,.45)):bk(prog(t,ts,.45));const po=eio(prog(t,tout,.35));
+  e.style.display=(t>=ts&&po<1)?'block':'none';e.style.width=w+'px';
+  const dx=mode==='slide'?(1-pin)*1100:0, dy=mode==='slide'?0:(1-pin)*420;
+  e.style.left=(x+dx-po*1400)+'px';e.style.top=(y+dy)+'px';
+  e.style.transform=`rotate(${rot}deg) scale(${mode==='slide'?1:.75+.25*pin})`;e.style.opacity=mode==='slide'?cl(pin*3):cl(pin*2)};
+ place(BOOK,160,440,760,-2,8.5,11.0);
+ [[10,560,230,-6,9.0],[850,520,220,7,9.5],[830,1010,240,5,9.9]].forEach(([x,y,w,r,ts],i)=>place(TAC[i],x,y,w,r,ts,11.0));
+ [[100,430,880,-1.4,11.5],[100,790,880,.9,12.0],[100,1150,880,-.7,12.5]].forEach(([x,y,w,r,ts],i)=>place(CARDS[i],x,y,w,r,ts,99,'slide'));
+ [[40,1500,330,-6,12.9],[385,1530,330,3,13.15],[715,1500,330,-4,13.4]].forEach(([x,y,w,r,ts],i)=>place(LEAFEL[i],x,y,w,r,ts,99));
+ PILLS.forEach((e,i)=>{const ts=10.15+i*.25,pin=bk(prog(t,ts,.3)),po=eio(prog(t,11.0,.35));e.style.display=(t>=ts&&po<1)?'block':'none';e.style.transform=`translateX(${-po*1400}px) rotate(${[-3,2][i]}deg) scale(${pin})`});
  fall(L3,t,8,.9);
  // S4
  const sw4=Math.sin((t-14)*4)*Math.exp(-(t-14)*1.6)*7;
