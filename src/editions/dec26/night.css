@@ -1,0 +1,42 @@
+/* December 2026's home page, "The longest night" (NightHome.jsx and its sections): the loops, hover and press states
+   inline styles can't hold. Everything is under .night, a class only that page (and its pop-ups) has, so nothing else
+   is touched (no :host twin is needed: this sheet is put on the page next to it). One easing curve for all of it. The
+   loops carry class "dz" too, so reduced motion, LITE, page swaps and "scrolled away" stop them (styles/loops.css).
+   Animate opacity / transform / translate only. */
+.night{--ease:cubic-bezier(.22,1,.36,1)}
+.night a:focus-visible,.night button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+/* a few stars breathe, slowly and out of step (their delays are set inline) */
+.night-twinkle{animation:night-twinkle 4.2s ease-in-out infinite}
+@keyframes night-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+/* the moon: grab and throw (Sky.jsx moves it; this is only the cursor) */
+.night-moon:active{cursor:grabbing}
+/* rows and cards: the surface steps up a shade on hover, the arrow nudges; a press scales down a hair */
+.night-row{transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.night-row:hover,.night-row:focus-visible{background-color:color-mix(in srgb,var(--ink) 6%,transparent)}
+.night-row:active{transform:scale(.99)}
+.night-go{display:inline-block;transition:translate .2s var(--ease)}
+.night-row:hover .night-go{translate:4px 0}
+.night-tap{transition:background-color .16s var(--ease),opacity .16s var(--ease),transform .12s var(--ease)}
+.night-tap:hover{opacity:.88}
+.night-tap:active{transform:scale(.97)}
+.night-opt:not(:disabled):hover{background-color:color-mix(in srgb,var(--ink) 6%,transparent) !important}
+.night-opt:not(:disabled):active{transform:scale(.99)}
+/* the photo wall's frost: keyboard focus clears it, so the photo can be seen without a pointer */
+.night-pane canvas{transition:opacity .3s var(--ease)}
+.night-pane:focus-visible canvas{opacity:0}
+.night-pane:focus-visible{outline:2px solid var(--yellow);outline-offset:12px}
+/* entrances: the pop-up and the words game's answer rise a few pixels as they fade in */
+.night-in{animation:night-in .3s var(--ease) both}
+@keyframes night-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+/* midnight: the year's last digit rolls from 6 to 7 */
+.night-roll>span{transition:transform .9s var(--ease) .2s}
+.night-rolled .night-roll>span{transform:translateY(-50%)}
+@media (prefers-reduced-motion: reduce){
+  .night-roll>span{transition:none}
+  .night-in{animation:none}
+  .night-row,.night-tap,.night-go{transition:none}
+}
+/* the shared games and editions cards at midnight, quieted to this page's style: level, hairline-edged, rounded, no
+   hard shadows (their own look elsewhere stays as it is) */
+.night-shared>*{transform:none !important;rotate:none !important;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent) !important;border-radius:20px;box-shadow:none !important}
+.night-shared>* *{box-shadow:none !important}

@@ -1,0 +1,5 @@
+/* December 2026's look, "The longest night" (src/editions/dec26/look.js), on the pages that aren't its home page (the
+   article pages, /dec26 sections drawn by shared pieces): nothing but the type's leading. Only this edition's pages get
+   it (html / the shadow host carry data-edition="dec26": lib/edition.js); loaded through src/editions/pages.js
+   EDITION_CSS. Cormorant's capitals are short and light: shared headings can sit a little tighter. */
+html[data-edition="dec26"],:host([data-edition="dec26"]){--head-lead:0.98}

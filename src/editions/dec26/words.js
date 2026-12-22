@@ -1,0 +1,68 @@
+// December 2026's "Words for the dark" (its home page, Words.jsx): rare words for winter, evenings and staying up late.
+// Each game draws 5 of these at random. Fields: see src/editions/oct26/words.js.
+export const WORDS = [
+  {
+    word: 'Lucubration',
+    say: 'loo-kyoo-BRAY-shun',
+    options: ['writing or studying late at night, by lamplight', 'a slow thaw after a hard frost', 'the hum of a city after midnight'],
+    answer: 0,
+    meaning: 'Lucubration (n.): study or writing done at night. From the Latin for working by lamplight.',
+    hint: 'every assignment finished at 1 a.m.',
+  },
+  {
+    word: 'Vespertine',
+    say: 'VES-per-tyne',
+    options: ['smelling faintly of woodsmoke', 'of the evening; happening or blooming then', 'shaped like a crescent moon'],
+    answer: 1,
+    meaning: 'Vespertine (adj.): of, or happening in, the evening. Flowers that open at dusk are vespertine.',
+    hint: 'vespers were the evening prayers.',
+  },
+  {
+    word: 'Noctivagant',
+    say: 'nok-TIV-uh-gunt',
+    options: ['afraid of the dark', 'sleeping through the whole winter', 'wandering about at night'],
+    answer: 2,
+    meaning: 'Noctivagant (adj.): wandering at night. From the Latin nox (night) and vagari (to wander).',
+    hint: 'a vagabond, but after dark.',
+  },
+  {
+    word: 'Brumal',
+    say: 'BROO-mul',
+    options: ['of winter; wintry', 'gruff and short-tempered', 'brewed slowly over a low flame'],
+    answer: 0,
+    meaning: 'Brumal (adj.): belonging to winter. From bruma, the Latin for the winter solstice.',
+    hint: 'the Romans named it after the shortest day.',
+  },
+  {
+    word: 'Crepuscular',
+    say: 'krih-PUS-kyuh-ler',
+    options: ['crunchy, like frost underfoot', 'of twilight; active at dusk and dawn', 'wrinkled from the cold'],
+    answer: 1,
+    meaning: 'Crepuscular (adj.): of twilight. Cats and rabbits are crepuscular: busiest at dusk and dawn.',
+    hint: 'think of the half-light, not the crunch.',
+  },
+  {
+    word: 'Snowbroth',
+    say: 'SNOH-broth',
+    options: ['soup eaten on the first cold night', 'freshly melted snow; slush', 'a blanket of cloud before snowfall'],
+    answer: 1,
+    meaning: 'Snowbroth (n.): snow that has just melted. Shakespeare used it for someone with ice-cold blood.',
+    hint: 'what the snowman leaves behind.',
+  },
+  {
+    word: 'Fogbow',
+    say: 'FOG-boh',
+    options: ['a pale rainbow that forms in fog', 'a ship’s horn sounded in fog', 'a bend in a river hidden by mist'],
+    answer: 0,
+    meaning: 'Fogbow (n.): a faint, almost white bow, like a rainbow, made by sunlight on fog.',
+    hint: 'a rainbow with the colour washed out.',
+  },
+  {
+    word: 'Hiemal',
+    say: 'HY-uh-mul',
+    options: ['high up, near the roofs', 'of or relating to winter', 'hidden under a layer of ice'],
+    answer: 1,
+    meaning: 'Hiemal (adj.): of winter. From hiems, the Latin for winter.',
+    hint: 'a cousin of brumal.',
+  },
+];
