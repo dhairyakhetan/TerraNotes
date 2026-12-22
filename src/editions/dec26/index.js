@@ -1,6 +1,5 @@
-// December 2026 (Edition 04), "The longest night": everything its pages show, gathered for src/editions/index.js. A
-// draft (data/editions.js draft: true) with PLACEHOLDER content (articles, photos, words): viewable at /dec26 only,
-// listed nowhere, until the real pieces are in and the flag is deleted.
+// December 2026 (Edition 04), "The longest night": everything its pages show, gathered for src/editions/index.js. Live
+// (data/editions.js live: 'now') with PLACEHOLDER content (articles, photos, words) until the real pieces replace it.
 export { LOOK } from './look.js';
 export { TAGS, ARTICLES } from './articles.js';
 export { PHOTOS, SHOW } from './photos.js';
