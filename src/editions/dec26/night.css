@@ -40,3 +40,8 @@
    hard shadows (their own look elsewhere stays as it is) */
 .night-shared>*{transform:none !important;rotate:none !important;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent) !important;border-radius:20px;box-shadow:none !important}
 .night-shared>* *{box-shadow:none !important}
+/* Christmas (Festive.jsx): bulbs glowing on and off, snow drifting down the sky (--fall: the sky's height) */
+.night-blink{animation:night-blink 2.6s ease-in-out infinite}
+@keyframes night-blink{0%,100%{opacity:1}50%{opacity:.3}}
+.night-snow{animation:night-snow 12s linear infinite}
+@keyframes night-snow{from{transform:translate(0,0)}to{transform:translate(24px,var(--fall))}}

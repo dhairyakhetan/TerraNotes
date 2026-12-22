@@ -1,8 +1,10 @@
-// December 2026's home page, "The longest night" (src/editions/pages.js OWN_PAGES: both layouts use this one page).
+// December 2026's home page, Christmas and the new year (src/editions/pages.js OWN_PAGES: both layouts use this one page).
 // The issue reads as one winter night, dusk to the first minute of 2027, each section stamped with its hour: the sky
-// (Sky.jsx: stars, a moon you can throw, the rooftops) with the masthead and tonight's contents; 19:00 the articles
+// (Sky.jsx: stars, a moon you can throw, the rooftops, Christmas lights, a tree, snow) with the masthead, a countdown to
+// 2027 (Countdown.jsx) and tonight's contents; 19:00 the articles
 // (Articles.jsx); 21:00 the photo wall as frosted windows (Windows.jsx); 22:30 the words game (Words.jsx); 23:30 the
-// team as credits (Credits.jsx); 00:00 midnight, the year rolling over, with Buddy's games and the editions. Everything
+// team as credits (Credits.jsx); 00:00 midnight: the big countdown, then (once it's 2027) the year rolling over, with
+// Buddy's games and the editions. Everything
 // flows top to bottom inside the fixed artboard (web 1440, phone 390) like every page here; `web` picks the sizes.
 // Colours and fonts are the look's (look.js) as CSS variables; type, headings, pills and the pop-up are in kit.jsx;
 // loops and hover states in night.css (class "night"; loops also carry "dz").
@@ -23,6 +25,7 @@ import Articles from './Articles.jsx';
 import Windows from './Windows.jsx';
 import Words from './Words.jsx';
 import Credits from './Credits.jsx';
+import Countdown from './Countdown.jsx';
 import { F, MONO, HAIR, Heading, display, pill } from './kit.jsx';
 
 // tonight's contents: the hour each section is stamped with
@@ -52,7 +55,7 @@ export default function NightHome() {
   useEffect(() => { document.title = homeTitle(edition); }, [edition]);
   usePauseEach(page, '.dz'); // the twinkling stars hold still once scrolled away
 
-  const W = web ? 1440 : 390, HERO = web ? 860 : 920;
+  const W = web ? 1440 : 390, HERO = web ? 860 : 1000;
   const body = (
     <div id="top" ref={page} className="night" style={{ position: "relative", width: `${W}px`, margin: "0 auto", overflow: "clip", background: "var(--page)", color: "var(--ink)", fontFamily: F.body }}>
       {web ? <WebHeader /> : <PhoneHeader current="home" />}
@@ -65,14 +68,15 @@ export default function NightHome() {
         <div style={{ position: "absolute", left: web ? "120px" : "24px", right: web ? "auto" : "24px", top: web ? "176px" : "196px", width: web ? "760px" : "auto", display: "flex", flexDirection: "column", gap: web ? "24px" : "16px", pointerEvents: "none" }}>
           <span style={{ ...MONO, fontSize: web ? "13px" : "12px", color: "var(--yellow)" }}>{editionName(edition.number)} · {edition.month}</span>
           <h1 style={display(web ? 184 : 80)}>TerraNotes</h1>
-          <span style={{ fontFamily: F.hand, fontSize: web ? "40px" : "26px", lineHeight: "1.1", color: "var(--hand)" }}>the longest night</span>
+          <span style={{ fontFamily: F.hand, fontSize: web ? "40px" : "26px", lineHeight: "1.1", color: "var(--hand)" }}>merry Christmas, and see you in 2027</span>
           <p style={{ margin: "0", fontSize: web ? "19px" : "16px", lineHeight: "1.55", color: "var(--dek)", maxWidth: "34rem" }}>{edition.intro}</p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", pointerEvents: "auto" }}>
             <a href="#articles" onClick={go('articles')} className="night-tap" style={pill(true, web)}>Start reading</a>
             <a href="#words" onClick={go('words')} className="night-tap" style={pill(false, web)}>Play a word game</a>
           </div>
+          <a href="#games" onClick={go('games')} style={{ pointerEvents: "auto", color: "inherit", textDecoration: "none", marginTop: web ? "8px" : "4px" }}><Countdown web={web} /></a>
         </div>
-        <nav aria-label="Tonight" style={{ position: "absolute", right: web ? "120px" : "24px", left: web ? "auto" : "24px", top: web ? "auto" : "548px", bottom: web ? "200px" : "auto", width: web ? "360px" : "auto", background: web ? "color-mix(in srgb, var(--page) 70%, transparent)" : "transparent", backdropFilter: web ? "blur(12px)" : undefined, borderRadius: "16px", padding: web ? "16px 20px" : "0" }}>
+        <nav aria-label="Tonight" style={{ position: "absolute", right: web ? "120px" : "24px", left: web ? "auto" : "24px", top: web ? "auto" : "620px", bottom: web ? "200px" : "auto", width: web ? "360px" : "auto", background: web ? "color-mix(in srgb, var(--page) 70%, transparent)" : "transparent", backdropFilter: web ? "blur(12px)" : undefined, borderRadius: "16px", padding: web ? "16px 20px" : "0" }}>
           <span style={{ ...MONO, color: "var(--muted)", display: "block", paddingBottom: "8px" }}>Tonight</span>
           <ol style={{ listStyle: "none", margin: "0", padding: "0" }}>
             {TONIGHT.map(([t, id, label]) => (
@@ -95,8 +99,8 @@ export default function NightHome() {
 
       {/* ---- midnight: the year rolls over; Buddy's games and (inside AQ's website) the editions ---- */}
       <section id="games" aria-labelledby="games-title" style={{ scrollMarginTop: "var(--nav-h, 0px)", padding: web ? "96px 120px 120px" : "48px 24px 72px" }}>
-        <Heading id="games" time="00:00" title="Midnight" note="Happy new year from all of us. Buddy’s games are open all night." web={web} />
-        <Year web={web} />
+        <Heading id="games" time="00:00" title="Midnight" note="The countdown to 2027, India time. Happy new year from all of us; Buddy’s games are open all night." web={web} />
+        <Countdown web={web} big after={<Year web={web} />} />
         <div className="night-shared" style={{ display: "flex", flexDirection: web ? "row" : "column", alignItems: web ? "stretch" : "center", gap: web ? "48px" : "36px", marginTop: web ? "56px" : "36px" }}>
           <GameCard web={web} />
           <EditionsCard web={web} />

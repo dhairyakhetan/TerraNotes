@@ -1,5 +1,5 @@
-// December 2026's look, "The longest night": the issue reads like one winter night at the end of the year, from dusk to
-// the first light of 2027. A near-black navy sky for the page, ivory for ink and text (so the shared pieces draw
+// December 2026's look, "Christmas & New Year": the issue reads like one winter night at the end of the year, Christmas
+// lights and snow over the rooftops, from dusk to the first minute of 2027. A near-black navy sky for the page, ivory for ink and text (so the shared pieces draw
 // inverted: ivory borders and buttons on night cards), frost blue for handwriting, and one warm accent, lamplight amber,
 // for what's featured and the primary buttons' shadow. Headings in Cormorant Garamond (a light display serif, set large),
 // clock times and labels in JetBrains Mono. Every colour and font the site's shared pieces are drawn with, by role: the
@@ -66,6 +66,6 @@ export const LOOK = {
     script: "'Pinyon Script', 'Snell Roundhand', cursive", // not used this month
   },
   fontsCss: '',
-  // the drawings' own colours (the moon, the frost on the windows, lit windows)
-  art: { moon: '#F4EEDF', moonShade: '#0B1020', frost: '#DCE6F4', lit: '#F2B655', roof: '#070A15' },
+  // the drawings' own colours (the moon, the frost on the windows, lit windows, the Christmas tree)
+  art: { moon: '#F4EEDF', moonShade: '#0B1020', frost: '#DCE6F4', lit: '#F2B655', roof: '#070A15', pine: '#1E4A3A' },
 };

@@ -7,4 +7,4 @@ export { WORDS } from './words.js';
 export { TEAMS, MEMBERS } from './team.js';
 
 // the home page's line under the masthead
-export const INTRO = 'The year’s last issue, written for the long nights: six pieces, a few lit windows, some old words for the dark.';
+export const INTRO = 'The year’s last issue, for Christmas week and the long nights after it: six pieces, a few lit windows, some old words for the dark, and a countdown to 2027.';
