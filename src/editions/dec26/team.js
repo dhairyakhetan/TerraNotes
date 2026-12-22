@@ -4,11 +4,11 @@
 
 // label: the legend and profile tag. made: what the team made; credit: the same as a sentence, shown on its members' profiles (writers also get "their articles").
 export const TEAMS = {
-  heads: { label: 'Heads', color: '#F2B655', made: 'keep everyone on track', credit: 'Keeps everyone on track' },
-  design: { label: 'Design team', color: '#7FA7E6', made: 'made the layout and style of this website, along with its other design elements', credit: 'Made the layout and style of this website, along with its other design elements' },
-  writing: { label: 'Writing team', color: '#E89AB8', made: 'wrote the articles on this website', credit: 'Wrote the articles on this website' },
-  insta: { label: 'Insta team', color: '#7CC4A0', made: 'run TerraNotes on Instagram', credit: 'Runs TerraNotes on Instagram' },
-  tech: { label: 'Tech team', color: '#A895E8', made: 'made this website', credit: 'Made this website' },
+  heads: { label: 'Heads', color: '#F4B731', made: 'keep everyone on track', credit: 'Keeps everyone on track' },
+  design: { label: 'Design team', color: '#3C7BD9', made: 'made the layout and style of this website, along with its other design elements', credit: 'Made the layout and style of this website, along with its other design elements' },
+  writing: { label: 'Writing team', color: '#E0263C', made: 'wrote the articles on this website', credit: 'Wrote the articles on this website' },
+  insta: { label: 'Insta team', color: '#1F9254', made: 'run TerraNotes on Instagram', credit: 'Runs TerraNotes on Instagram' },
+  tech: { label: 'Tech team', color: '#8A5CD6', made: 'made this website', credit: 'Made this website' },
 };
 
 // Mixed on purpose: the order sets where each face sits, so teams end up spread around the section.

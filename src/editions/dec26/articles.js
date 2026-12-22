@@ -7,12 +7,12 @@
 
 // night colours: lamplight, frost, rose, sage, lilac, ember
 export const TAGS = {
-  Essay: { color: '#F2B655', ink: '#0B1020' },
-  'Field notes': { color: '#9DBCE4', ink: '#0B1020' },
-  Reportage: { color: '#E89AB8', ink: '#0B1020' },
-  Poetry: { color: '#A895E8', ink: '#0B1020' },
-  Prose: { color: '#7CC4A0', ink: '#0B1020' },
-  Dispatch: { color: '#E0675B', ink: '#0B1020' },
+  Essay: { color: '#E0263C', ink: '#FFFFFF' },
+  'Field notes': { color: '#1F9254', ink: '#FFFFFF' },
+  Reportage: { color: '#3C7BD9', ink: '#FFFFFF' },
+  Poetry: { color: '#F4B731', ink: '#173A2C' },
+  Prose: { color: '#F27BA0', ink: '#173A2C' },
+  Dispatch: { color: '#8A5CD6', ink: '#FFFFFF' },
 };
 
 const D = 'Dec 2026';

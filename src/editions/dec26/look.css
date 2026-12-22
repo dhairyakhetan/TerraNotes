@@ -1,5 +1,49 @@
-/* December 2026's look, "The longest night" (src/editions/dec26/look.js), on the pages that aren't its home page (the
-   article pages, /dec26 sections drawn by shared pieces): nothing but the type's leading. Only this edition's pages get
-   it (html / the shadow host carry data-edition="dec26": lib/edition.js); loaded through src/editions/pages.js
-   EDITION_CSS. Cormorant's capitals are short and light: shared headings can sit a little tighter. */
-html[data-edition="dec26"],:host([data-edition="dec26"]){--head-lead:0.98}
+/* December 2026's look, "Christmas & New Year" (src/editions/dec26/look.js): a candy-cane border down both sides of the
+   page (red and white stripes with a gold edge) over warm cream paper with a faint pattern of red and green dots, like
+   wrapping paper. Only this edition's pages get it (html / the shadow host carry data-edition="dec26": lib/edition.js);
+   loaded through src/editions/pages.js EDITION_CSS, on the pages with class="page-sheet". The pages set their
+   background inline, so these use !important. The stripe colours are written out (a gradient stop can't take the look's
+   variables without other editions changing). */
+html[data-edition="dec26"] .page-sheet,:host([data-edition="dec26"]) .page-sheet{
+  --b:8px;
+  background-image:
+    linear-gradient(to right,transparent var(--b),#F4B731 var(--b) calc(var(--b) + 2px),transparent calc(var(--b) + 2px) calc(100% - var(--b) - 2px),#F4B731 calc(100% - var(--b) - 2px) calc(100% - var(--b)),transparent calc(100% - var(--b))),
+    repeating-linear-gradient(135deg,#E0263C 0 7px,#FFFFFF 7px 14px),
+    repeating-linear-gradient(135deg,#E0263C 0 7px,#FFFFFF 7px 14px),
+    radial-gradient(circle,rgba(224,38,60,.12) 0 2px,transparent 2.5px),
+    radial-gradient(circle,rgba(31,146,84,.14) 0 2px,transparent 2.5px) !important;
+  background-size:auto,var(--b) 100%,var(--b) 100%,30px 30px,30px 30px !important;
+  background-position:0 0,left top,right top,0 0,15px 15px !important;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat !important;
+}
+html[data-edition="dec26"] .web .page-sheet,:host([data-edition="dec26"]) .web .page-sheet{
+  --b:24px;
+  background-image:
+    linear-gradient(to right,transparent var(--b),#F4B731 var(--b) calc(var(--b) + 4px),transparent calc(var(--b) + 4px) calc(100% - var(--b) - 4px),#F4B731 calc(100% - var(--b) - 4px) calc(100% - var(--b)),transparent calc(100% - var(--b))),
+    repeating-linear-gradient(135deg,#E0263C 0 12px,#FFFFFF 12px 24px),
+    repeating-linear-gradient(135deg,#E0263C 0 12px,#FFFFFF 12px 24px),
+    radial-gradient(circle,rgba(224,38,60,.11) 0 2.5px,transparent 3px),
+    radial-gradient(circle,rgba(31,146,84,.13) 0 2.5px,transparent 3px) !important;
+  background-size:auto,var(--b) 100%,var(--b) 100%,38px 38px,38px 38px !important;
+  background-position:0 0,left top,right top,0 0,19px 19px !important;
+}
+/* Fraunces Black's capitals are tall: headings get a little more leading (the shared components multiply their heading
+   leading by --head-lead; other editions leave it at 1) */
+html[data-edition="dec26"],:host([data-edition="dec26"]){--head-lead:1.04}
+
+/* the decorations move a little (Decor.jsx and festive/, class .dz: stopped by reduced motion, LITE and page changes in
+   styles/loops.css, paused off screen). translate / rotate / scale / opacity only, so their tilt stays. */
+.dec-blink{animation:dec-blink 2.4s ease-in-out infinite}
+@keyframes dec-blink{0%,100%{opacity:1}50%{opacity:.35}}
+.dec-sway{transform-origin:50% 0;animation:dec-sway 4.4s ease-in-out infinite alternate}
+@keyframes dec-sway{from{rotate:-4deg}to{rotate:4deg}}
+.dec-tag{transform-origin:50% 0;animation:dec-tag 4.2s ease-in-out infinite alternate}
+@keyframes dec-tag{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.dec-snow{animation:dec-snow 11s linear infinite}
+@keyframes dec-snow{0%{translate:0 0;rotate:0deg;opacity:0}8%{opacity:1}50%{translate:-14px 300px}85%{opacity:.9}100%{translate:10px 620px;rotate:200deg;opacity:0}}
+.dec-twinkle{animation:dec-twinkle 2.6s ease-in-out infinite alternate}
+@keyframes dec-twinkle{from{scale:.7;rotate:-10deg;opacity:.7}to{scale:1.08;rotate:10deg;opacity:1}}
+.dec-steam{animation:dec-steam 4s ease-in-out infinite}
+@keyframes dec-steam{0%{translate:0 4px;opacity:0}30%{opacity:.9}100%{translate:3px -10px;opacity:0}}
+.dec-fall{animation:dec-fall linear infinite}
+@keyframes dec-fall{from{translate:0 -10vh}to{translate:24px 110vh}}

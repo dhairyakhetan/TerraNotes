@@ -16,8 +16,12 @@ import { WebFallArticle as Nov26WebArticle, PhoneFallArticle as Nov26PhoneArticl
 import { GamesLeaves as Nov26GamesLeaves } from './nov26/Leaves.jsx';
 import Nov26Decor from './nov26/Decor.jsx';
 import dec26Css from './dec26/look.css?inline';
-import dec26NightCss from './dec26/night.css?inline';
-import Dec26Home from './dec26/NightHome.jsx';
+import Dec26Decor from './dec26/Decor.jsx';
+import { Bauble as Dec26Bauble } from './dec26/festive/Ornaments.jsx';
+import Dec26Frost from './dec26/festive/Frost.jsx';
+import { Steam as Dec26Steam, WORD_MARKS as Dec26Marks } from './dec26/festive/Cocoa.jsx';
+import Dec26Snowman from './dec26/festive/Snowman.jsx';
+import Dec26Snowfall from './dec26/festive/Snowfall.jsx';
 
 // Pages an edition draws its own way, for a month that wants more than a new look.js: its own home page and/or article
 // page, per layout. Start from a copy of the shared one (src/web/WebHome.jsx, src/phone/PhoneHome.jsx,
@@ -29,32 +33,31 @@ import Dec26Home from './dec26/NightHome.jsx';
 // keys: edition id → { home: { web, phone }, article: { web, phone } }
 // November: its fall home page draws both layouts itself (nov26/FallHome.jsx); its article pages are the shared ones with
 // falling leaves (nov26/Article.jsx)
-// December: its night home page draws both layouts itself (dec26/NightHome.jsx); its articles are the shared page in its look
-export const OWN_PAGES = { nov26: { home: { web: Nov26Home, phone: Nov26Home }, article: { web: Nov26WebArticle, phone: Nov26PhoneArticle } }, dec26: { home: { web: Dec26Home, phone: Dec26Home } } };
+export const OWN_PAGES = { nov26: { home: { web: Nov26Home, phone: Nov26Home }, article: { web: Nov26WebArticle, phone: Nov26PhoneArticle } } };
 
 // An edition's own decorations, beyond its look.js colours and fonts:
 // - EDITION_CSS: its look.css (scoped to [data-edition="<id>"]), put on the page while one of its pages shows (App.jsx)
 // - DECOR: a component drawn on its home pages' artboard ({ web }: which layout), for doodles and the like
-export const EDITION_CSS = { sep26: sep26Css, oct26: oct26Css, nov26: nov26Css + nov26FallCss, dec26: dec26Css + dec26NightCss };
-export const DECOR = { sep26: Sep26Decor, oct26: Oct26Decor, nov26: Nov26Decor };
+export const EDITION_CSS = { sep26: sep26Css, oct26: oct26Css, nov26: nov26Css + nov26FallCss, dec26: dec26Css };
+export const DECOR = { sep26: Sep26Decor, oct26: Oct26Decor, nov26: Nov26Decor, dec26: Dec26Decor };
 // - TEAM_NOTE: a component drawn in its "Meet the team" section, web under the legend, phone beside it ({ style, size,
 //   web }: where and how big, from shared/TeamSection.jsx), e.g. September's diary, October's dhak players
-export const TEAM_NOTE = { sep26: Sep26Diary, oct26: Oct26Dhakis };
+export const TEAM_NOTE = { sep26: Sep26Diary, oct26: Oct26Dhakis, dec26: Dec26Snowman };
 // - HANGERS: a little thing hung from the web article wire between the cards (web/WebArticleLine.jsx; { delay, string }),
 //   e.g. October's diyas
-export const HANGERS = { oct26: Oct26Diya };
+export const HANGERS = { oct26: Oct26Diya, dec26: Dec26Bauble };
 // - WALL_DECOR: drawn on the photo wall's panel, behind its lights and prints ({ web, w, h }: shared/PhotoWallSection.jsx),
 //   e.g. October's alpana border
-export const WALL_DECOR = { oct26: Oct26Alpana };
+export const WALL_DECOR = { oct26: Oct26Alpana, dec26: Dec26Frost };
 // - WORDS_ART: the words game's dressing (shared/WordsGameSection.jsx): Cloud ({ w, h }) in place of the cloud, and
 //   marks, three icons in place of the A / B / C letters (October: dhunuchi smoke; a dhunuchi, a lantern, a firework)
-export const WORDS_ART = { oct26: { Cloud: Oct26Smoke, marks: Oct26Marks } };
+export const WORDS_ART = { oct26: { Cloud: Oct26Smoke, marks: Oct26Marks }, dec26: { Cloud: Dec26Steam, marks: Dec26Marks } };
 // - GAME_SKIN: Buddy's games drawn the edition's way, same rules (shared/buddy/BuddyGames.jsx, Fling.jsx; its names in
 //   data/games.js): October's Durga Maa chase (snake) and bow and arrow (fling), oct26/festive/games.js
 export const GAME_SKIN = { oct26: OCT_GAMES };
 // - GAMES_DECOR: drawn in the games popup's backdrop, behind its card (shared/buddy/BuddyGames.jsx; no props), e.g.
 //   November's falling leaves
-export const GAMES_DECOR = { nov26: Nov26GamesLeaves };
+export const GAMES_DECOR = { nov26: Nov26GamesLeaves, dec26: Dec26Snowfall };
 // - RULED / TEAM_FIT: for an edition whose pages are ruled paper: its ruling ({ web, phone }: { start, gap, margin }),
 //   which the home pages write on (lib/ruled.js useRuledPage: every [data-ruled] element), and its "Meet the team"
 //   text laid out on it (overrides for shared/TeamSection.jsx's tables; the section sets its own blocks' baselines)
