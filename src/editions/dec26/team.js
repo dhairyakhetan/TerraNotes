@@ -1,6 +1,5 @@
-// December 2026's team (copied from November's; update it from the owner's member sheet), shown as the credits on its home page
-// (NightHome.jsx, Credits.jsx) in the order they appear in each team. Fields: see src/editions/oct26/team.js. Team
-// colours: the night look's.
+// December 2026's team (copied from November's; update it from the owner's member sheet), shown in "Meet the team" on
+// its home page (shared/TeamSection.jsx). Fields: see src/editions/oct26/team.js. Team colours: the Christmas look's.
 
 // label: the legend and profile tag. made: what the team made; credit: the same as a sentence, shown on its members' profiles (writers also get "their articles").
 export const TEAMS = {
