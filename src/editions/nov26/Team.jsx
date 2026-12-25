@@ -10,7 +10,7 @@ import { createPortal } from 'react-dom';
 import { portalRoot, flag } from '../../lib/dom.js';
 import { calm } from '../../lib/motion.js';
 import { C, F, img, Slot, Tape, Modal, CloseButton } from './kit.jsx';
-import { teamsOf, instagramUrl } from '../../lib/format.js';
+import { teamsOf, initials, instagramUrl } from '../../lib/format.js';
 import { Crown, Badge } from '../../shared/TeamSection.jsx';
 
 // LEADS: name → { team: their label in that team }
@@ -161,6 +161,12 @@ function TeamBox({ leaf, crew, from, web, profileOpen, onOpen, onClose }) {
   );
 }
 
+// a member's square photo; someone who has left shows their initials instead
+function Face({ m }) {
+  if (!m.left) return <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />;
+  return <div style={{ aspectRatio: "1 / 1", background: "#cfdde6", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.fell, fontSize: "64px", lineHeight: "1", color: "#4e5d66" }}>{initials(m.name)}</div>;
+}
+
 // the profile pop-up
 export function Profile({ m, teams, onClose }) {
   const list = teamsOf(m).map((k) => teams[k]).filter(Boolean);
@@ -169,7 +175,7 @@ export function Profile({ m, teams, onClose }) {
     <Modal label={`${m.name}, ${m.role}`} onClose={onClose} width={660}>
       <div style={{ position: "relative", background: C.polaroid, padding: "16px", rotate: "-1.2deg", boxShadow: "0 30px 80px rgba(0,0,0,.6)", color: C.ink, display: "flex", flexWrap: "wrap", gap: "16px 24px" }}>
         <div style={{ position: "relative", flex: "1 1 240px", maxWidth: "320px", margin: "0 auto" }}>
-          <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
+          <Face m={m} />
           {LEADS[m.name] && <Tape style={{ top: "-10px", left: "-10px", rotate: "-8deg", fontSize: "13px" }}>{leadAll(m.name)}</Tape>}
           {m.crown && <CrownOn />}
         </div>
@@ -196,7 +202,7 @@ function Card({ m, j, team, onOpen }) {
     <button type="button" className={`fall-card ${FLOATS[j % 3]} dz`} onClick={onOpen} aria-label={`${m.name}: open profile`} style={{ all: "unset", cursor: "pointer", display: "block", position: "relative", justifySelf: "center", width: "100%", maxWidth: "230px", background: C.polaroid, padding: "8px 8px 8px", boxSizing: "border-box", rotate: `${TILTS[j % TILTS.length]}deg`, boxShadow: "0 14px 28px rgba(0,0,0,.5)" }}>
       {leadIn(m.name, team) && <Tape style={{ top: "-12px", left: "-10px", rotate: "-10deg" }}>{leadIn(m.name, team)}</Tape>}
       <span style={{ display: "block", position: "relative" }}>
-        <Slot src={m.photo} label={m.photo ? m.name : `photo: ${m.name}`} fill="#cfdde6" textColor="#4e5d66" style={{ aspectRatio: "1 / 1" }} />
+        <Face m={m} />
       </span>
       <span style={{ display: "block", paddingTop: "8px", textAlign: "center", fontFamily: F.fell, fontSize: "16px", color: C.brown, lineHeight: "1.2" }}>{m.name}</span>
     </button>

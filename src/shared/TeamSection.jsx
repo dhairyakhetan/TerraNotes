@@ -4,7 +4,7 @@ import { CloseIcon, PhotoIcon } from './Icons.jsx';
 import { Clip } from './Tapes.jsx';
 import { articlesBy, byLink } from '../lib/byWriter.js';
 import { useEdition } from '../lib/edition.js';
-import { firstName, instagramUrl, teamsOf } from '../lib/format.js';
+import { firstName, initials, instagramUrl, teamsOf } from '../lib/format.js';
 import { pageZoom } from '../lib/layoutMode.js';
 import { usePauseOffscreen } from '../lib/pauseOffscreen.js';
 import { usePresence } from '../lib/usePresence.js';
@@ -182,7 +182,7 @@ export default function TeamSection({ web }) {
         return (
           <div key={m.name} className={web ? `${s.float} face` : s.float} style={{ position: "absolute", left: `${s.cx - F.half}px`, top: `${s.cy - s.size / 2}px`, width: `${F.half * 2}px`, display: "flex", flexDirection: "column", alignItems: "center", gap: F.gap, opacity: team == null || teamsOf(m).includes(team) ? 1 : 0.18, transition: "opacity .25s" }}>
             <button className="bub" onClick={() => setOpen(i)} aria-label={`${m.name}, ${m.role} — open profile`} style={{ width: `${s.size}px`, height: `${s.size}px`, padding: "0", borderRadius: "50%", border: "2px solid var(--ink)", background: "var(--blank)", boxShadow: `${F.shadow} ${colorFor(m)}`, transition: `box-shadow ${fade} ease, ${F.bump}`, overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: web ? "4px" : "3px", fontSize: F.font, color: "var(--slotInk)" }}>
-              {m.photo ? <img src={m.photo} alt="" loading="lazy" decoding="async" width="400" height="400" style={photoFill} /> : <><PhotoIcon size={F.icon} /><span>{firstName(m.name).toLowerCase()}</span></>}
+              {m.photo ? <img src={m.photo} alt="" loading="lazy" decoding="async" width="400" height="400" style={photoFill} /> : m.left ? <span style={{ fontFamily: FONT.head, fontSize: `${Math.round(s.size * 0.34)}px`, lineHeight: "1", color: "var(--ink)" }}>{initials(m.name)}</span> : <><PhotoIcon size={F.icon} /><span>{firstName(m.name).toLowerCase()}</span></>}
             </button>
             <div style={{ textAlign: "center", lineHeight: "1.1", padding: F.pad, background: "var(--page)" }}>
               <div style={{ fontFamily: FONT.head, fontSize: F.name, textTransform: "uppercase", color: "var(--ink)" }}>{m.name}</div>
@@ -207,7 +207,7 @@ export default function TeamSection({ web }) {
               {sel.flip && sel.photo
                 ? <FlipPhoto key={shown} front={sel.photo} back={sel.flip} name={sel.name} size={C.photo} color={color} />
                 : <div style={{ width: C.photo, height: C.photo, borderRadius: "50%", border: "2px solid var(--ink)", background: "var(--blank)", boxShadow: `6px 5px 0 ${color}`, display: "flex", alignItems: "center", justifyContent: "center", overflow: sel.photo ? "hidden" : undefined }}>
-                  {sel.photo ? <img src={sel.photo} alt={sel.name} style={photoFill} /> : <PhotoIcon size={22} />}
+                  {sel.photo ? <img src={sel.photo} alt={sel.name} style={photoFill} /> : sel.left ? <span style={{ fontFamily: FONT.head, fontSize: `${Math.round(parseInt(C.photo) * 0.34)}px`, lineHeight: "1", color: "var(--ink)" }}>{initials(sel.name)}</span> : <PhotoIcon size={22} />}
                 </div>}
             </div>
             <div style={{ fontFamily: FONT.head, fontSize: C.name, lineHeight: "calc(0.95 * var(--head-lead, 1))", textTransform: "uppercase", color: "var(--ink)" }}>{sel.name}</div>

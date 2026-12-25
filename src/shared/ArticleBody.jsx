@@ -4,6 +4,7 @@ import { PhotoIcon } from './Icons.jsx';
 import { editionData } from '../editions/index.js';
 import { partId } from '../lib/readProgress.js';
 import { FONT } from '../styles/fonts.js';
+import { initials } from '../lib/format.js';
 
 // An article's body, rendered from its `body` list (block formats: top of data/articles.js), on either layout.
 // The phone draws it in a 342px column, web (`web`) in a 700px one at a bigger size; the page supplies the column.
@@ -192,7 +193,7 @@ export function AuthorBox({ a, web }) {
   return (
     <div style={{ ...(web ? { marginTop: "20px" } : { margin: "18px 0 0 -4px", width: "350px" }), boxSizing: "border-box", background: "var(--card)", border: "2px solid var(--ink)", boxShadow: web ? "7px 7px 0 var(--ink)" : "6px 6px 0 var(--ink)", padding: web ? "18px" : "14px", display: "flex", gap: web ? "18px" : "14px", alignItems: "center" }}>
       <div style={{ width: d, height: d, flexShrink: "0", boxSizing: web ? "border-box" : undefined, borderRadius: "50%", border: "2px solid var(--ink)", background: "var(--blank)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {who?.photo ? <img src={who.photo} alt="" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} /> : <PhotoIcon size={22} />}
+        {who?.photo ? <img src={who.photo} alt="" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} /> : who?.left ? <span style={{ fontFamily: FONT.head, fontSize: web ? "30px" : "24px", lineHeight: "1", color: "var(--ink)" }}>{initials(who.name)}</span> : <PhotoIcon size={22} />}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: web ? "5px" : "4px" }}>
         <div style={{ fontFamily: FONT.mono, fontSize: web ? "11px" : "10px", letterSpacing: "1px" }}>WORDS BY</div>
