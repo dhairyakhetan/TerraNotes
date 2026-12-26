@@ -18,7 +18,7 @@ import { pageZoom } from '../../lib/layoutMode.js';
 import { usePauseOffscreen } from '../../lib/pauseOffscreen.js';
 import { calm } from '../../lib/motion.js';
 import { useDialogA11y } from '../../lib/useDialogA11y.js';
-import { colorOf, profileTop } from '../../lib/teamLayout.js';
+import { colorOf } from '../../lib/teamLayout.js';
 import { useReveal } from '../../lib/reveal.js';
 import { FONT } from '../../styles/fonts.js';
 import Snowman from './festive/Snowman.jsx';
@@ -233,16 +233,26 @@ export default function Team({ web }) {
   openNow.current = open; // refs, so Esc (useDialogA11y keeps the first close it was given) sees the current state
   const card = useRef(null), face = useRef(null), dim = useRef(null);
   const spotOf = (i) => L.tags.find((t) => t.i === i);
-  // the card's spot, measured before it's painted: level with the tag, as central on screen as it can be; on web
-  // beside the tag, on the side nearer the page's middle when it fits
+  // the card's spot: always the middle of the screen (below the sticky header), measured before it's painted and kept
+  // there while the page scrolls under it
   const [cardAt, setCardAt] = useState(null);
   atNow.current = cardAt;
-  useLayoutEffect(() => {
-    if (open == null || !card.current) return;
-    const s = spotOf(open), top = profileTop({ section: self.current, header: L.header, cy: s.cy, height: card.current.offsetHeight, zoom: pageZoom() });
-    if (!web) { setCardAt({ i: open, left: Math.round((L.width - L.card.width) / 2), top }); return; }
-    const W = L.card.width, gap = T.w / 2 + 32, sides = [s.cx + gap, s.cx - gap - W], fits = sides.filter((x) => x >= 40 && x + W <= 1400);
-    setCardAt({ i: open, left: Math.round((fits.length ? fits : sides).sort((a, b) => Math.abs(a + W / 2 - 720) - Math.abs(b + W / 2 - 720))[0]), top });
+  const centre = () => {
+    if (openNow.current == null || !card.current || !self.current) return;
+    const zoom = pageZoom(), h = card.current.offsetHeight, pad = 16;
+    const y0 = -self.current.getBoundingClientRect().top / zoom; // how far the screen's top is into the section
+    const vTop = y0 + L.header + pad, vBot = y0 + innerHeight / zoom - pad;
+    const top = Math.round(vBot - vTop >= h ? (vTop + vBot - h) / 2 : vTop);
+    setCardAt((c) => (c && c.i === openNow.current && c.top === top ? c : { i: openNow.current, left: Math.round((L.width - L.card.width) / 2), top }));
+  };
+  useLayoutEffect(centre, [open]);
+  useEffect(() => {
+    if (open == null) return undefined;
+    let raf = 0;
+    const onMove = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; centre(); }); };
+    addEventListener('scroll', onMove, { passive: true });
+    addEventListener('resize', onMove);
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', onMove); removeEventListener('resize', onMove); };
   }, [open]);
   // the card's transform when it sits exactly on the tag (it grows out of it, and shrinks back into it)
   const onTag = (i) => {
@@ -279,7 +289,7 @@ export default function Team({ web }) {
   };
   const count = NUMBER_WORDS[MEMBERS.length] || String(MEMBERS.length);
   const sel = open != null ? MEMBERS[open] : null, spot = sel && spotOf(open), color = sel ? colorOf(sel, TEAMS) : 'var(--ink)';
-  const fallback = spot && { left: web ? Math.round(Math.min(Math.max(spot.cx + T.w / 2 + 32, 40), 1400 - L.card.width)) : Math.round((L.width - L.card.width) / 2), top: Math.max(20, Math.min(Math.round(spot.cy - 160), H - 560)) };
+  const fallback = spot && { left: Math.round((L.width - L.card.width) / 2), top: Math.max(20, Math.round(spot.cy - 160)) };
   const at = (cardAt && cardAt.i === open && cardAt) || fallback;
   useDialogA11y(sel != null, card, close, 'button[aria-label="Close profile"]');
 
@@ -304,10 +314,10 @@ export default function Team({ web }) {
         </div>
       ))}
       {L.tags.map((t) => <Tag key={MEMBERS[t.i].name} m={MEMBERS[t.i]} t={t} T={T} web={web} color={colorOf(MEMBERS[t.i], TEAMS)} onOpen={() => openProfile(t.i)} gone={anim && open === t.i} />)}
-      {/* profile over a dimmed section */}
+      {/* profile over the dimmed page (the dim reaches past the section; the page clips it) */}
       {sel && (
         <>
-          <button ref={dim} className={anim ? undefined : leaving ? 'fade-out' : 'fade-in'} onClick={close} aria-label="Close profile" style={{ position: "absolute", left: "0", top: "0", width: `${L.width}px`, height: `${H}px`, border: "0", padding: "0", background: L.dim, cursor: web ? "default" : undefined, zIndex: "4" }} />
+          <button ref={dim} className={anim ? undefined : leaving ? 'fade-out' : 'fade-in'} onClick={close} aria-label="Close profile" style={{ position: "absolute", left: "0", top: "-4000px", width: `${L.width}px`, height: `${H + 8000}px`, border: "0", padding: "0", background: L.dim, cursor: web ? "default" : undefined, zIndex: "4" }} />
           <Profile sel={sel} at={at} L={L} color={color} edition={edition} web={web} anim={anim} leaving={leaving} hidden={anim && grown.current !== open} cardRef={card} faceRef={face} close={close} turnKey={open} />
         </>
       )}
