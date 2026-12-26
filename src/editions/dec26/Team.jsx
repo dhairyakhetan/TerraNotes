@@ -1,8 +1,10 @@
 // December 2026's "Meet the team" (id="members"; src/editions/pages.js TEAM_SECTION, in place of shared/TeamSection.jsx),
 // both layouts: every team hangs on a gold garland, each member a gift tag on it (photo, name, role, a hard shadow in the
 // team's colour). A team's label sits on the garland where its tags start, so the garlands are the legend. Small teams
-// share a garland; a team too long for one goes on to the next. Tapping a tag opens their profile: a bigger gift tag
-// with their photo (crown, photo that turns over), bio, what their team made, their articles and Instagram.
+// share a garland; a team too long for one goes on to the next. Tapping a tag opens it like a book (its front swings
+// open on a hinge, "To: Sara / From: TerraNotes" inside), and the open book grows into their profile: a bigger gift tag
+// with their photo (crown, photo that turns over), title, bio, what their team made, their articles and Instagram.
+// Closing runs it backwards. Reduced motion: the profile just drops in (card-drop), no book. Transform / opacity only.
 // PHONE and WEB hold each layout's positions and sizes; the section grows with the number of members (teamHeight).
 // The tags sway on their loops (.sway, styles/loops.css: still with reduced motion, on low-end devices, off screen).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -14,7 +16,7 @@ import { useEdition } from '../../lib/edition.js';
 import { firstName, instagramUrl, teamsOf } from '../../lib/format.js';
 import { pageZoom } from '../../lib/layoutMode.js';
 import { usePauseOffscreen } from '../../lib/pauseOffscreen.js';
-import { usePresence } from '../../lib/usePresence.js';
+import { calm } from '../../lib/motion.js';
 import { useDialogA11y } from '../../lib/useDialogA11y.js';
 import { colorOf, profileTop } from '../../lib/teamLayout.js';
 import { useReveal } from '../../lib/reveal.js';
@@ -126,25 +128,52 @@ const Eyelet = ({ top, size }) => (
   <span aria-hidden="true" style={{ position: "absolute", left: "50%", top: `${top}px`, width: `${size}px`, height: `${size}px`, marginLeft: `-${size / 2}px`, boxSizing: "border-box", borderRadius: "50%", border: "2px solid var(--ink)", background: "var(--page)", zIndex: "1" }} />
 );
 
-// one member's gift tag, hanging from the garland at its top centre by a loop of thread
-function Tag({ m, t, T, color, web, onOpen }) {
+// one member's gift tag, hanging from the garland at its top centre by a loop of thread. `book`: drawn as a book being
+// opened or closed (the front swings on its hinge, `hinge` 'left' / 'right': the side with room; Team animates
+// `cover`), its inside showing who it's for.
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+function Tag({ m, t, T, color, web, onOpen, book, hinge, cover }) {
   const name = useFitWidth(m.name, T.name[0], T.name[1]);
   const eye = Math.round(T.cut * 0.72), ring = web ? 12 : 10;
+  const face = { position: "absolute", inset: "0", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
   return (
-    <div className="sway" style={{ position: "absolute", left: `${t.left}px`, top: `${t.hang}px`, width: `${T.w}px`, height: `${T.drop + T.h}px`, rotate: `${t.tilt}deg`, transformOrigin: "50% 0", "--a": `${t.swing}deg`, "--d": `${t.beat}s`, pointerEvents: "none" }}>
+    <div className="sway" style={{ position: "absolute", left: `${t.left}px`, top: `${t.hang}px`, width: `${T.w}px`, height: `${T.drop + T.h}px`, rotate: `${t.tilt}deg`, transformOrigin: "50% 0", "--a": `${t.swing}deg`, "--d": `${t.beat}s`, pointerEvents: "none", zIndex: book ? "3" : undefined }}>
       {/* the loop: two threads from the garland down to the eyelet */}
-      <svg aria-hidden="true" width={T.w} height={T.drop + eye + ring / 2} style={{ position: "absolute", left: "0", top: "0", overflow: "visible" }} fill="none" strokeWidth="1.4" strokeLinecap="round">
+      <svg aria-hidden="true" width={T.w} height={T.drop + eye + ring / 2} style={{ position: "absolute", left: "0", top: "0", overflow: "visible", zIndex: "2" }} fill="none" strokeWidth="1.4" strokeLinecap="round">
         <path d={`M${T.w / 2} 0 L${T.w / 2 - 4} ${T.drop + eye + ring / 2} M${T.w / 2} 0 L${T.w / 2 + 4} ${T.drop + eye + ring / 2}`} style={{ stroke: "var(--string)" }} />
       </svg>
-      <button type="button" className="dtag" onClick={onOpen} aria-label={`${m.name}, ${m.role}: open profile`} style={{ position: "absolute", left: "0", top: `${T.drop}px`, width: `${T.w}px`, height: `${T.h}px`, padding: "0", border: "0", background: "transparent", cursor: "pointer", pointerEvents: "auto" }}>
-        <span aria-hidden="true" style={{ position: "absolute", inset: "0", translate: `${T.shadow}px ${T.shadow}px`, clipPath: tagShape(T.cut), background: color }} />
-        <span className="dtag-body" style={{ position: "absolute", inset: "0", display: "flex", flexDirection: "column", alignItems: "center", boxSizing: "border-box", padding: `${eye + ring}px 8px 0` }}>
-          <span aria-hidden="true" style={{ position: "absolute", inset: "0", clipPath: tagShape(T.cut), background: "var(--ink)" }} />
-          <span aria-hidden="true" style={{ position: "absolute", inset: "2px", clipPath: tagShape(T.cut, 2), background: "var(--card)" }} />
-          <Eyelet top={eye - ring / 2} size={ring} />
-          <span style={{ position: "relative", marginTop: web ? "8px" : "6px" }}><Face m={m} size={T.photo} lazy /></span>
-          <span ref={name} style={{ position: "relative", alignSelf: "stretch", marginTop: web ? "10px" : "8px", overflow: "hidden", fontFamily: FONT.head, lineHeight: "1.05", textTransform: "uppercase", textAlign: "center", color: "var(--ink)", overflowWrap: "normal" }}>{m.name}</span>
-          <span style={{ position: "relative", marginTop: web ? "6px" : "4px", fontFamily: FONT.mono, fontSize: T.role, lineHeight: "1.3", letterSpacing: T.roleSpacing, textTransform: "uppercase", textAlign: "center", color: "var(--grey)" }}>{m.role}</span>
+      <button type="button" className="dtag" onClick={onOpen} aria-label={`${m.name}, ${m.role}: open profile`} style={{ position: "absolute", left: "0", top: `${T.drop}px`, width: `${T.w}px`, height: `${T.h}px`, padding: "0", border: "0", background: "transparent", cursor: "pointer", pointerEvents: "auto", perspective: book ? `${T.w * 6}px` : undefined }}>
+        {book && (
+          <span aria-hidden="true" style={{ position: "absolute", inset: "0" }}>
+            <span style={{ position: "absolute", inset: "0", translate: `${T.shadow}px ${T.shadow}px`, clipPath: tagShape(T.cut), background: color }} />
+            <span style={{ position: "absolute", inset: "0", clipPath: tagShape(T.cut), background: "var(--ink)" }} />
+            <span style={{ position: "absolute", inset: "2px", clipPath: tagShape(T.cut, 2), background: "var(--card)" }} />
+            <Eyelet top={eye - ring / 2} size={ring} />
+            <span style={{ position: "absolute", left: web ? "12px" : "9px", right: web ? "10px" : "7px", top: `${eye + ring + (web ? 34 : 26)}px`, display: "flex", flexDirection: "column", gap: web ? "14px" : "10px", fontFamily: FONT.hand, fontSize: web ? "19px" : "14px", lineHeight: "1", color: "var(--hand)", textAlign: "left" }}>
+              {[`To: ${firstName(m.name)}`, 'From: TerraNotes'].map((l) => <span key={l} style={{ paddingBottom: "4px", borderBottom: "1.5px dashed var(--slotLine)", whiteSpace: "nowrap" }}>{l}</span>)}
+            </span>
+          </span>
+        )}
+        <span ref={book ? cover : undefined} style={{ position: "absolute", inset: "0", transformStyle: book ? "preserve-3d" : undefined, transformOrigin: hinge === 'right' ? "100% 50%" : "0 50%" }}>
+          <span style={book ? face : { position: "absolute", inset: "0" }}>
+            <span aria-hidden="true" style={{ position: "absolute", inset: "0", translate: `${T.shadow}px ${T.shadow}px`, clipPath: tagShape(T.cut), background: color }} />
+            <span className="dtag-body" style={{ position: "absolute", inset: "0", display: "flex", flexDirection: "column", alignItems: "center", boxSizing: "border-box", padding: `${eye + ring}px 8px 0` }}>
+              <span aria-hidden="true" style={{ position: "absolute", inset: "0", clipPath: tagShape(T.cut), background: "var(--ink)" }} />
+              <span aria-hidden="true" style={{ position: "absolute", inset: "2px", clipPath: tagShape(T.cut, 2), background: "var(--card)" }} />
+              <Eyelet top={eye - ring / 2} size={ring} />
+              <span style={{ position: "relative", marginTop: web ? "8px" : "6px" }}><Face m={m} size={T.photo} lazy /></span>
+              <span ref={name} style={{ position: "relative", alignSelf: "stretch", marginTop: web ? "10px" : "8px", overflow: "hidden", fontFamily: FONT.head, lineHeight: "1.05", textTransform: "uppercase", textAlign: "center", color: "var(--ink)", overflowWrap: "normal" }}>{m.name}</span>
+              <span style={{ position: "relative", marginTop: web ? "6px" : "4px", fontFamily: FONT.mono, fontSize: T.role, lineHeight: "1.3", letterSpacing: T.roleSpacing, textTransform: "uppercase", textAlign: "center", color: "var(--grey)" }}>{m.role}</span>
+            </span>
+          </span>
+          {/* the inside of the front, seen once it has swung open */}
+          {book && (
+            <span aria-hidden="true" style={{ ...face, transform: "rotateY(180deg)" }}>
+              <span style={{ position: "absolute", inset: "0", clipPath: tagShape(T.cut), background: "var(--ink)" }} />
+              <span style={{ position: "absolute", inset: "2px", clipPath: tagShape(T.cut, 2), background: "var(--cream)" }} />
+              <Eyelet top={eye - ring / 2} size={ring} />
+            </span>
+          )}
         </span>
       </button>
     </div>
@@ -152,23 +181,25 @@ function Tag({ m, t, T, color, web, onOpen }) {
 }
 
 // the profile: a big gift tag, level with the tag that opened it
-function Profile({ sel, at, L, color, edition, web, leaving, cardRef, close, turnKey }) {
+function Profile({ sel, at, L, color, edition, web, anim, leaving, hidden, cardRef, faceRef, close, turnKey }) {
   const C = L.card, teams = edition.teams, mine = teamsOf(sel);
   const name = useFitWidth(sel.name, C.name[0], C.name[1]);
   const eye = Math.round(C.cut * 0.75), ring = web ? 14 : 12;
+  const role = sel.title || sel.role; // title: shown here only, the tag keeps their role ("Head of Tech" / "Tech team")
   // the team as its own chip, unless their role already says it ("Writing team")
-  const chips = mine.filter((t) => teams[t].label.toLowerCase() !== sel.role.toLowerCase());
+  const chips = mine.filter((t) => teams[t].label.toLowerCase() !== role.toLowerCase());
   const btn = web ? 'btn' : 'press';
   const btnText = { fontFamily: FONT.mono, fontWeight: "700", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none" };
   return (
-    <div ref={cardRef} className={leaving ? 'card-lift' : 'card-drop'} role="dialog" aria-modal="true" aria-label={`${sel.name}: profile`} style={{ position: "absolute", left: `${at.left}px`, top: `${at.top}px`, width: `${C.width}px`, transform: "rotate(-1deg)" }}>
+    <div ref={cardRef} className={anim ? undefined : leaving ? 'card-lift' : 'card-drop'} role="dialog" aria-modal="true" aria-label={`${sel.name}: profile`} style={{ position: "absolute", left: `${at.left}px`, top: `${at.top}px`, width: `${C.width}px`, transform: "rotate(-1deg)", zIndex: "4", opacity: hidden ? "0" : undefined }}>
+      <div aria-hidden="true" style={{ position: "absolute", inset: "0", translate: `${C.shadow}px ${C.shadow}px`, clipPath: tagShape(C.cut), background: color }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: "0", clipPath: tagShape(C.cut), background: "var(--ink)" }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: "2px", clipPath: tagShape(C.cut, 2), background: "var(--card)" }} />
+      <div ref={faceRef}>
       {/* the loop it hangs by, out of the top */}
       <svg aria-hidden="true" width="40" height="34" style={{ position: "absolute", left: "50%", top: "-28px", marginLeft: "-20px", overflow: "visible" }} fill="none" strokeWidth="1.6" strokeLinecap="round">
         <path d={`M20 0 L15 ${28 + eye} M20 0 L25 ${28 + eye}`} style={{ stroke: "var(--string)" }} />
       </svg>
-      <div aria-hidden="true" style={{ position: "absolute", inset: "0", translate: `${C.shadow}px ${C.shadow}px`, clipPath: tagShape(C.cut), background: color }} />
-      <div aria-hidden="true" style={{ position: "absolute", inset: "0", clipPath: tagShape(C.cut), background: "var(--ink)" }} />
-      <div aria-hidden="true" style={{ position: "absolute", inset: "2px", clipPath: tagShape(C.cut, 2), background: "var(--card)" }} />
       <Eyelet top={eye - ring / 2} size={ring} />
       {sel.badge && <Badge b={sel.badge} />}
       <div style={{ position: "relative", padding: C.padding, paddingTop: `${eye + ring + 14}px`, display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -190,7 +221,7 @@ function Profile({ sel, at, L, color, edition, web, leaving, cardRef, close, tur
               </span>
             ))}
             <div ref={name} style={{ overflow: "hidden", fontFamily: FONT.head, lineHeight: "calc(0.95 * var(--head-lead, 1))", textTransform: "uppercase", color: "var(--ink)", overflowWrap: "normal" }}>{sel.name}</div>
-            <div style={{ fontFamily: FONT.hand, fontSize: C.role, lineHeight: "1.1", color: "var(--hand)" }}>{sel.role}</div>
+            <div style={{ fontFamily: FONT.hand, fontSize: C.role, lineHeight: "1.1", color: "var(--hand)" }}>{role}</div>
           </div>
         </div>
         <p style={{ margin: "0", fontSize: C.bio, lineHeight: "1.55", color: "var(--bioText)" }}>{sel.bio || '[Two lines about them: where they work from, what they write or shoot, what they care about.]'}</p>
@@ -208,6 +239,7 @@ function Profile({ sel, at, L, color, edition, web, leaving, cardRef, close, tur
           </div>
         )}
       </div>
+      </div>
     </div>
   );
 }
@@ -220,25 +252,81 @@ export default function Team({ web }) {
   useReveal(self);
   usePauseOffscreen(self);
   const [open, setOpen] = useState(null); // index of the member whose profile is open
-  const [shown, leaving] = usePresence(open, 170);
-  const card = useRef(null);
+  const [leaving, setLeaving] = useState(false); // reduced motion: the card lifting away (card-lift)
+  const [book, setBook] = useState(null); // { i, dir: 'open' | 'close' }: that tag drawn as a book, opening or closing
+  const anim = !calm();
+  const busy = useRef(false), openNow = useRef(null), grown = useRef(null), atNow = useRef(null);
+  openNow.current = open; // refs, so Esc (useDialogA11y keeps the first close it was given) sees the current state
+  const card = useRef(null), face = useRef(null), dim = useRef(null), cover = useRef(null);
+  const spotOf = (i) => L.tags.find((t) => t.i === i);
+  // the book's hinge: on the side away from the page's middle, so it opens towards it and stays on screen
+  const hingeOf = (s) => (s.cx < L.width / 2 ? 'right' : 'left');
+  // the open book, in section px: the tag and its swung-open front beside it
+  const bookRect = (s) => ({ x: hingeOf(s) === 'right' ? s.left : s.left - T.w, y: s.hang + T.drop, w: T.w * 2, h: T.h });
   // the card's spot, measured before it's painted: level with the tag, as central on screen as it can be; on web
   // beside the tag, on the side nearer the page's middle when it fits
   const [cardAt, setCardAt] = useState(null);
-  const spotOf = (i) => L.tags.find((t) => t.i === i);
+  atNow.current = cardAt;
   useLayoutEffect(() => {
     if (open == null || !card.current) return;
     const s = spotOf(open), top = profileTop({ section: self.current, header: L.header, cy: s.cy, height: card.current.offsetHeight, zoom: pageZoom() });
-    if (!web) { setCardAt({ left: Math.round((L.width - L.card.width) / 2), top }); return; }
+    if (!web) { setCardAt({ i: open, left: Math.round((L.width - L.card.width) / 2), top }); return; }
     const W = L.card.width, gap = T.w / 2 + 32, sides = [s.cx + gap, s.cx - gap - W], fits = sides.filter((x) => x >= 40 && x + W <= 1400);
-    setCardAt({ left: Math.round((fits.length ? fits : sides).sort((a, b) => Math.abs(a + W / 2 - 720) - Math.abs(b + W / 2 - 720))[0]), top });
+    setCardAt({ i: open, left: Math.round((fits.length ? fits : sides).sort((a, b) => Math.abs(a + W / 2 - 720) - Math.abs(b + W / 2 - 720))[0]), top });
   }, [open]);
+  // the card's transform when it sits exactly on the open book (it grows from there, and shrinks back to it)
+  const onBook = (i) => {
+    const s = spotOf(i), b = bookRect(s), W = L.card.width, h = card.current.offsetHeight, c = atNow.current;
+    const dx = b.x + b.w / 2 - (c.left + W / 2), dy = b.y + b.h / 2 - (c.top + h / 2);
+    return `translate(${dx}px, ${dy}px) scale(${b.w / W}, ${b.h / h}) rotate(${s.tilt}deg)`;
+  };
+  const done = (a, then) => a.finished.then(then, () => {});
+  // 1. the tag opens like a book (or closes, at the end of a close)
+  useLayoutEffect(() => {
+    if (!book || !cover.current) return undefined;
+    const deg = `${hingeOf(spotOf(book.i)) === 'right' ? 168 : -168}deg`;
+    const frames = [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${deg})` }];
+    const a = cover.current.animate(book.dir === 'open' ? frames : frames.reverse(), { duration: book.dir === 'open' ? 420 : 320, easing: EASE, fill: 'forwards' });
+    done(a, () => {
+      if (book.dir === 'open') { grown.current = null; setOpen(book.i); } else busy.current = false;
+      setBook(null);
+    });
+    return () => a.cancel();
+  }, [book]);
+  // 2. the open book grows into the profile, once the profile knows its spot
+  useLayoutEffect(() => {
+    if (!anim || open == null || !cardAt || cardAt.i !== open || grown.current === open || !card.current) return;
+    grown.current = open;
+    card.current.style.opacity = ''; // it waited hidden for its spot
+    const free = () => { busy.current = false; };
+    card.current.animate([{ transform: onBook(open) }, { transform: 'rotate(-1deg)' }], { duration: 400, easing: EASE }).finished.then(free, free);
+    face.current?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 400 });
+    dim.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  }, [open, cardAt]);
+  const openProfile = (i) => {
+    if (busy.current || openNow.current != null) return;
+    if (!anim) { setOpen(i); return; }
+    busy.current = true;
+    setBook({ i, dir: 'open' });
+  };
+  // closing runs it backwards: the profile shrinks onto the open book, which then closes
+  const close = () => {
+    const i = openNow.current;
+    if (i == null || busy.current) return;
+    busy.current = true;
+    if (!anim || !card.current || !atNow.current) { setLeaving(true); setTimeout(() => { setOpen(null); setLeaving(false); busy.current = false; }, 170); return; }
+    face.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' });
+    dim.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+    done(card.current.animate([{ transform: 'rotate(-1deg)' }, { transform: onBook(i) }], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'forwards' }), () => {
+      setOpen(null);
+      setBook({ i, dir: 'close' });
+    });
+  };
   const count = NUMBER_WORDS[MEMBERS.length] || String(MEMBERS.length);
-  const sel = shown != null ? MEMBERS[shown] : null, spot = sel && spotOf(shown), color = sel ? colorOf(sel, TEAMS) : 'var(--ink)';
+  const sel = open != null ? MEMBERS[open] : null, spot = sel && spotOf(open), color = sel ? colorOf(sel, TEAMS) : 'var(--ink)';
   const fallback = spot && { left: web ? Math.round(Math.min(Math.max(spot.cx + T.w / 2 + 32, 40), 1400 - L.card.width)) : Math.round((L.width - L.card.width) / 2), top: Math.max(20, Math.min(Math.round(spot.cy - 160), H - 560)) };
-  const at = cardAt || fallback;
-  const close = () => setOpen(null);
-  useDialogA11y(sel != null && !leaving, card, close, 'button[aria-label="Close profile"]');
+  const at = (cardAt && cardAt.i === open && cardAt) || fallback;
+  useDialogA11y(sel != null, card, close, 'button[aria-label="Close profile"]');
 
   return (
     <section ref={self} id="members" style={{ position: "absolute", left: "0", top: `${L.top}px`, width: `${L.width}px`, height: `${H}px` }}>
@@ -260,12 +348,12 @@ export default function Team({ web }) {
           {TEAMS[l.team].label}<span style={{ color: "var(--grey)" }}>{l.count}</span>
         </div>
       ))}
-      {L.tags.map((t) => <Tag key={MEMBERS[t.i].name} m={MEMBERS[t.i]} t={t} T={T} web={web} color={colorOf(MEMBERS[t.i], TEAMS)} onOpen={() => setOpen(t.i)} />)}
+      {L.tags.map((t) => <Tag key={MEMBERS[t.i].name} m={MEMBERS[t.i]} t={t} T={T} web={web} color={colorOf(MEMBERS[t.i], TEAMS)} onOpen={() => openProfile(t.i)} book={book?.i === t.i} hinge={hingeOf(t)} cover={cover} />)}
       {/* profile over a dimmed section */}
       {sel && (
         <>
-          <button className={leaving ? 'fade-out' : 'fade-in'} onClick={close} aria-label="Close profile" style={{ position: "absolute", left: "0", top: "0", width: `${L.width}px`, height: `${H}px`, border: "0", padding: "0", background: L.dim, cursor: web ? "default" : undefined }} />
-          <Profile sel={sel} at={at} L={L} color={color} edition={edition} web={web} leaving={leaving} cardRef={card} close={close} turnKey={shown} />
+          <button ref={dim} className={anim ? undefined : leaving ? 'fade-out' : 'fade-in'} onClick={close} aria-label="Close profile" style={{ position: "absolute", left: "0", top: "0", width: `${L.width}px`, height: `${H}px`, border: "0", padding: "0", background: L.dim, cursor: web ? "default" : undefined, zIndex: "4" }} />
+          <Profile sel={sel} at={at} L={L} color={color} edition={edition} web={web} anim={anim} leaving={leaving} hidden={anim && grown.current !== open} cardRef={card} faceRef={face} close={close} turnKey={open} />
         </>
       )}
     </section>

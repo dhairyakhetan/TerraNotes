@@ -1,5 +1,6 @@
 // December 2026's team (from the owner's member sheet, December), shown in "Meet the team" on
-// its home page (shared/TeamSection.jsx). Fields: see src/editions/oct26/team.js. Team colours: the Christmas look's.
+// its home page (dec26/Team.jsx). Fields: see src/editions/oct26/team.js, plus title: (optional) shown in place of their role in
+// the profile only (their tag keeps the role). Team colours: the Christmas look's.
 
 // label: the legend and profile tag. made: what the team made; credit: the same as a sentence, shown on its members' profiles (writers also get "their articles").
 export const TEAMS = {
@@ -14,7 +15,7 @@ export const TEAMS = {
 export const MEMBERS = [
   { name: 'Aarav Agarwal', role: 'Head of department', team: 'heads', photo: '/team/aarav.webp', bio: 'sleeping', instagram: 'aaravagarwal2010' },
   { name: 'Sara Abedin', role: 'Writing team', team: 'writing', photo: '/team/sara.webp', bio: 'I love turning little thoughts and feelings into poetry especially when it turns into something other people can enjoy!', instagram: 'saraabe1in' },
-  { name: 'Dhairya Khetan', role: 'Tech team', team: 'tech', photo: '/team/dhairya.webp', flip: '/team/dhairya-flip.webp', bio: 'One man army', instagram: 'dhairyakhetan', credit: 'Made this entire website alone', crown: true, badge: { img: '/badges/barca-crest.webp', text: 'born culer' } },
+  { name: 'Dhairya Khetan', role: 'Tech team', title: 'Head of Tech', team: 'tech', photo: '/team/dhairya.webp', flip: '/team/dhairya-flip.webp', bio: 'One man army', instagram: 'dhairyakhetan', credit: 'Made this entire website alone', crown: true, badge: { img: '/badges/barca-crest.webp', text: 'born culer' } },
   { name: 'Pahal Sethi', role: 'Writing team', team: 'writing', photo: '/team/pahal.webp', bio: 'Writing, Creating, and Romanticising the little things. Mentally somewhere in New York.', instagram: 'pahalsethi' },
   { name: 'Aarushi Gupta', role: 'Tech team', team: 'tech', photo: '', bio: '', instagram: '' },
   { name: 'Ahel Sarkar', role: 'Writing team', team: 'writing', photo: '/team/ahel.webp', bio: 'Find me a new fandom to get into, and I will bring to you a thesis on it. Also some poems and stuff.', instagram: 'ahelsarkar' },
