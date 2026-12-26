@@ -1,11 +1,10 @@
 // December 2026's "Meet the team" (id="members"; src/editions/pages.js TEAM_SECTION, in place of shared/TeamSection.jsx),
 // both layouts: every team hangs on a gold garland, each member a gift tag on it (photo, name, role, a hard shadow in the
 // team's colour). A team's label sits on the garland where its tags start, so the garlands are the legend. Small teams
-// share a garland; a team too long for one goes on to the next. Tapping a tag morphs it into their profile, like a
-// card being opened: in one motion the page dims, the tag's front swings open on its hinge and the card inside grows out
-// of the tag into the profile, a bigger gift tag with their photo (crown, photo that turns over), title, bio, what their
-// team made, their articles and Instagram. Closing runs it backwards, into the tag. Reduced motion: the profile just
-// drops in (card-drop). Transform / opacity only.
+// share a garland; a team too long for one goes on to the next. Tapping a tag grows it into their profile: the page
+// dims and the tag grows, in one motion, into a bigger gift tag with their photo (crown, photo that turns over), title,
+// bio, what their team made, their articles and Instagram. Closing shrinks it back into the tag. Reduced motion: the
+// profile just drops in (card-drop). Transform / opacity only.
 // PHONE and WEB hold each layout's positions and sizes; the section grows with the number of members (teamHeight).
 // The tags sway on their loops (.sway, styles/loops.css: still with reduced motion, on low-end devices, off screen).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -129,44 +128,27 @@ const Eyelet = ({ top, size }) => (
   <span aria-hidden="true" style={{ position: "absolute", left: "50%", top: `${top}px`, width: `${size}px`, height: `${size}px`, marginLeft: `-${size / 2}px`, boxSizing: "border-box", borderRadius: "50%", border: "2px solid var(--ink)", background: "var(--page)", zIndex: "1" }} />
 );
 
-// one member's gift tag, hanging from the garland at its top centre by a loop of thread. `state`: 'morph' while it
-// turns into the profile or back (its front is the `cover` Team swings open on its hinge, over the growing card),
-// 'gone' while it is the profile (only its thread stays on the garland).
+// one member's gift tag, hanging from the garland at its top centre by a loop of thread. `gone`: it is the profile
+// right now (growing into it, open, or shrinking back), so it isn't drawn here.
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-function Tag({ m, t, T, color, web, onOpen, state, cover }) {
+function Tag({ m, t, T, color, web, onOpen, gone }) {
   const name = useFitWidth(m.name, T.name[0], T.name[1]);
-  const eye = Math.round(T.cut * 0.72), ring = web ? 12 : 10, morph = state === 'morph';
-  const face = { position: "absolute", inset: "0", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
+  const eye = Math.round(T.cut * 0.72), ring = web ? 12 : 10;
   return (
-    <div className="sway" style={{ position: "absolute", left: `${t.left}px`, top: `${t.hang}px`, width: `${T.w}px`, height: `${T.drop + T.h}px`, rotate: `${t.tilt}deg`, transformOrigin: "50% 0", "--a": `${t.swing}deg`, "--d": `${t.beat}s`, pointerEvents: "none", zIndex: morph ? "5" : undefined }}>
+    <div className="sway" style={{ position: "absolute", left: `${t.left}px`, top: `${t.hang}px`, width: `${T.w}px`, height: `${T.drop + T.h}px`, rotate: `${t.tilt}deg`, transformOrigin: "50% 0", "--a": `${t.swing}deg`, "--d": `${t.beat}s`, pointerEvents: "none", opacity: gone ? "0" : undefined }}>
       {/* the loop: two threads from the garland down to the eyelet */}
-      <svg aria-hidden="true" width={T.w} height={T.drop + eye + ring / 2} style={{ position: "absolute", left: "0", top: "0", overflow: "visible", opacity: state ? "0" : undefined }} fill="none" strokeWidth="1.4" strokeLinecap="round">
+      <svg aria-hidden="true" width={T.w} height={T.drop + eye + ring / 2} style={{ position: "absolute", left: "0", top: "0", overflow: "visible" }} fill="none" strokeWidth="1.4" strokeLinecap="round">
         <path d={`M${T.w / 2} 0 L${T.w / 2 - 4} ${T.drop + eye + ring / 2} M${T.w / 2} 0 L${T.w / 2 + 4} ${T.drop + eye + ring / 2}`} style={{ stroke: "var(--string)" }} />
       </svg>
-      <button type="button" className="dtag" onClick={onOpen} aria-label={`${m.name}, ${m.role}: open profile`} style={{ position: "absolute", left: "0", top: `${T.drop}px`, width: `${T.w}px`, height: `${T.h}px`, padding: "0", border: "0", background: "transparent", cursor: "pointer", pointerEvents: "auto", opacity: state === 'gone' ? "0" : undefined }}>
-        {/* the fade sits outside the swing: opacity on the swinging element would flatten it, showing its front mirrored */}
-        <span style={{ position: "absolute", inset: "0", perspective: morph ? `${T.w * 6}px` : undefined }}>
-        <span ref={morph ? cover : undefined} style={{ position: "absolute", inset: "0", transformStyle: morph ? "preserve-3d" : undefined }}>
-          <span style={morph ? face : { position: "absolute", inset: "0" }}>
-            <span aria-hidden="true" style={{ position: "absolute", inset: "0", translate: `${T.shadow}px ${T.shadow}px`, clipPath: tagShape(T.cut), background: color }} />
-            <span className="dtag-body" style={{ position: "absolute", inset: "0", display: "flex", flexDirection: "column", alignItems: "center", boxSizing: "border-box", padding: `${eye + ring}px 8px 0` }}>
-              <span aria-hidden="true" style={{ position: "absolute", inset: "0", clipPath: tagShape(T.cut), background: "var(--ink)" }} />
-              <span aria-hidden="true" style={{ position: "absolute", inset: "2px", clipPath: tagShape(T.cut, 2), background: "var(--card)" }} />
-              <Eyelet top={eye - ring / 2} size={ring} />
-              <span style={{ position: "relative", marginTop: web ? "8px" : "6px" }}><Face m={m} size={T.photo} lazy /></span>
-              <span ref={name} style={{ position: "relative", alignSelf: "stretch", marginTop: web ? "10px" : "8px", overflow: "hidden", fontFamily: FONT.head, lineHeight: "1.05", textTransform: "uppercase", textAlign: "center", color: "var(--ink)", overflowWrap: "normal" }}>{m.name}</span>
-              <span style={{ position: "relative", marginTop: web ? "6px" : "4px", fontFamily: FONT.mono, fontSize: T.role, lineHeight: "1.3", letterSpacing: T.roleSpacing, textTransform: "uppercase", textAlign: "center", color: "var(--grey)" }}>{m.role}</span>
-            </span>
-          </span>
-          {/* the inside of the front, seen as it swings open */}
-          {morph && (
-            <span aria-hidden="true" style={{ ...face, transform: "rotateY(180deg)" }}>
-              <span style={{ position: "absolute", inset: "0", clipPath: tagShape(T.cut), background: "var(--ink)" }} />
-              <span style={{ position: "absolute", inset: "2px", clipPath: tagShape(T.cut, 2), background: "var(--cream)" }} />
-              <Eyelet top={eye - ring / 2} size={ring} />
-            </span>
-          )}
-        </span>
+      <button type="button" className="dtag" onClick={onOpen} aria-label={`${m.name}, ${m.role}: open profile`} style={{ position: "absolute", left: "0", top: `${T.drop}px`, width: `${T.w}px`, height: `${T.h}px`, padding: "0", border: "0", background: "transparent", cursor: "pointer", pointerEvents: "auto" }}>
+        <span aria-hidden="true" style={{ position: "absolute", inset: "0", translate: `${T.shadow}px ${T.shadow}px`, clipPath: tagShape(T.cut), background: color }} />
+        <span className="dtag-body" style={{ position: "absolute", inset: "0", display: "flex", flexDirection: "column", alignItems: "center", boxSizing: "border-box", padding: `${eye + ring}px 8px 0` }}>
+          <span aria-hidden="true" style={{ position: "absolute", inset: "0", clipPath: tagShape(T.cut), background: "var(--ink)" }} />
+          <span aria-hidden="true" style={{ position: "absolute", inset: "2px", clipPath: tagShape(T.cut, 2), background: "var(--card)" }} />
+          <Eyelet top={eye - ring / 2} size={ring} />
+          <span style={{ position: "relative", marginTop: web ? "8px" : "6px" }}><Face m={m} size={T.photo} lazy /></span>
+          <span ref={name} style={{ position: "relative", alignSelf: "stretch", marginTop: web ? "10px" : "8px", overflow: "hidden", fontFamily: FONT.head, lineHeight: "1.05", textTransform: "uppercase", textAlign: "center", color: "var(--ink)", overflowWrap: "normal" }}>{m.name}</span>
+          <span style={{ position: "relative", marginTop: web ? "6px" : "4px", fontFamily: FONT.mono, fontSize: T.role, lineHeight: "1.3", letterSpacing: T.roleSpacing, textTransform: "uppercase", textAlign: "center", color: "var(--grey)" }}>{m.role}</span>
         </span>
       </button>
     </div>
@@ -246,11 +228,10 @@ export default function Team({ web }) {
   usePauseOffscreen(self);
   const [open, setOpen] = useState(null); // index of the member whose profile is open
   const [leaving, setLeaving] = useState(false); // reduced motion: the card lifting away (card-lift)
-  const [morph, setMorph] = useState(null); // { i, dir: 'open' | 'close' }: that tag turning into the profile, or back
   const anim = !calm();
   const busy = useRef(false), openNow = useRef(null), grown = useRef(null), atNow = useRef(null);
   openNow.current = open; // refs, so Esc (useDialogA11y keeps the first close it was given) sees the current state
-  const card = useRef(null), face = useRef(null), dim = useRef(null), cover = useRef(null);
+  const card = useRef(null), face = useRef(null), dim = useRef(null);
   const spotOf = (i) => L.tags.find((t) => t.i === i);
   // the card's spot, measured before it's painted: level with the tag, as central on screen as it can be; on web
   // beside the tag, on the side nearer the page's middle when it fits
@@ -269,50 +250,20 @@ export default function Team({ web }) {
     const dx = s.left + T.w / 2 - (c.left + W / 2), dy = s.hang + T.drop + T.h / 2 - (c.top + h / 2);
     return `translate(${dx}px, ${dy}px) scale(${T.w / W}, ${T.h / h}) rotate(${s.tilt}deg)`;
   };
-  // the tag's front swings open on the hinge away from where the card goes, so it never covers the card; where that
-  // side has no room for it (a tag by the page's edge), on the other
-  // one timeline for both: opening, the front swings open while the card waits on the tag (its white inside showing),
-  // then the opened card grows into its spot; closing, the card shrinks into the tag, then the front swings shut
-  const OPEN = 760, SHUT = 560;
-  const swing = (i, dir) => {
-    const el = cover.current, s = spotOf(i), c = atNow.current;
-    if (!el) return;
-    const fade = el.parentElement;
-    [el, fade].forEach((n) => n.getAnimations().forEach((x) => x.cancel())); // the last swing's end state
-    const away = c.left + L.card.width / 2 > s.cx; // the card goes right: hinge on the left edge
-    const left = away ? s.left - T.w >= 0 : !(s.left + 2 * T.w <= L.width);
-    el.style.transformOrigin = left ? '0 50%' : '100% 50%';
-    const deg = left ? -168 : 168;
-    const r = (d) => `rotateY(${d}deg)`;
-    const ms = { duration: dir === 'open' ? OPEN : SHUT, fill: 'forwards' };
-    const [hold, gone] = left === away ? [0.3, 0.55] : [0.2, 0.36]; // swinging over the card: gone sooner
-    if (dir === 'open') {
-      el.animate([{ transform: r(0), easing: EASE }, { transform: r(deg * 0.75), offset: 0.3 }, { transform: r(deg), offset: 0.55 }, { transform: r(deg) }], ms);
-      fade.animate([{ opacity: 1 }, { opacity: 1, offset: hold }, { opacity: 0, offset: gone }, { opacity: 0 }], ms);
-    } else {
-      el.animate([{ transform: r(deg) }, { transform: r(deg), offset: 0.5 }, { transform: r(deg * 0.75), offset: 0.62, easing: EASE }, { transform: r(0) }], ms);
-      fade.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.62 }, { opacity: 1 }], ms);
-    }
-  };
-  // open: in one motion the page dims, the tag's front swings open and the card grows out of the tag into its spot
+  // open: the page dims and the tag grows into the profile, in one motion
+  const GROW = 480, SHRINK = 380;
   useLayoutEffect(() => {
     if (!anim || open == null || !cardAt || cardAt.i !== open || grown.current === open || !card.current) return;
     grown.current = open;
     card.current.style.opacity = ''; // it waited hidden for its spot
-    const free = () => { busy.current = false; setMorph(null); };
-    const tagT = onTag(open);
-    card.current.animate([{ transform: tagT }, { transform: tagT, offset: 0.28, easing: EASE }, { transform: 'rotate(-1deg)' }], { duration: OPEN }).finished.then(free, free);
-    face.current?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], { duration: OPEN });
-    dim.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
-    swing(open, 'open');
+    const free = () => { busy.current = false; };
+    card.current.animate([{ transform: onTag(open) }, { transform: 'rotate(-1deg)' }], { duration: GROW, easing: EASE }).finished.then(free, free);
+    face.current?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration: GROW });
+    dim.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
   }, [open, cardAt]);
-  // close runs it backwards: the card shrinks into the tag as the tag's front swings shut over it
-  useLayoutEffect(() => {
-    if (morph?.dir === 'close') swing(morph.i, 'close');
-  }, [morph]);
   const openProfile = (i) => {
     if (busy.current || openNow.current != null) return;
-    if (anim) { busy.current = true; grown.current = null; setMorph({ i, dir: 'open' }); }
+    if (anim) { busy.current = true; grown.current = null; }
     setOpen(i);
   };
   const close = () => {
@@ -321,11 +272,10 @@ export default function Team({ web }) {
     busy.current = true;
     if (!anim || !card.current || !atNow.current) { setLeaving(true); setTimeout(() => { setOpen(null); setLeaving(false); busy.current = false; }, 170); return; }
     face.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' });
-    dim.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: SHUT, fill: 'forwards' });
-    const end = () => { [cover.current, cover.current?.parentElement].forEach((n) => n?.getAnimations().forEach((x) => x.cancel())); setOpen(null); setMorph(null); busy.current = false; };
+    dim.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: SHRINK, fill: 'forwards' });
+    const end = () => { setOpen(null); busy.current = false; };
     const tagT = onTag(i);
-    card.current.animate([{ transform: 'rotate(-1deg)', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }, { transform: tagT, offset: 0.5 }, { transform: tagT }], { duration: SHUT, fill: 'forwards' }).finished.then(end, end);
-    setMorph({ i, dir: 'close' });
+    card.current.animate([{ transform: 'rotate(-1deg)' }, { transform: tagT }], { duration: SHRINK, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(end, end);
   };
   const count = NUMBER_WORDS[MEMBERS.length] || String(MEMBERS.length);
   const sel = open != null ? MEMBERS[open] : null, spot = sel && spotOf(open), color = sel ? colorOf(sel, TEAMS) : 'var(--ink)';
@@ -353,7 +303,7 @@ export default function Team({ web }) {
           {TEAMS[l.team].label}<span style={{ color: "var(--grey)" }}>{l.count}</span>
         </div>
       ))}
-      {L.tags.map((t) => <Tag key={MEMBERS[t.i].name} m={MEMBERS[t.i]} t={t} T={T} web={web} color={colorOf(MEMBERS[t.i], TEAMS)} onOpen={() => openProfile(t.i)} state={morph?.i === t.i ? 'morph' : open === t.i ? 'gone' : null} cover={cover} />)}
+      {L.tags.map((t) => <Tag key={MEMBERS[t.i].name} m={MEMBERS[t.i]} t={t} T={T} web={web} color={colorOf(MEMBERS[t.i], TEAMS)} onOpen={() => openProfile(t.i)} gone={anim && open === t.i} />)}
       {/* profile over a dimmed section */}
       {sel && (
         <>
