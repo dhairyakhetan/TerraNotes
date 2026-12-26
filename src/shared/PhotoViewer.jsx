@@ -8,6 +8,7 @@ import { usePhotoShapes } from '../lib/photoShapes.js';
 import { useEdition } from '../lib/edition.js';
 import { useDialogA11y } from '../lib/useDialogA11y.js';
 import { FONT } from '../styles/fonts.js';
+import { LAYOUT } from '../editions/pages.js';
 
 // The full-screen photo viewer opened from the photo wall (and AQ Labs' Karyaarth stills), both layouts: one polaroid
 // at a time on a sliding track, swipe / drag (lib/useGallery.js), the arrows, the thumbnails or ← → keys; Esc or ✕
@@ -15,6 +16,8 @@ import { FONT } from '../styles/fonts.js';
 // web.css: shrinks on short screens). closing = playing its exit (the home page keeps it mounted meanwhile,
 // lib/usePresence.js).
 // photos: [{ photo, caption, place, tint }] (default the edition's photo wall; keep the array stable), title on
+// An edition with LAYOUT bigViewer (src/editions/pages.js) shows its wall photos much larger: no thumbnails or swipe
+// hint (the arrows and dots stay), and the room goes to the photo.
 // top, label = what one photo is called ("Highlight 01"), count = the counter's word ("HIGHLIGHTS · 01 / 05").
 const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
 const PHONE = {
@@ -36,9 +39,14 @@ const WEB = {
   dots: { h: 8, on: 26, off: 9, gap: "9px", top: "calc(var(--ph) + 314px)" }, thumb: { size: "64px", pad: "4px", gap: "14px", top: "calc(var(--ph) + 346px)" },
 };
 
+const BIG_PHONE = { stage: { top: "92px", height: "calc(var(--ph) + 124px)" }, maxW: 350, arrowsTop: "calc(var(--ph) + 224px)" };
+const BIG_WEB = { stage: { top: "112px", height: "calc(var(--ph) + 140px)" }, arrowsMid: "calc((var(--ph) + 140px) / 2 - 32px)" };
+
 export default function PhotoViewer({ web, photos: own, title = 'Photo wall', label = 'Highlight', count = 'Highlights', start = 0, closing, onClose }) {
-  const wall = useEdition().photos, photos = own || wall; // default: the edition's photo wall
-  const L = web ? WEB : PHONE, n = photos.length;
+  const { photos: wall, id } = useEdition(), photos = own || wall; // default: the edition's photo wall
+  const big = !own && LAYOUT[id]?.bigViewer;
+  const L = { ...(web ? WEB : PHONE), ...(big && (web ? BIG_WEB : BIG_PHONE)) }, n = photos.length;
+  if (big && web) L.dots = { ...L.dots, top: "calc(var(--ph) + 262px)" };
   const shapes = usePhotoShapes(0.2, 5, photos);
   const { cur, go, dx, dragging, prog, nb, handlers } = useGallery(n, start, { width: L.W, ...L.drag });
   useEffect(() => { lockScroll(); return unlockScroll; }, []);
@@ -99,7 +107,7 @@ export default function PhotoViewer({ web, photos: own, title = 'Photo wall', la
   );
 
   return (
-    <div ref={dialog} className={`${L.cls} ${closing ? 'viewer-out' : 'viewer-in'}`} role="dialog" aria-modal="true" aria-label={`${title}: photos`} style={{ position: "fixed", left: "0", right: "0", top: "0", margin: "0 auto", width: `${L.W}px`, zIndex: "90", background: "var(--ink)", color: "var(--page)" }}>
+    <div ref={dialog} className={`${L.cls}${big ? ' big' : ''} ${closing ? 'viewer-out' : 'viewer-in'}`} role="dialog" aria-modal="true" aria-label={`${title}: photos`} style={{ position: "fixed", left: "0", right: "0", top: "0", margin: "0 auto", width: `${L.W}px`, zIndex: "90", background: "var(--ink)", color: "var(--page)" }}>
       <div style={{ position: "absolute", fontFamily: FONT.serif, lineHeight: "1", ...L.title }}>{title}</div>
       <div style={{ position: "absolute", fontFamily: FONT.mono, color: "var(--labelDark)", textTransform: "uppercase", ...L.count }}>{count} ·{" "}<span style={{ color: "var(--yellow)" }}>{pad2(cur + 1)}</span>{" "}{`/ ${pad2(n)}`}</div>
       <button className={L.press} onClick={onClose} aria-label="Close photos" style={{ "--c": "var(--amber)", position: "absolute", ...button, ...L.close }}>
@@ -108,13 +116,13 @@ export default function PhotoViewer({ web, photos: own, title = 'Photo wall', la
       {web ? (
         <div className="viewer-stage" style={{ position: "absolute", left: "0", width: "1440px", ...L.stage }}>
           <div {...handlers} style={{ position: "absolute", inset: "0", overflow: "hidden", touchAction: "pan-y", cursor: dragging ? "grabbing" : "grab", userSelect: "none" }}>{track}</div>
-          {arrow('left', { position: "absolute", left: "200px", top: "calc((var(--ph) + 170px) / 2 - 32px)", width: "64px", height: "64px", boxShadow: "5px 5px 0 var(--amber)", zIndex: "3" })}
-          {arrow('right', { position: "absolute", right: "200px", top: "calc((var(--ph) + 170px) / 2 - 32px)", width: "64px", height: "64px", boxShadow: "5px 5px 0 var(--amber)", zIndex: "3" })}
+          {arrow('left', { position: "absolute", left: "200px", top: L.arrowsMid || "calc((var(--ph) + 170px) / 2 - 32px)", width: "64px", height: "64px", boxShadow: "5px 5px 0 var(--amber)", zIndex: "3" })}
+          {arrow('right', { position: "absolute", right: "200px", top: L.arrowsMid || "calc((var(--ph) + 170px) / 2 - 32px)", width: "64px", height: "64px", boxShadow: "5px 5px 0 var(--amber)", zIndex: "3" })}
         </div>
       ) : (
         <>
           <div className="viewer-stage" {...handlers} style={{ position: "absolute", left: "0", width: "390px", overflow: "hidden", touchAction: "pan-y", ...L.stage }}>{track}</div>
-          <div className="viewer-bits" style={{ position: "absolute", left: "20px", top: "calc(var(--ph) + 274px)", width: "350px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div className="viewer-bits" style={{ position: "absolute", left: "20px", top: L.arrowsTop || "calc(var(--ph) + 274px)", width: "350px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             {arrow('left', { width: "48px", height: "48px", flexShrink: "0", boxShadow: "4px 4px 0 var(--amber)", transition: "opacity 200ms ease" })}
             {dots}
             {arrow('right', { width: "48px", height: "48px", flexShrink: "0", boxShadow: "4px 4px 0 var(--amber)", transition: "opacity 200ms ease" })}
@@ -123,7 +131,7 @@ export default function PhotoViewer({ web, photos: own, title = 'Photo wall', la
       )}
       {web && <div className="viewer-bits" style={{ position: "absolute", left: "0", top: L.dots.top, width: "1440px" }}>{dots}</div>}
       {/* thumbnails: centred; more than fit scroll sideways, keeping the current one in the middle */}
-      <div ref={strip} className="viewer-bits" style={{ position: "absolute", left: "0", top: L.thumb.top, width: `${L.W}px`, display: "flex", justifyContent: "safe center", gap: L.thumb.gap, overflowX: "auto", scrollbarWidth: "none", boxSizing: "border-box", padding: "8px 20px 6px", marginTop: "-8px" }}>
+      {!big && <div ref={strip} className="viewer-bits" style={{ position: "absolute", left: "0", top: L.thumb.top, width: `${L.W}px`, display: "flex", justifyContent: "safe center", gap: L.thumb.gap, overflowX: "auto", scrollbarWidth: "none", boxSizing: "border-box", padding: "8px 20px 6px", marginTop: "-8px" }}>
         {photos.map((p, i) => {
           const on = i === cur;
           return (
@@ -132,8 +140,8 @@ export default function PhotoViewer({ web, photos: own, title = 'Photo wall', la
             </button>
           );
         })}
-      </div>
-      {!web && <div style={{ position: "absolute", left: "0", top: "calc(var(--ph) + 442px)", width: "390px", textAlign: "center", fontFamily: FONT.hand, fontSize: "19px", color: "var(--mutedDark)" }}>swipe, or use the arrows</div>}
+      </div>}
+      {!web && !big && <div style={{ position: "absolute", left: "0", top: "calc(var(--ph) + 442px)", width: "390px", textAlign: "center", fontFamily: FONT.hand, fontSize: "19px", color: "var(--mutedDark)" }}>swipe, or use the arrows</div>}
     </div>
   );
 }

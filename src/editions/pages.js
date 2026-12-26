@@ -72,5 +72,6 @@ export const RULED = { sep26: Sep26Rule };
 //               (shared/WordsGameSection.jsx)
 //     introMast: the intro card leads with "TerraNotes" in big letters, the tagline smaller under it
 //               (shared/HomeIntroCard.jsx)
-export const LAYOUT = { oct26: { wordsRow: true, introMast: true }, nov26: { wordsRow: true, introMast: true }, dec26: { wordsRow: true, introMast: true } };
+//     bigViewer: the expanded photo wall shows the photo large, without thumbnails (shared/PhotoViewer.jsx)
+export const LAYOUT = { oct26: { wordsRow: true, introMast: true }, nov26: { wordsRow: true, introMast: true }, dec26: { wordsRow: true, introMast: true, bigViewer: true } };
 export const TEAM_FIT = { sep26: Sep26TeamFit };
