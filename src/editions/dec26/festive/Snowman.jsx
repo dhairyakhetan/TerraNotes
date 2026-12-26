@@ -1,5 +1,5 @@
-// December's snowman in "Meet the team" (src/editions/pages.js TEAM_NOTE; shared/TeamSection.jsx places it: web under
-// the team legend, phones beside it): a snowman in a red scarf and a black hat with a holly sprig, waving a twig arm,
+// December's snowman in "Meet the team" (dec26/Team.jsx places it: web at the top right,
+// phones beside the note): a snowman in a red scarf and a black hat with a holly sprig, waving a twig arm,
 // with a small present at his feet. Flat shapes, ink outlines, the look's colours. Motion: the arm waves from the
 // shoulder (an SVG animation), left out with reduced motion or on a low-end device (lib/motion.js), where it stands still.
 // Decoration only: hidden from screen readers.

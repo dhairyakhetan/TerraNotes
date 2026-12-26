@@ -11,11 +11,14 @@ import { usePresence } from '../lib/usePresence.js';
 import { useDialogA11y } from '../lib/useDialogA11y.js';
 import { faceSpots, profileTop, teamLinks, useFaceColors } from '../lib/teamLayout.js';
 import { FONT } from '../styles/fonts.js';
-import { calm } from '../lib/motion.js';
 import { useReveal } from '../lib/reveal.js';
 import { TEAM_NOTE, RULED, TEAM_FIT } from '../editions/pages.js';
 import { useRuleSnap } from '../lib/ruled.js';
 import { hangExtra } from '../phone/PhoneHangingArticles.jsx';
+import { Crown, Badge, FlipPhoto, NUMBER_WORDS, photoFill, preloadBadges } from './memberBits.jsx';
+import { TEAM_SECTION } from '../editions/pages.js';
+
+export { Crown, Badge }; // older editions' own team sections import them from here (nov26/Team.jsx)
 
 // "Meet the team" (id="members"), both layouts: the edition's team (src/editions/<id>/team.js), their faces floating in
 // a honeycomb, dotted lines joining each team, a legend that highlights one team, and a profile card that opens level
@@ -71,47 +74,18 @@ const layoutFor = (edition) => {
   }
   return LAYOUTS.get(edition.members);
 };
-// the section's height for an edition's team ('phone' / 'web'): the home pages grow with it
-export const teamHeight = (edition, layout) => layoutFor(edition)[layout].height;
+// the section's height for an edition's team ('phone' / 'web'): the home pages grow with it (an edition with its own
+// section, src/editions/pages.js TEAM_SECTION, gives its own)
+export const teamHeight = (edition, layout) => TEAM_SECTION[edition.id]?.height(edition, layout) ?? layoutFor(edition)[layout].height;
 
-const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-const photoFill = { width: "100%", height: "100%", objectFit: "cover", display: "block" };
+// An edition can draw its own "Meet the team" (src/editions/pages.js TEAM_SECTION, e.g. December's gift tags); the rest
+// use the shared one below.
+export default function TeamSection(props) {
+  const Own = TEAM_SECTION[useEdition().id]?.Section;
+  return Own ? <Own {...props} /> : <SharedTeamSection {...props} />;
+}
 
-// crown: true in team.js → a crown on their photo in the profile card
-export const Crown = () => (
-  <svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true" style={{ position: "absolute", left: "-12px", top: "-18px", transform: "rotate(-22deg)", zIndex: "1" }}>
-    <path d="M4 28 L2 8 L13 17 L22 3 L31 17 L42 8 L40 28 Z" strokeWidth="2.4" strokeLinejoin="round" style={{ fill: "var(--yellow)", stroke: "var(--ink)" }} />
-    <path d="M4 28 H40" strokeWidth="2.4" style={{ stroke: "var(--ink)" }} />
-    <circle cx="22" cy="21" r="2.6" strokeWidth="1.4" style={{ fill: "var(--red)", stroke: "var(--ink)" }} /><circle cx="12" cy="23" r="1.8" strokeWidth="1.2" style={{ fill: "var(--blue)", stroke: "var(--ink)" }} /><circle cx="32" cy="23" r="1.8" strokeWidth="1.2" style={{ fill: "var(--blue)", stroke: "var(--ink)" }} />
-  </svg>
-);
-
-// badge: { img, text } in team.js → a small picture in the card's corner; its text slides out on hover / tap
-// (styles/motion.css .card-badge). The pictures are fetched and decoded once, early, so they're there when a card opens.
-export const Badge = ({ b }) => (
-  <button type="button" className="card-badge" aria-label={b.text}>
-    <span>{b.text}</span>
-    <img src={b.img} alt="" width="24" height="24" decoding="sync" />
-  </button>
-);
-// flip: a picture in team.js → their photo in the profile card turns over to it when tapped, and back on the next tap
-// (their face in the section keeps the usual photo). Turning shows the back face mirrored, so its shadow is mirrored too.
-const FlipPhoto = ({ front, back, name, size, color }) => {
-  const [over, setOver] = useState(false);
-  const face = (flip) => ({ position: "absolute", inset: "0", borderRadius: "50%", border: "2px solid var(--ink)", background: "var(--blank)", overflow: "hidden", boxShadow: `${flip ? -6 : 6}px 5px 0 ${color}`, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: flip ? "rotateY(180deg)" : undefined });
-  return (
-    <div style={{ width: size, height: size, perspective: "600px" }}>
-      <button type="button" onClick={() => setOver((o) => !o)} aria-pressed={over ? 'true' : 'false'} aria-label={`Turn ${name}'s photo over`} style={{ position: "relative", display: "block", width: "100%", height: "100%", padding: "0", border: "0", background: "transparent", cursor: "pointer", transformStyle: "preserve-3d", transform: `rotateY(${over ? 180 : 0}deg)`, transition: calm() ? "none" : "transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1)" }}>
-        <span style={face(false)}><img src={front} alt={name} style={photoFill} /></span>
-        <span style={face(true)}><img src={back} alt="" style={photoFill} /></span>
-      </button>
-    </div>
-  );
-};
-const badges = new Map(); // picture → its preloaded Image
-const preloadBadges = (members) => members.filter((m) => m.badge && !badges.has(m.badge.img)).forEach((m) => { const i = new Image(); i.src = m.badge.img; i.decode?.().catch(() => {}); badges.set(m.badge.img, i); });
-
-export default function TeamSection({ web }) {
+function SharedTeamSection({ web }) {
   const edition = useEdition(), { members: MEMBERS, teams: TEAMS } = edition;
   const L = layoutFor(edition)[web ? 'web' : 'phone'], S = L.spots, H = L.height, Note = TEAM_NOTE[edition.id];
   useEffect(() => preloadBadges(MEMBERS), [MEMBERS]);

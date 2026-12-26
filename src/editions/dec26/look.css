@@ -47,3 +47,7 @@ html[data-edition="dec26"],:host([data-edition="dec26"]){--head-lead:1.04}
 @keyframes dec-steam{0%{translate:0 4px;opacity:0}30%{opacity:.9}100%{translate:3px -10px;opacity:0}}
 .dec-fall{animation:dec-fall linear infinite}
 @keyframes dec-fall{from{translate:0 -10vh}to{translate:24px 110vh}}
+/* "Meet the team" (Team.jsx): a gift tag lifts off its shadow on hover (web) and drops into it while pressed */
+html[data-edition="dec26"] .dtag-body,:host([data-edition="dec26"]) .dtag-body{transition:translate 160ms cubic-bezier(0.22,1,0.36,1)}
+html[data-edition="dec26"] .web .dtag:hover .dtag-body,:host([data-edition="dec26"]) .web .dtag:hover .dtag-body{translate:-2px -2px}
+html[data-edition="dec26"] .dtag:active .dtag-body,:host([data-edition="dec26"]) .dtag:active .dtag-body{translate:3px 3px}
