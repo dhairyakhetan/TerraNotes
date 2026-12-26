@@ -53,7 +53,7 @@ it's on AQ's site.
    its files (`src/terranotes/editions/dec26/`, `public/terranotes/editions/dec26/`, `og/dec26*.jpg`, `og/home-dec26.jpg`).
    Check: `/terranotes` shows December (cream paper, candy-cane border, fairy lights, a countdown tag), `/terranotes/nov26` November.
    It also takes six members' photos out (they've left; older editions show their initials): delete
-   `public/terranotes/team/{anoushka,hiya,syeda,ashwika,ayushi,bhavishya}.webp` when the export lists them as left alone.
+   `public/terranotes/team/{anoushka,hiya,syeda,ashwika,ayushi,bhavishya,priyam-flip}.webp` when the export lists them as left alone.
 5. **Full build, check, push to `main`**: `npm run build`; at 1440px and 390px `/terranotes` shows October and
    `/terranotes/sep26` September with its pills; don't commit `public/sitemap.xml` (Vercel's build makes it, with
    Supabase). After Vercel deploys: `https://www.ngoaquaterra.com/sitemap.xml` lists
