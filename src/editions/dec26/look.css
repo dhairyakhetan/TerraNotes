@@ -50,7 +50,8 @@ html[data-edition="dec26"],:host([data-edition="dec26"]){--head-lead:1.04}
 /* "Meet the team" (Team.jsx): a gift tag lifts off its shadow on hover (web) and drops into it while pressed */
 html[data-edition="dec26"] .dtag-body,:host([data-edition="dec26"]) .dtag-body{transition:translate 160ms cubic-bezier(0.22,1,0.36,1)}
 html[data-edition="dec26"] .web .dtag:hover .dtag-body,:host([data-edition="dec26"]) .web .dtag:hover .dtag-body{translate:-2px -2px}
-html[data-edition="dec26"] .dtag:active .dtag-body,:host([data-edition="dec26"]) .dtag:active .dtag-body{translate:3px 3px}
+html[data-edition="dec26"] .dtag:active .dtag-body,:host([data-edition="dec26"]) .dtag:active .dtag-body,
+html[data-edition="dec26"] .web .dtag:active .dtag-body,:host([data-edition="dec26"]) .web .dtag:active .dtag-body{translate:3px 3px}
 /* "Meet the team" while a profile is open (Team.jsx): the tags under the dim stop swaying, so a phone only has the card
    to move. Pauses CSS animations only; the card's own grow / shrink (Web Animations) is unaffected. */
 .dteam-hold,.dteam-hold *{animation-play-state:paused !important}
