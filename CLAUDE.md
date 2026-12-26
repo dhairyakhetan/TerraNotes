@@ -501,7 +501,7 @@ public/                 editions/<id>/ (articles/<slug>/: cover, preview, own ph
      rebuilds AQ's. The visual test runs a year ahead, so a launch never changes its screenshots.
 - **New member:** add them to the edition's `MEMBERS` (`team.js`) with a square ~400px WebP in `public/team/`. The faces lay themselves out.
 - **Someone leaves:** take them out of the latest edition's `MEMBERS`; in the older editions' `team.js` set their `photo: ''` and
-  `left: true` (their initials show in its place), and delete their picture from `public/team/`.
+  `left: true` (their initials show in its place), and delete their picture from `public/team/` and `team/full-size/`.
 - **New block type in articles:**
   1. Render it in `shared/ArticleBody.jsx` (both sizes, `web` = ×1.25).
   2. Document it at the top of `data/articles.js`.
