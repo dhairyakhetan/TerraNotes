@@ -9,8 +9,6 @@
 //   instagram: handle without the @
 //   credit:    (optional) their own line in place of the team's "what we made" line on their profile
 //   crown:     (optional) true = a little crown on their photo in the profile pop-up
-//   flip:      (optional) a second picture, e.g. '/team/priyam-flip.webp': tapping their photo in the profile pop-up turns
-//              it over to this one, and back (their face in the section keeps the usual photo)
 //   badge:     (optional) { img, text }: a small picture in the pop-up's corner; the text shows on hover / tap
 //              (pictures in public/badges/)
 //   left:      (optional) true = no longer on the team: their photo is gone and their initials show in its place
@@ -34,7 +32,7 @@ export const MEMBERS = [
   { name: 'Hiya Khara', role: 'Head of department', team: 'heads', photo: '', left: true, bio: 'I live on Starbucks ;)', instagram: 'hiyakhara' },
   { name: 'Ahel Sarkar', role: 'Writing team', team: 'writing', photo: '/team/ahel.webp', bio: 'Find me a new fandom to get into, and I will bring to you a thesis on it. Also some poems and stuff.', instagram: 'ahelsarkar' },
   { name: 'Syeda Tashirun Nabi', role: 'Design team', team: 'design', photo: '', left: true, bio: 'Fueled by Diet Coke and questionable layout choices', instagram: 'tashirun.hq' },
-  { name: 'Priyam Agarwal', role: 'Tech team', team: 'tech', photo: '/team/priyam.webp', flip: '/team/priyam-flip.webp', bio: 'Hey, I’m Priyam! I’m into tech, maths, and quant finance, and I like messing around with new ideas and building random stuff. Mostly just curious and figuring things out as I go :)', instagram: 'priyamagarwal3', badge: { img: '/badges/barca-crest.webp', text: 'born culer' } },
+  { name: 'Priyam Agarwal', role: 'Tech team', team: 'tech', photo: '/team/priyam.webp', bio: 'Hey, I’m Priyam! I’m into tech, maths, and quant finance, and I like messing around with new ideas and building random stuff. Mostly just curious and figuring things out as I go :)', instagram: 'priyamagarwal3', badge: { img: '/badges/barca-crest.webp', text: 'born culer' } },
   { name: 'Dhriti Agarwal', role: 'Writing team', team: 'writing', photo: '/team/dhriti.webp', bio: "I'm a student of class 11 flowing through life and accounts!!", instagram: 'wtf__dhriti' },
   { name: 'Divya Rathi', role: 'Design & writing team', team: ['design', 'writing'], photo: '/team/divya.webp', bio: 'probably drinking coffee or already five cups in.', instagram: '' },
   { name: 'Ashwika Tripathi', role: 'Head of department', team: ['heads', 'writing'], steady: true, photo: '', left: true, bio: 'Just here to make things happen.', instagram: 'theashwika' },
