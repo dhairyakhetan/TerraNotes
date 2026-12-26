@@ -22,7 +22,7 @@ const folderOf = (e) => {
 const block = (b) => (b && typeof b === 'object' && (b.photo || b.photos)
   ? { ...b, ...(b.photo && { photo: withBase(b.photo) }), ...(b.photos && { photos: b.photos.map((p) => ({ ...p, photo: withBase(p.photo) })) }) }
   : b);
-const member = (m) => ({ ...m, photo: withBase(m.photo), ...(m.badge && { badge: { ...m.badge, img: withBase(m.badge.img) } }) });
+const member = (m) => ({ ...m, photo: withBase(m.photo), ...(m.flip && { flip: withBase(m.flip) }), ...(m.badge && { badge: { ...m.badge, img: withBase(m.badge.img) } }) });
 
 // Every article in every edition, edition by edition, each marked with its edition's number (`edition`).
 export const ALL_ARTICLES = EDITIONS.flatMap((e) => folderOf(e).ARTICLES.map((a) => ({ ...a, edition: e.number, cover: withBase(a.cover), body: a.body.map(block) })));

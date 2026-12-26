@@ -9,6 +9,8 @@
 //   instagram: handle without the @
 //   credit:    (optional) their own line in place of the team's "what we made" line on their profile
 //   crown:     (optional) true = a little crown on their photo in the profile pop-up
+//   flip:      (optional) a second picture, e.g. '/team/dhairya-flip.webp': tapping their photo in the profile pop-up turns
+//              it over to this one, and back (their face in the section keeps the usual photo)
 //   badge:     (optional) { img, text }: a small picture in the pop-up's corner; the text shows on hover / tap
 //              (pictures in public/badges/)
 //   left:      (optional) true = no longer on the team: their photo is gone and their initials show in its place
