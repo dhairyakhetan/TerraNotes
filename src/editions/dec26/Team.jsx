@@ -3,8 +3,8 @@
 // team's colour). A team's label sits on the garland where its tags start, so the garlands are the legend. Small teams
 // share a garland; a team too long for one goes on to the next. Tapping a tag grows it into their profile: the page
 // dims and the tag grows, in one motion, into a bigger gift tag with their photo (crown, photo that turns over), title,
-// bio, what their team made, their articles and Instagram. Closing shrinks it back into the tag. Reduced motion: the
-// profile just drops in (card-drop). Transform / opacity only.
+// bio, what their team made, their articles and Instagram. Closing shrinks it back into the tag. Reduced motion and
+// low-end devices (LITE): the profile just drops in (card-drop). Transform / opacity only.
 // PHONE and WEB hold each layout's positions and sizes; the section grows with the number of members (teamHeight).
 // The tags sway on their loops (.sway, styles/loops.css: still with reduced motion, on low-end devices, off screen).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -16,7 +16,7 @@ import { useEdition } from '../../lib/edition.js';
 import { firstName, instagramUrl, teamsOf } from '../../lib/format.js';
 import { pageZoom } from '../../lib/layoutMode.js';
 import { usePauseOffscreen } from '../../lib/pauseOffscreen.js';
-import { calm } from '../../lib/motion.js';
+import { calm, LITE } from '../../lib/motion.js';
 import { useDialogA11y } from '../../lib/useDialogA11y.js';
 import { colorOf } from '../../lib/teamLayout.js';
 import { useReveal } from '../../lib/reveal.js';
@@ -96,7 +96,8 @@ const layoutFor = (edition) => {
 export const teamHeight = (edition, layout) => layoutFor(edition)[layout].height;
 
 // shrinks a one-line-per-word heading (px, from `max` down to `min`) until no word runs past its box: long names
-// ("Priyadarshini") on a small tag. Measured on the device, again once the fonts have loaded.
+// ("Priyadarshini") on a small tag. Measured on the device, again once the fonts have loaded: one jump to the
+// size that should fit, then half-pixel steps (each a layout), so opening a profile stays quick on phones.
 function useFitWidth(text, max, min) {
   const ref = useRef(null);
   useLayoutEffect(() => {
@@ -107,6 +108,7 @@ function useFitWidth(text, max, min) {
       if (!live) return;
       let s = max;
       el.style.fontSize = `${s}px`;
+      if (el.scrollWidth > el.clientWidth + 0.5) { s = Math.max(min, Math.floor(max * (el.clientWidth / el.scrollWidth) * 2) / 2); el.style.fontSize = `${s}px`; }
       while (s > min && el.scrollWidth > el.clientWidth + 0.5) { s -= 0.5; el.style.fontSize = `${s}px`; }
     };
     fit();
@@ -228,7 +230,7 @@ export default function Team({ web }) {
   usePauseOffscreen(self);
   const [open, setOpen] = useState(null); // index of the member whose profile is open
   const [leaving, setLeaving] = useState(false); // reduced motion: the card lifting away (card-lift)
-  const anim = !calm();
+  const anim = !calm() && !LITE; // reduced motion and low-end phones: the plain drop-in instead of the grow
   const busy = useRef(false), openNow = useRef(null), grown = useRef(null), atNow = useRef(null);
   openNow.current = open; // refs, so Esc (useDialogA11y keeps the first close it was given) sees the current state
   const card = useRef(null), face = useRef(null), dim = useRef(null);
@@ -243,7 +245,10 @@ export default function Team({ web }) {
     const y0 = -self.current.getBoundingClientRect().top / zoom; // how far the screen's top is into the section
     const vTop = y0 + L.header + pad, vBot = y0 + innerHeight / zoom - pad;
     const top = Math.round(vBot - vTop >= h ? (vTop + vBot - h) / 2 : vTop);
-    setCardAt((c) => (c && c.i === openNow.current && c.top === top ? c : { i: openNow.current, left: Math.round((L.width - L.card.width) / 2), top }));
+    // the dim: just the screen (and a little more), never the whole page: a page-tall translucent layer is a huge
+    // texture for a phone's GPU to redraw on every frame of the fade
+    const dimTop = Math.round(y0 - 160), dimH = Math.round(innerHeight / zoom + 320);
+    setCardAt((c) => (c && c.i === openNow.current && c.top === top && c.dimTop === dimTop ? c : { i: openNow.current, left: Math.round((L.width - L.card.width) / 2), top, dimTop, dimH }));
   };
   useLayoutEffect(centre, [open]);
   useEffect(() => {
@@ -289,12 +294,12 @@ export default function Team({ web }) {
   };
   const count = NUMBER_WORDS[MEMBERS.length] || String(MEMBERS.length);
   const sel = open != null ? MEMBERS[open] : null, spot = sel && spotOf(open), color = sel ? colorOf(sel, TEAMS) : 'var(--ink)';
-  const fallback = spot && { left: Math.round((L.width - L.card.width) / 2), top: Math.max(20, Math.round(spot.cy - 160)) };
+  const fallback = spot && { left: Math.round((L.width - L.card.width) / 2), top: Math.max(20, Math.round(spot.cy - 160)), dimTop: 0, dimH: H };
   const at = (cardAt && cardAt.i === open && cardAt) || fallback;
   useDialogA11y(sel != null, card, close, 'button[aria-label="Close profile"]');
 
   return (
-    <section ref={self} id="members" style={{ position: "absolute", left: "0", top: `${L.top}px`, width: `${L.width}px`, height: `${H}px` }}>
+    <section ref={self} id="members" className={anim && open != null ? 'dteam-hold' : undefined} style={{ position: "absolute", left: "0", top: `${L.top}px`, width: `${L.width}px`, height: `${H}px` }}>
       <div style={{ position: "absolute", top: "0", height: "2px", background: "var(--ink)", ...L.rule }} />
       <h2 style={{ position: "absolute", margin: "0", fontFamily: FONT.head, fontWeight: "400", textTransform: "uppercase", color: "var(--ink)", ...L.title }}>Meet<br />the team</h2>
       <div style={{ position: "absolute", textAlign: web ? "left" : "right", fontFamily: FONT.mono, color: "var(--ink)", ...L.count }}>{web ? `${count.toUpperCase()} OF US · CLICK A TAG` : <>{count.toUpperCase()} OF US<br />TAP A TAG</>}</div>
@@ -314,10 +319,10 @@ export default function Team({ web }) {
         </div>
       ))}
       {L.tags.map((t) => <Tag key={MEMBERS[t.i].name} m={MEMBERS[t.i]} t={t} T={T} web={web} color={colorOf(MEMBERS[t.i], TEAMS)} onOpen={() => openProfile(t.i)} gone={anim && open === t.i} />)}
-      {/* profile over the dimmed page (the dim reaches past the section; the page clips it) */}
+      {/* profile over the dimmed screen (the dim follows the screen, past the section if need be; the page clips it) */}
       {sel && (
         <>
-          <button ref={dim} className={anim ? undefined : leaving ? 'fade-out' : 'fade-in'} onClick={close} aria-label="Close profile" style={{ position: "absolute", left: "0", top: "-4000px", width: `${L.width}px`, height: `${H + 8000}px`, border: "0", padding: "0", background: L.dim, cursor: web ? "default" : undefined, zIndex: "4" }} />
+          <button ref={dim} className={anim ? undefined : leaving ? 'fade-out' : 'fade-in'} onClick={close} aria-label="Close profile" style={{ position: "absolute", left: "0", top: `${at.dimTop}px`, width: `${L.width}px`, height: `${at.dimH}px`, border: "0", padding: "0", background: L.dim, cursor: web ? "default" : undefined, zIndex: "4" }} />
           <Profile sel={sel} at={at} L={L} color={color} edition={edition} web={web} anim={anim} leaving={leaving} hidden={anim && grown.current !== open} cardRef={card} faceRef={face} close={close} turnKey={open} />
         </>
       )}
