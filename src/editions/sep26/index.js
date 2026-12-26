@@ -2,7 +2,6 @@
 // Frozen once a newer edition is live: its pages keep this look and content for good, so leave the folder as it is.
 export { LOOK } from './look.js';
 export { TAGS, ARTICLES } from './articles.js';
-export { PHOTOS } from './photos.js';
 export { WORDS } from './words.js';
 export { TEAMS, MEMBERS } from './team.js';
 

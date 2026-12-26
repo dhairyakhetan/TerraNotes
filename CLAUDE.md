@@ -222,7 +222,8 @@ look after October is out.
 - **One folder per edition**, `src/editions/<id>/` (the id comes from its month: `sep26`, `oct26`):
   - `look.js`: its colours and fonts, by role (`LOOK.colors`, `LOOK.fonts`). Fonts are self-hosted: a new one goes in `public/fonts/` with an `@font-face` in `styles/fontfaces.css` and its twin in `styles/document.css` (`fontsCss` is for a stylesheet the site doesn't serve itself, normally `''`).
   - `articles.js`: its `ARTICLES`, in order, and the `TAGS` they use. Their fields are explained at the top of `data/articles.js`.
-  - `photos.js`, `words.js`, `team.js`: its photo wall, words game and team (`TEAMS`, `MEMBERS`).
+  - `words.js`, `team.js`: its words game and team (`TEAMS`, `MEMBERS`).
+  - The photo wall is **not** per edition: one pool, `public/gallery/`, for every edition (`src/data/photos.js`); each session hangs 5 at random. Add a photo by dropping it in the folder.
   - `index.js`: gathers them, plus `INTRO` (the home intro card's lines).
   - Its files (covers, photos) are in `public/editions/<id>/`.
 - **The list:** `EDITIONS` in `data/editions.js`, newest last; each folder is also registered in `src/editions/index.js`.
@@ -311,7 +312,7 @@ Two separate layouts, chosen by window width (`lib/layoutMode.js`, `useIsWeb()`)
   edition's card (`og/<id>.jpg`); an edition's own address (`/sep26`, `/sep26/photos`; the latest's too, written as its
   own page by the build) shows that month's; `/editions` and the 404 the all-editions picture (`og/home-<latest id>.jpg`);
   articles and games their own. A scheduled edition's pages aren't built until it's live, so nothing of it shows early.
-- **Files follow the editions too:** `public/editions/<id>/` holds that edition's files, latest or not. Each article has a folder, `public/editions/<id>/articles/<slug>/`: `cover.jpg`, `cover-card.webp` and `cover-page.webp` (the WebP copies the cards and the article page use, made by the tool; link previews keep the JPEG) and any photos of its own (`articleFolder(a)`). Every link preview lives together in `public/og/` (`ogImage` in `data/editions.js`): `home-<id>.jpg` (the main page, `/` and `/editions`: one per edition, the latest's used, so a scheduled edition's stays unseen until it's live), `<id>.jpg` (an edition's home and section pages), `<id>-<slug>.jpg` (an article). The photo wall's pictures are in `public/editions/<id>/photos/`.
+- **Files follow the editions too:** `public/editions/<id>/` holds that edition's files, latest or not. Each article has a folder, `public/editions/<id>/articles/<slug>/`: `cover.jpg`, `cover-card.webp` and `cover-page.webp` (the WebP copies the cards and the article page use, made by the tool; link previews keep the JPEG) and any photos of its own (`articleFolder(a)`). Every link preview lives together in `public/og/` (`ogImage` in `data/editions.js`): `home-<id>.jpg` (the main page, `/` and `/editions`: one per edition, the latest's used, so a scheduled edition's stays unseen until it's live), `<id>.jpg` (an edition's home and section pages), `<id>-<slug>.jpg` (an article). The photo wall's pictures are in `public/gallery/`, shared by all editions.
 - **An article can have its own page** instead of the usual layout: `page: 'labs'` in its data and an entry in `PAGES` (`App.jsx`). It lives in `src/articles/<name>/`.
   - Its `body` is still what crawlers and AIs read.
   - It gets no card flight (no cover to land on; `flight()` in `lib/cardFlight.js`), just the crossfade.
@@ -446,7 +447,7 @@ src/TerraNotesRoot.jsx  AQ's entry: the shadow-root mount (+ styles/document.css
 src/router.jsx          every router piece the code uses (adds / strips AQ's /terranotes)
 src/App.jsx             routes (phone vs web page per route, articles with their own page: PAGES, address redirects), the page's
                         edition (its look + useEdition()), skip link, scroll memory, error card, games popup (loaded on first use), draft tape
-src/editions/           one folder per edition (see "Editions"): <id>/look.js, articles.js, photos.js, words.js, team.js, index.js
+src/editions/           one folder per edition (see "Editions"): <id>/look.js, articles.js, words.js, team.js, index.js
   index.js              the folders by id, ALL_ARTICLES, editionData(n), the build's checks
   pages.js              editions' own pages (OWN_PAGES), CSS (EDITION_CSS) and home doodles (DECOR)
 src/data/               site-wide content (each file documents its fields at the top)
@@ -478,7 +479,7 @@ src/lib/                logic only, no JSX:
   freshCode (a page from before a deploy reloads once when its lazy code is gone: wrap new React.lazy loaders in freshLoad)
 src/styles/             fonts.js (FONT: the look's font variables) · fontfaces.css (the self-hosted fonts) · base.css (resets, press / focus states) · loops.css (endless animations)
                         motion.css (one-shot) · phone.css · web.css · intro.css · buddy.css
-public/                 editions/<id>/ (articles/<slug>/: cover, preview, own photos · photos/: the photo wall)
+public/                 editions/<id>/ (articles/<slug>/: cover, preview, own photos) · gallery/ (the photo wall's shared pool)
                         brand/ (globe, wordmark) · team/ (faces, 400px WebP) · badges/ · fonts/ (every font, self-hosted: styles/fontfaces.css)
                         og/ (every link preview, made by tools/make-link-previews.mjs) · icons + site.webmanifest
 ```
@@ -492,7 +493,7 @@ public/                 editions/<id>/ (articles/<slug>/: cover, preview, own ph
 - **New edition** (e.g. November, `nov26`):
   1. Copy the newest folder in `src/editions/` to `src/editions/nov26/` and update its header comments; register its CSS, doodles and `LAYOUT` in `src/editions/pages.js` (copy the newest edition's entries), and add its line to `TAGLINE` in `tools/make-link-previews.mjs`.
   2. Register it in `src/editions/index.js`, and add `{ number: 3, month: 'November 2026', theme: '…', draft: true }` to `EDITIONS` (`theme`: its name on `/editions`).
-  3. Fill it in: its articles, photo wall, words, team, `INTRO`, and its look (`look.js`: colours and fonts from the owner). Files go in `public/editions/nov26/`. Preview it at `/nov26` (both widths).
+  3. Fill it in: its articles, words, team, `INTRO`, and its look (`look.js`: colours and fonts from the owner). Files go in `public/editions/nov26/`. Preview it at `/nov26` (both widths).
   4. Going live is automatic: delete `draft: true` once it's ready and push it. It stays a draft (the edition before it
      stays the home page; its tape says when it goes live) until its launch, 8 pm India time on the last day of its month
      (`LAUNCH_TIME` in `data/editions.js`), then goes live by itself: the previous edition moves to `/<its id>` with its

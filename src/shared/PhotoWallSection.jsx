@@ -6,8 +6,8 @@ import { FONT } from '../styles/fonts.js';
 import { useReveal } from '../lib/reveal.js';
 import { WALL_DECOR } from '../editions/pages.js';
 
-// "Photo wall" (id="photos"), both layouts: a dark rounded panel with two strings of fairy lights and the edition's 5
-// PHOTOS (src/editions/<id>/photos.js) pegged up as polaroids, each framed at its photo's own shape. Tap / click one →
+// "Photo wall" (id="photos"), both layouts: a dark rounded panel with two strings of fairy lights and 5
+// photos from the shared pool (src/data/photos.js) pegged up as polaroids, each framed at its photo's own shape. Tap / click one →
 // onOpen(index) opens the full-screen viewer (shared/PhotoViewer.jsx). Lights (.bulb), sparkles (.spark), a polaroid's
 // occasional turn on its peg (.twist, phone only) and its glint (.glint) are CSS loops in styles/loops.css, paused when
 // scrolled away.

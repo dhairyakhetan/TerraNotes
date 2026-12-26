@@ -2,7 +2,6 @@
 // (data/editions.js live: 'now') with PLACEHOLDER content (articles, photos, words) until the real pieces replace it.
 export { LOOK } from './look.js';
 export { TAGS, ARTICLES } from './articles.js';
-export { PHOTOS, SHOW } from './photos.js';
 export { WORDS } from './words.js';
 export { TEAMS, MEMBERS } from './team.js';
 

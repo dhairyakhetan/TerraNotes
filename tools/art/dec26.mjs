@@ -97,14 +97,6 @@ function riverNight() {
   return svg(PW, PH, `${rect(0, 0, PW, PH, 'url(#s)')}${stars(r, 140, PW, 420, C.ivory)}${moon(260, 180, 60)}${rect(0, 470, PW, 30, '#121828')}${far}
 ${water(r, { y: 500, w: PW, h: PH, fill: C.deep, ripple: '#F2B65555', n: 70 })}`, { defs: sky() });
 }
-function windowTea() {
-  const r = rng(59);
-  const steam = [0, 1, 2].map((i) => path(`M${560 + i * 30} 560 q-20 -40 0 -80 q20 -40 0 -80`, 'none', `stroke="${C.frost}" stroke-width="5" stroke-linecap="round" opacity=".5"`)).join('');
-  return svg(PW, PH, `${rect(0, 0, PW, PH, '#121828')}${rect(220, 90, 760, 560, C.sky)}${stars(r, 70, 760, 560, C.ivory).replace(/cx="([\d.]+)" cy="([\d.]+)"/g, (m, x, y) => `cx="${(+x + 220).toFixed(1)}" cy="${(+y + 90).toFixed(1)}"`)}${moon(800, 230, 50)}
-${rect(590, 90, 20, 560, '#2A3352')}${rect(220, 360, 760, 20, '#2A3352')}${rect(200, 70, 800, 600, 'none', 'stroke="#2A3352" stroke-width="40"')}
-${rect(0, 690, PW, 210, '#1D2440')}${glow(600, 640, 260, C.amber, 0.2, 'w')}${steam}${path('M520 580 L680 580 L660 700 L540 700 Z', C.ivory)}${path('M680 610 q50 10 30 50 q-10 20 -40 20', 'none', `stroke="${C.ivory}" stroke-width="12"`)}`);
-}
-
 export default [
   { out: `public${D}/articles/the-longest-night/cover.jpg`, w: W, h: H, svg: longest() },
   { out: `public${D}/articles/notes-from-a-rooftop/cover.jpg`, w: W, h: H, svg: rooftop() },
@@ -112,5 +104,4 @@ export default [
   { out: `public${D}/articles/fog-over-the-river/cover.jpg`, w: W, h: H, svg: fog() },
   { out: `public${D}/articles/twelve-months-in-one-drawer/cover.jpg`, w: W, h: H, svg: drawer() },
   { out: `public${D}/articles/resolutions-we-wont-keep/cover.jpg`, w: W, h: H, svg: resolutions() },
-  { out: `public${D}/photos/window-tea.webp`, w: PW, h: PH, svg: windowTea() },
 ];

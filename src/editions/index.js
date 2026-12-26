@@ -1,12 +1,13 @@
 import { EDITIONS, editionId, editionName } from '../data/editions.js';
 import { withBase } from '../lib/base.js';
 import { pickPhotos } from '../lib/photoPick.js';
+import { PHOTOS, SHOW } from '../data/photos.js';
 import * as sep26 from './sep26/index.js';
 import * as oct26 from './oct26/index.js';
 import * as nov26 from './nov26/index.js';
 import * as dec26 from './dec26/index.js';
 
-// Every edition's own folder, src/editions/<id>/ (look.js, articles.js, photos.js, words.js, team.js, gathered by its
+// Every edition's own folder, src/editions/<id>/ (look.js, articles.js, words.js, team.js, gathered by its
 // index.js). A new edition: copy the latest folder, add it here and to EDITIONS (data/editions.js). CLAUDE.md, "New
 // edition".
 const FOLDERS = { sep26, oct26, nov26, dec26 };
@@ -43,10 +44,13 @@ for (const e of EDITIONS) {
   for (const a of f.ARTICLES) if (!f.TAGS[a.tag]) throw new Error(`${name}: article "${a.slug}" has tag "${a.tag}", which isn't in its TAGS`);
 }
 
+// The photo wall is not an edition's: every edition hangs a few from the one pool (src/data/photos.js).
+const WALL = pickPhotos(PHOTOS.map((p) => ({ ...p, photo: withBase(p.photo) })), SHOW);
+
 // Everything one edition's pages show: { number, month, draft, id, look, tags, articles, photos, words, teams, members,
 // intro }. The pages get the one they belong to from useEdition() (lib/edition.js).
 const DATA = new Map(EDITIONS.map((e) => {
   const f = folderOf(e);
-  return [e.number, { ...e, id: editionId(e.number), look: f.LOOK, tags: f.TAGS, articles: ALL_ARTICLES.filter((a) => a.edition === e.number), photos: pickPhotos(editionId(e.number), f.PHOTOS.map((p) => ({ ...p, photo: withBase(p.photo) })), f.SHOW), words: f.WORDS, teams: f.TEAMS, members: f.MEMBERS.map(member), intro: f.INTRO }];
+  return [e.number, { ...e, id: editionId(e.number), look: f.LOOK, tags: f.TAGS, articles: ALL_ARTICLES.filter((a) => a.edition === e.number), photos: WALL, words: f.WORDS, teams: f.TEAMS, members: f.MEMBERS.map(member), intro: f.INTRO }];
 }));
 export const editionData = (n) => DATA.get(n);

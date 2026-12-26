@@ -2,7 +2,6 @@
 // with placeholder content (data/editions.js draft: true): viewable at /nov26 only, listed nowhere.
 export { LOOK } from './look.js';
 export { TAGS, ARTICLES } from './articles.js';
-export { PHOTOS, SHOW } from './photos.js';
 export { WORDS } from './words.js';
 export { TEAMS, MEMBERS } from './team.js';
 

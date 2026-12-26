@@ -1,5 +1,5 @@
 // November's "City Strolls in autumn" (FallHome.jsx): the design's collage, built live from the site's own photos (the
-// ones its photo walls show, public/editions/<id>/photos/): a grid-paper title card ("Kolkata · City Strolls · in
+// ones its photo walls show, public/gallery/): a grid-paper title card ("Kolkata · City Strolls · in
 // autumn"), taped polaroids scattered round it, the design's coffee and leaf stickers. Tap a photo for a closer look:
 // the pop-up steps through all of them (arrows, or the keys ← →).
 // SHOTS: which photos, in order. p = portrait. place: where it was taken, shown in the closer look; only where it's known
@@ -8,14 +8,14 @@ import { useEffect, useState } from 'react';
 import { C, F, img, file, Modal, CloseButton } from './kit.jsx';
 
 const SHOTS = [
-  { src: '/editions/oct26/photos/howrah-bridge.webp', caption: 'Howrah Bridge, blue hour', p: 1, place: 'Howrah Bridge (Rabindra Setu), over the Hooghly, Kolkata, West Bengal' },
-  { src: '/editions/oct26/photos/setu-sunset.webp', caption: 'Sun under the bridge', p: 1, place: 'Vidyasagar Setu, over the Hooghly, Kolkata, West Bengal' },
-  { src: '/editions/oct26/photos/kindness.webp', caption: 'A small kindness', p: 0 },
-  { src: '/editions/oct26/photos/city-dusk.webp', caption: 'City at dusk', p: 1 },
-  { src: '/editions/oct26/photos/pink-sky.webp', caption: 'Pink sky over the city', p: 0 },
-  { src: '/editions/oct26/photos/festive-lights.webp', caption: 'Lights on the drive', p: 1 },
-  { src: '/editions/oct26/photos/blue-skyline.webp', caption: 'Blue skyline', p: 0 },
-  { src: '/editions/oct26/photos/wall-of-notes.webp', caption: 'A wall of notes', p: 1 },
+  { src: '/gallery/howrah-bridge.webp', caption: 'Howrah Bridge, blue hour', p: 1, place: 'Howrah Bridge (Rabindra Setu), over the Hooghly, Kolkata, West Bengal' },
+  { src: '/gallery/setu-sunset.webp', caption: 'Sun under the bridge', p: 1, place: 'Vidyasagar Setu, over the Hooghly, Kolkata, West Bengal' },
+  { src: '/gallery/kindness.webp', caption: 'A small kindness', p: 0 },
+  { src: '/gallery/city-dusk.webp', caption: 'City at dusk', p: 1 },
+  { src: '/gallery/pink-sky.webp', caption: 'Pink sky over the city', p: 0 },
+  { src: '/gallery/festive-lights.webp', caption: 'Lights on the drive', p: 1 },
+  { src: '/gallery/blue-skyline.webp', caption: 'Blue skyline', p: 0 },
+  { src: '/gallery/wall-of-notes.webp', caption: 'A wall of notes', p: 1 },
 ];
 const FLOATS = ['fall-float', 'fall-float-b', 'fall-float-c'];
 const TONES = ['kraft', 'cream', 'amber', 'kraft', 'cream', 'kraft', 'amber', 'cream'];
