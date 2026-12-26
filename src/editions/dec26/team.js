@@ -21,7 +21,7 @@ export const MEMBERS = [
   { name: 'Ahel Sarkar', role: 'Writing team', team: 'writing', photo: '/team/ahel.webp', bio: 'Find me a new fandom to get into, and I will bring to you a thesis on it. Also some poems and stuff.', instagram: 'ahelsarkar' },
   { name: 'Priyam Agarwal', role: 'Tech team', team: 'tech', photo: '/team/priyam.webp', bio: 'Hey, I’m Priyam! I’m into tech, maths, and quant finance, and I like messing around with new ideas and building random stuff. Mostly just curious and figuring things out as I go :)', instagram: 'priyamagarwal3', badge: { img: '/badges/barca-crest.webp', text: 'born culer' } },
   { name: 'Dhriti Agarwal', role: 'Writing team', team: 'writing', photo: '/team/dhriti.webp', bio: "I'm a student of class 11 flowing through life and accounts!!", instagram: 'wtf__dhriti' },
-  { name: 'Khushi Shah', role: 'Tech team', team: 'tech', photo: '', bio: '', instagram: '' },
+  { name: 'Khushi Shah', role: 'Tech team', team: 'tech', photo: '/team/khushi.webp', bio: "god's plan broo", instagram: 'khxshi_txt' },
   { name: 'Divya Rathi', role: 'Head of Writing', team: 'writing', photo: '/team/divya.webp', bio: 'probably drinking coffee or already five cups in.', instagram: '' },
   { name: 'Diti Shah', role: 'Writing team', team: 'writing', photo: '/team/diti.webp', bio: 'Hii…this is Diti Shah', instagram: '_ditishah' },
   { name: 'Priyadarshini Hazra', role: 'Writing team', team: 'writing', photo: '/team/priyadarshini.webp', bio: 'Writing things I’d want to read myself.', instagram: 'pr1yadxrshini_' },
