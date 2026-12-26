@@ -17,7 +17,6 @@ html[data-layout="phone"]{scroll-padding-top:calc(64px * var(--phone-zoom,1))}
 .photo-viewer{--vh:calc(100vh / var(--phone-zoom,1));height:var(--vh);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:manipulation}
 @supports (height:100dvh){.photo-viewer{--vh:calc(100dvh / var(--phone-zoom,1))}}
 .photo-viewer{--ph:clamp(170px, calc(var(--vh) - 514px), 330px)}
-.photo-viewer.big{--ph:clamp(260px, calc(var(--vh) - 290px), 560px)}
 
 @media (prefers-reduced-motion: reduce){.menu-sheet{transition:none !important}.gal-track,.gal-slide{transition:none !important}}
 
