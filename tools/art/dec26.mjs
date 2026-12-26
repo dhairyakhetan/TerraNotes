@@ -112,10 +112,5 @@ export default [
   { out: `public${D}/articles/fog-over-the-river/cover.jpg`, w: W, h: H, svg: fog() },
   { out: `public${D}/articles/twelve-months-in-one-drawer/cover.jpg`, w: W, h: H, svg: drawer() },
   { out: `public${D}/articles/resolutions-we-wont-keep/cover.jpg`, w: W, h: H, svg: resolutions() },
-  { out: `public${D}/photos/rooftop-moon.webp`, w: PW, h: PH, svg: rooftopMoon() },
-  { out: `public${D}/photos/fog-lamps.webp`, w: PW, h: PH, svg: fogLamps() },
-  { out: `public${D}/photos/last-tram.webp`, w: PW, h: PH, svg: lastTram() },
-  { out: `public${D}/photos/fairy-lights.webp`, w: PW, h: PH, svg: fairy() },
-  { out: `public${D}/photos/river-night.webp`, w: PW, h: PH, svg: riverNight() },
   { out: `public${D}/photos/window-tea.webp`, w: PW, h: PH, svg: windowTea() },
 ];
