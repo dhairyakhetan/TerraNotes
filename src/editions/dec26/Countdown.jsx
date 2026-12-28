@@ -1,7 +1,7 @@
 // December's countdown to the new year, on the home page (WinterHome.jsx's hero): a paper tag hung from a silver thread, like a gift
 // tag, counting the days, hours, minutes and seconds to 1 January 2027, 00:00 India time (the time every launch on this
 // site uses), ticking once a second. Once it's past, the tag says "Happy 2027!". Web: the four numbers in a row; phone: a
-// narrow tag with them two by two.
+// narrow tag with them two by two. string: the thread's length.
 import { useEffect, useState } from 'react';
 import { FONT } from '../../styles/fonts.js';
 
@@ -21,12 +21,12 @@ export function useCountdown() {
   return { done, parts: [[Math.floor(s / 86400), 'days'], [Math.floor(s / 3600) % 24, 'hrs'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 'sec']] };
 }
 
-export default function CountdownTag({ web, style }) {
+export default function CountdownTag({ web, string = 44, style }) {
   const { done, parts } = useCountdown();
   const w = web ? 208 : 98;
   return (
     <div className="dz dec-tag" style={{ position: "absolute", width: `${w}px`, ...style }}>
-      <div style={{ width: "1.4px", height: web ? "44px" : "30px", margin: "0 auto", background: "var(--string)" }} />
+      <div style={{ width: "1.4px", height: `${string}px`, margin: "0 auto", background: "var(--string)" }} />
       <div style={{ position: "relative", boxSizing: "border-box", padding: web ? "18px 14px 14px" : "12px 8px 9px", background: "var(--card)", border: "2px solid var(--ink)", boxShadow: web ? "6px 6px 0 var(--red)" : "4px 4px 0 var(--red)", transform: "rotate(-2deg)", textAlign: "center", color: "var(--ink)" }}>
         <div style={{ position: "absolute", left: "50%", top: web ? "6px" : "4px", width: "10px", height: "10px", marginLeft: "-5px", borderRadius: "50%", border: "2px solid var(--ink)", background: "var(--page)" }} />
         {done ? (

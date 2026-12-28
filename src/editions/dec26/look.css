@@ -22,18 +22,14 @@ html[data-edition="dec26"] .web .page-sheet,:host([data-edition="dec26"]) .web .
 @keyframes dec-sway{from{rotate:-4deg}to{rotate:4deg}}
 .dec-tag{transform-origin:50% 0;animation:dec-tag 4.2s ease-in-out infinite alternate}
 @keyframes dec-tag{from{rotate:-2.5deg}to{rotate:2.5deg}}
-.dec-snow{animation:dec-snow 11s linear infinite}
-@keyframes dec-snow{0%{translate:0 0;rotate:0deg;opacity:0}8%{opacity:1}50%{translate:-14px 300px}85%{opacity:.9}100%{translate:10px 620px;rotate:200deg;opacity:0}}
 .dec-twinkle{animation:dec-twinkle 2.6s ease-in-out infinite alternate}
 @keyframes dec-twinkle{from{scale:.7;rotate:-10deg;opacity:.7}to{scale:1.08;rotate:10deg;opacity:1}}
 .dec-steam{animation:dec-steam 4s ease-in-out infinite}
 @keyframes dec-steam{0%{translate:0 4px;opacity:0}30%{opacity:.9}100%{translate:3px -10px;opacity:0}}
 .dec-fall{animation:dec-fall linear infinite}
 @keyframes dec-fall{from{translate:0 -10vh}to{translate:24px 110vh}}
-/* the home page (WinterHome.jsx): the essentials drift up and down; on web they, the banners and the recipe cards lift
-   under the pointer; Buddy's note is light over the night hero */
-.winter-float{animation:winter-float 6s ease-in-out infinite alternate}
-@keyframes winter-float{from{translate:0 -4px}to{translate:0 6px}}
+/* the home page (WinterHome.jsx): on web the essentials lift under the pointer; Buddy's note is light over the night
+   hero */
 html[data-edition="dec26"] .winter-item,:host([data-edition="dec26"]) .winter-item{transition:scale 180ms cubic-bezier(0.22,1,0.36,1)}
 html[data-edition="dec26"] .web .winter-item:hover,:host([data-edition="dec26"]) .web .winter-item:hover{scale:1.04}
 html[data-edition="dec26"] .web .winter-link:hover,:host([data-edition="dec26"]) .web .winter-link:hover{text-decoration:underline !important;text-underline-offset:6px}
@@ -46,3 +42,19 @@ html[data-edition="dec26"] .web .dtag:active .dtag-body,:host([data-edition="dec
 /* "Meet the team" while a profile is open (Team.jsx): the tags under the dim stop swaying, so a phone only has the card
    to move. Pauses CSS animations only; the card's own grow / shrink (Web Animations) is unaffected. */
 .dteam-hold,.dteam-hold *{animation-play-state:paused !important}
+/* the shared pieces, December only. The phone's article cards hang straight and swing less, so none covers another's
+   text; the first card swings from the wire (372px down its string), not from above the screen */
+html[data-edition="dec26"] .winter-line .sway,:host([data-edition="dec26"]) .winter-line .sway{--a:.45deg !important}
+html[data-edition="dec26"] .winter-line>.hang:nth-last-child(-n+2)>.flutter,:host([data-edition="dec26"]) .winter-line>.hang:nth-last-child(-n+2)>.flutter{transform:none !important}
+html[data-edition="dec26"] .winter-line>.hang:last-child,:host([data-edition="dec26"]) .winter-line>.hang:last-child{transform-origin:50% 372px}
+/* the photo wall: ice-blue lights; on web the nudge's arrow points at the photos; on phones the third photo clears the edge */
+html[data-edition="dec26"] .bulb,:host([data-edition="dec26"]) .bulb{background:radial-gradient(circle closest-side,rgba(159,212,250,.6),rgba(159,212,250,0))}
+html[data-edition="dec26"] .web #photos>div:last-child svg,:host([data-edition="dec26"]) .web #photos>div:last-child svg{scale:-1 1}
+html[data-edition="dec26"] .page-home #photos figure:nth-of-type(3),:host([data-edition="dec26"]) .page-home #photos figure:nth-of-type(3){translate:-8px 0}
+/* on web the "Articles" links stop at the heading above the line, not under it */
+html[data-edition="dec26"] .web .winter #articles,:host([data-edition="dec26"]) .web .winter #articles{scroll-margin-top:168px}
+/* the words game sits under "mind workout", so its own line is a size down */
+html[data-edition="dec26"] .winter #words h2,:host([data-edition="dec26"]) .winter #words h2{font-size:28px !important}
+html[data-edition="dec26"] .web .winter #words h2,:host([data-edition="dec26"]) .web .winter #words h2{top:44px !important;font-size:46px !important}
+/* phone articles: as tall as the piece (the shared page keeps a 2606px minimum: a long blank after short ones) */
+html[data-edition="dec26"] .page-article .rise-in,:host([data-edition="dec26"]) .page-article .rise-in{min-height:0 !important}

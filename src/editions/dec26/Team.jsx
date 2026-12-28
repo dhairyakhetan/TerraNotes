@@ -1,5 +1,5 @@
 // December 2026's "Meet the team" (id="members"; src/editions/pages.js TEAM_SECTION, in place of shared/TeamSection.jsx),
-// both layouts: every team hangs on a gold garland, each member a gift tag on it (photo, name, role, a hard shadow in the
+// both layouts: every team hangs on a silver garland, each member a gift tag on it (photo, name, role, a hard shadow in the
 // team's colour). A team's label sits on the garland where its tags start, so the garlands are the legend. Small teams
 // share a garland; a team too long for one goes on to the next. Tapping a tag grows it into their profile: the page
 // dims and the tag grows, in one motion, into a bigger gift tag with their photo (crown, photo that turns over), title,
@@ -19,33 +19,32 @@ import { usePauseOffscreen } from '../../lib/pauseOffscreen.js';
 import { calm, LITE } from '../../lib/motion.js';
 import { useDialogA11y } from '../../lib/useDialogA11y.js';
 import { colorOf } from '../../lib/teamLayout.js';
-import { useReveal } from '../../lib/reveal.js';
 import { FONT } from '../../styles/fonts.js';
 import Snowman from './festive/Snowman.jsx';
 
 // tag: a gift tag's size (w × h), its cut top corners, the loop from the garland (drop), photo, name size (most, least);
 // row*: the garlands (rowTop = the first one's ends, rowH = from one to the next, sag = how far each dips in the middle)
 const WEB = {
-  width: 1440, top: 2570, header: 80, rule: { left: "80px", width: "1280px" },
-  tag: { w: 140, h: 200, cut: 18, drop: 26, photo: 88, name: [15, 11], role: "10px", roleSpacing: "0.8px", shadow: 6, gap: 20 },
+  width: 1440, top: 2570, header: 80,
+  tag: { w: 140, h: 200, cut: 18, drop: 26, photo: 88, name: [15, 11], role: "10px", roleSpacing: "0.8px", shadow: 6, gap: 22 },
   x0: 80, x1: 1360, ends: [44, 1396], groupGap: 64, rowTop: 360, rowH: 304, sag: 16, labelUp: 30, label: "11px", bottom: 56,
-  title: { left: "78px", top: "36px", fontSize: "72px", lineHeight: "0.9", letterSpacing: "-1.5px" },
-  count: { left: "640px", top: "44px", fontSize: "11px", letterSpacing: "1.8px" },
-  blurb: { left: "640px", top: "76px", width: "460px", fontSize: "17px", lineHeight: "1.55" },
-  note: { left: "642px", top: "232px", width: "420px", fontSize: "27px" },
+  title: { top: "40px", fontSize: "64px", letterSpacing: "-1.5px" },
+  count: { left: "0", right: "0", top: "124px", fontSize: "11px", letterSpacing: "1.8px" },
+  blurb: { left: "390px", top: "156px", width: "660px", fontSize: "17px", lineHeight: "1.55", textAlign: "center" },
+  note: { left: "430px", top: "256px", width: "580px", fontSize: "27px", textAlign: "center" },
   snowman: { left: "1130px", top: "0px" },
   card: { width: 400, padding: "24px", cut: 22, shadow: 9, photo: 112, name: [32, 20], role: "24px", bio: "15px", credit: "14px" },
   dim: "rgba(17,17,17,.35)",
 };
 const PHONE = {
-  width: 390, top: 2470, header: 64, rule: { left: "20px", width: "350px" },
-  tag: { w: 100, h: 158, cut: 14, drop: 20, photo: 62, name: [12, 9], role: "9.5px", roleSpacing: "0.5px", shadow: 5, gap: 12 },
-  x0: 20, x1: 370, ends: [12, 378], groupGap: 28, rowTop: 444, rowH: 234, sag: 10, labelUp: 26, label: "10px", bottom: 40,
-  title: { left: "18px", top: "22px", fontSize: "46px", lineHeight: "0.92", letterSpacing: "-1px" },
-  count: { right: "20px", top: "30px", fontSize: "10.5px", letterSpacing: "1.4px", lineHeight: "1.6" },
-  blurb: { left: "20px", top: "136px", width: "340px", fontSize: "15px", lineHeight: "1.5" },
-  note: { left: "22px", top: "280px", width: "196px", fontSize: "21px" },
-  snowman: { left: "222px", top: "264px" },
+  width: 390, top: 2470, header: 64,
+  tag: { w: 100, h: 158, cut: 14, drop: 20, photo: 62, name: [12, 9], role: "9.5px", roleSpacing: "0.5px", shadow: 5, gap: 20 },
+  x0: 20, x1: 370, ends: [12, 378], groupGap: 28, rowTop: 412, rowH: 234, sag: 10, labelUp: 26, label: "10px", bottom: 40,
+  title: { top: "24px", fontSize: "34px", letterSpacing: "-0.8px" },
+  count: { left: "0", right: "0", top: "72px", fontSize: "10.5px", letterSpacing: "1.4px" },
+  blurb: { left: "20px", top: "104px", width: "340px", fontSize: "15px", lineHeight: "1.5" },
+  note: { left: "22px", top: "248px", width: "196px", fontSize: "21px" },
+  snowman: { left: "222px", top: "232px" },
   card: { width: 334, padding: "20px", cut: 18, shadow: 8, photo: 88, name: [26, 17], role: "20px", bio: "14px", credit: "13px" },
   dim: "rgba(17,17,17,.55)",
 };
@@ -73,12 +72,12 @@ const layoutOf = (L, { members, teams }) => {
   const [e0, e1] = L.ends, yAt = (row, x) => { const t = (x - e0) / (e1 - e0); return L.rowTop + row * L.rowH + 4 * L.sag * t * (1 - t); };
   const tags = [], labels = [];
   rows.forEach((r, row) => {
-    let x = L.x0;
+    let x = L.x0 + (room - r.used) / 2; // each garland's tags sit in its middle
     for (const s of r.segs) {
       if (s.first) labels.push({ team: s.team, x, y: yAt(row, x) - L.labelUp, count: members.filter((m) => teamsOf(m)[0] === s.team).length });
       s.idx.forEach((i, k) => {
         const left = x + k * (T.w + T.gap), cx = left + T.w / 2, hang = yAt(row, cx);
-        tags.push({ i, left, hang, cx, cy: hang + T.drop + T.h / 2, tilt: [-2, 1.5, -1, 2.5, -1.5, 1][i % 6], swing: 1 + (i % 4) * 0.2, beat: 4.6 + (i % 5) * 0.4 });
+        tags.push({ i, left, hang, cx, cy: hang + T.drop + T.h / 2, tilt: [-1, 0.8, -0.6, 1.1, -0.8, 0.5][i % 6], swing: 0.6 + (i % 4) * 0.12, beat: 4.6 + (i % 5) * 0.4 });
       });
       x += segW(s.idx.length) + L.groupGap;
     }
@@ -226,7 +225,6 @@ export default function Team({ web }) {
   const L = layoutFor(edition)[web ? 'web' : 'phone'], T = L.tag, H = L.height;
   useEffect(() => preloadBadges(MEMBERS), [MEMBERS]);
   const self = useRef(null);
-  useReveal(self);
   usePauseOffscreen(self);
   const [open, setOpen] = useState(null); // index of the member whose profile is open
   const [leaving, setLeaving] = useState(false); // reduced motion: the card lifting away (card-lift)
@@ -300,9 +298,8 @@ export default function Team({ web }) {
 
   return (
     <section ref={self} id="members" className={anim && open != null ? 'dteam-hold' : undefined} style={{ position: "absolute", left: "0", top: `${L.top}px`, width: `${L.width}px`, height: `${H}px` }}>
-      <div style={{ position: "absolute", top: "0", height: "2px", background: "var(--ink)", ...L.rule }} />
-      <h2 style={{ position: "absolute", margin: "0", fontFamily: FONT.head, fontWeight: "400", textTransform: "uppercase", color: "var(--ink)", ...L.title }}>Meet<br />the team</h2>
-      <div style={{ position: "absolute", textAlign: web ? "left" : "right", fontFamily: FONT.mono, color: "var(--ink)", ...L.count }}>{web ? `${count.toUpperCase()} OF US · CLICK A TAG` : <>{count.toUpperCase()} OF US<br />TAP A TAG</>}</div>
+      <h2 style={{ position: "absolute", margin: "0", left: "0", right: "0", textAlign: "center", fontFamily: FONT.body, fontWeight: "600", lineHeight: "1", color: "var(--ink)", ...L.title }}>meet the team</h2>
+      <div style={{ position: "absolute", textAlign: "center", fontFamily: FONT.mono, color: "var(--ink)", ...L.count }}>{`${count.toUpperCase()} OF US · ${web ? 'CLICK' : 'TAP'} A TAG`}</div>
       <p style={{ position: "absolute", margin: "0", color: "var(--text)", ...L.blurb }}>one magazine, a meeting every Friday, {count} people who are all doing something else the rest of the week. writing writes the articles, design made this site's look and layout, tech built it, and the heads keep everyone on track.</p>
       <div style={{ position: "absolute", fontFamily: FONT.hand, lineHeight: "1.1", color: "var(--hand)", transform: "rotate(-2deg)", ...L.note }}>nobody here is a professional. that is the point.</div>
       <Snowman web={web} style={L.snowman} />

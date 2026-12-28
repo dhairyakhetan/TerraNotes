@@ -1,6 +1,6 @@
 // December's small winter pieces, drawn in the magazine's own style (flat fills, ink outlines, the look's colours): a
 // hanging bauble on a silver thread (Bauble: hung from the web article wire between the cards, src/editions/pages.js
-// HANGERS) and a snowflake (Flake: the home hero, WinterHome.jsx). Loops (class dz + their own, in look.css) move transform / opacity only and stop for reduced
+// HANGERS). Loops (class dz + their own, in look.css) move transform / opacity only and stop for reduced
 // motion, LITE and page swaps (styles/loops.css). Decoration only: hidden from screen readers.
 // a bauble: a silver cap and ring, a ball in one of the look's colours with a painted band (zigzag, dots or stripes) and a
 // shine; every fourth one is an ice-blue star instead. v: which one (colours and pattern follow it), string: the thread's
@@ -31,15 +31,3 @@ export function Bauble({ string = 40, s = 34, v = 0, delay = 0, style }) {
     </div>
   );
 }
-
-// a six-armed snowflake, white with an ink outline, falling slowly (look.css .dec-snow) from where it's put
-export const Flake = ({ left, top, s, delay }) => (
-  <svg className="dz dec-snow" width={s} height={s} viewBox="0 0 40 40" style={{ position: "absolute", left: `${left}px`, top: `${top}px`, opacity: "0", animationDelay: `${delay}s`, overflow: "visible" }}>
-    {[0, 60, 120].map((a) => (
-      <g key={a} transform={`rotate(${a} 20 20)`}>
-        <path d="M20 3 L20 37 M14 8 L20 13 L26 8 M14 32 L20 27 L26 32" style={{ fill: "none", stroke: "var(--ink)", strokeWidth: "5", strokeLinecap: "round", strokeLinejoin: "round" }} />
-        <path d="M20 3 L20 37 M14 8 L20 13 L26 8 M14 32 L20 27 L26 32" style={{ fill: "none", stroke: "var(--card)", strokeWidth: "2.4", strokeLinecap: "round", strokeLinejoin: "round" }} />
-      </g>
-    ))}
-  </svg>
-);

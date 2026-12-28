@@ -1,10 +1,13 @@
 // December 2026's pictures (tools/make-art.mjs), PLACEHOLDERS until the team's own artwork and readers' photos arrive:
-// the six covers in one night-poster style (the night sky, a thin ivory frame, a mono kicker, a Cormorant title with its
-// last line in ice blue) and six night scenes for the photo wall. Flat vector shapes, same seed every run.
+// the six covers in one night-poster style (the blue winter night, an Instrument Serif title with its last line in
+// ice blue; the picture in the top half, which is what the cards show) and six night scenes for the photo wall. Flat vector shapes, same seed every run.
+import { readFileSync } from 'node:fs';
 import { circle, glow, grad, howrah, lights, path, rect, rng, skyline, stars, svg, tram, water } from './kit.mjs';
 
-const C = { sky: '#0B1020', sky2: '#141A2E', deep: '#070A15', ivory: '#EEE8DC', moon: '#F4EEDF', amber: '#9FD4FA', frost: '#DCE6F4', blue: '#7FA7E6', rose: '#B9C6F0', red: '#2F6BD0', sage: '#8FD3E8', lilac: '#A9B8F0', mute: '#8D96B0' };
-const serif = "'Cormorant Garamond', Georgia, serif", mono = "'JetBrains Mono', monospace";
+const C = { sky: '#1B3A70', sky2: '#4F82C6', deep: '#0A1A3C', ivory: '#EEE8DC', moon: '#F4EEDF', amber: '#9FD4FA', frost: '#DCE6F4', blue: '#7FA7E6', rose: '#B9C6F0', red: '#2F6BD0', sage: '#8FD3E8', lilac: '#A9B8F0', mute: '#8D96B0' };
+// the title font goes in the picture itself: the tool's page can't load a font file from disk
+const FACE = `<style>@font-face{font-family:'Instrument Serif';src:url(data:font/woff2;base64,${readFileSync(new URL('../../public/fonts/g-instrument-serif-5884f5d07398.woff2', import.meta.url)).toString('base64')})}</style>`;
+const serif = "'Instrument Serif', Georgia, serif", mono = "'JetBrains Mono', monospace";
 const D = '/editions/dec26';
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -13,59 +16,57 @@ const sky = (w, h, id = 's') => grad(id, [[0, C.deep], [0.7, C.sky], [1, C.sky2]
 // a crescent: the moon, with a disc of sky laid over one side
 const moon = (x, y, r, bg = C.sky) => `${glow(x, y, r * 3.2, C.moon, 0.12, `m${x}`)}${circle(x, y, r, C.moon)}${circle(x + r * 0.42, y - r * 0.18, r * 0.9, bg)}`;
 
-// the cover's words: kicker up top, the title at the bottom, the last line in ice blue, inside a thin frame
-function words(w, h, kicker, lines, size = 108) {
-  const last = h - 120;
-  return `<rect x="40" y="40" width="${w - 80}" height="${h - 80}" fill="none" stroke="${C.ivory}" stroke-opacity=".5" stroke-width="2"/>
-<text x="80" y="112" font-family="${mono}" font-size="24" letter-spacing="1" fill="${C.ivory}" opacity=".8">${esc(kicker)}</text>
-${lines.map((t, i) => `<text x="76" y="${last - (lines.length - 1 - i) * size * 0.98}" font-family="${serif}" font-weight="500" font-size="${size}" letter-spacing="-2" fill="${i === lines.length - 1 ? C.amber : C.ivory}">${esc(t)}</text>`).join('\n')}`;
+// the cover's words: the title at the bottom, the last line in ice blue
+function words(h, lines, size = 124) {
+  const last = h - 84;
+  return `${FACE}${lines.map((t, i) => `<text x="64" y="${last - (lines.length - 1 - i) * size * 0.92}" font-family="${serif}" font-size="${size}" letter-spacing="-2" fill="${i === lines.length - 1 ? C.amber : C.ivory}">${esc(t)}</text>`).join('\n')}`;
 }
 
 const W = 900, H = 1200;
 function longest() {
   const r = rng(11);
-  return svg(W, H, `${rect(0, 0, W, H, 'url(#s)')}${stars(r, 160, W, 760, C.ivory)}${moon(620, 330, 120)}
-${skyline(r, { x1: W, y: 900, hMin: 90, hMax: 260, fill: C.deep, lit: C.amber, litChance: 0.04 })}${rect(0, 898, W, 302, C.deep)}
-${words(W, H, 'Essay · December 2026', ['The Longest', 'Night'])}`, { defs: sky() });
+  return svg(W, H, `${rect(0, 0, W, H, 'url(#s)')}${stars(r, 160, W, 760, C.ivory)}${moon(610, 270, 120, '#122A56')}
+${skyline(r, { x1: W, y: 800, hMin: 110, hMax: 280, fill: C.deep, lit: C.amber, litChance: 0.14 })}${rect(0, 798, W, 402, C.deep)}
+${words(H, ['The Longest', 'Night'])}`, { defs: sky() });
 }
 function rooftop() {
   const r = rng(23);
-  const tank = `${rect(560, 560, 200, 170, C.deep)}${rect(548, 548, 224, 18, C.deep)}${rect(580, 730, 14, 110, C.deep)}${rect(726, 730, 14, 110, C.deep)}`;
-  const cloth = [[170, 70, C.rose], [270, 56, C.blue], [360, 80, C.ivory]].map(([x, hh, c]) => rect(x, 642, 60, hh, c, 'opacity=".75"')).join('');
+  const tank = `${rect(580, 290, 200, 170, C.deep)}${rect(568, 278, 224, 18, C.deep)}${rect(600, 460, 14, 110, C.deep)}${rect(746, 460, 14, 110, C.deep)}`;
+  const cloth = [[150, 130, C.rose], [280, 100, C.blue], [410, 146, C.ivory]].map(([x, hh, c]) => rect(x, 364, 96, hh, c)).join('');
   return svg(W, H, `${rect(0, 0, W, H, 'url(#s)')}${stars(r, 220, W, 820, C.ivory)}
-${path('M80 640 Q300 660 520 636', 'none', `stroke="${C.mute}" stroke-width="3"`)}${cloth}${tank}${rect(0, 840, W, 360, C.deep)}
-${words(W, H, 'Field notes · December 2026', ['Notes From', 'a Rooftop', 'at 2 a.m.'], 96)}`, { defs: sky() });
+${path('M80 352 Q330 378 580 350', 'none', `stroke="${C.ivory}" stroke-width="4"`)}${cloth}${tank}${rect(74, 330, 12, 240, C.deep)}${rect(0, 568, W, 632, C.deep)}
+${words(H, ['Notes From', 'a Rooftop', 'at 2 a.m.'], 108)}`, { defs: sky() });
 }
 function kept() {
-  const table = rect(0, 640, W, 560, '#121828');
-  const ticket = `<g transform="rotate(-8 230 560)">${rect(150, 520, 170, 84, C.amber)}${rect(160, 536, 100, 6, C.sky, 'opacity=".5"')}${rect(160, 552, 70, 6, C.sky, 'opacity=".5"')}</g>`;
-  const key = `${circle(440, 560, 30, 'none', `stroke="${C.ivory}" stroke-width="10"`)}${rect(468, 554, 110, 12, C.ivory)}${rect(550, 566, 10, 22, C.ivory)}${rect(572, 566, 10, 16, C.ivory)}`;
-  const shell = path('M650 600 Q690 500 740 600 Z', C.rose) + circle(696, 578, 7, C.sky);
-  const flower = [0, 72, 144, 216, 288].map((a) => circle(310 + 22 * Math.cos(a * Math.PI / 180), 440 + 22 * Math.sin(a * Math.PI / 180), 15, C.ivory)).join('') + circle(310, 440, 10, C.blue);
-  return svg(W, H, `${rect(0, 0, W, H, C.sky)}${glow(450, 520, 460, C.amber, 0.16, 'l')}${table}${ticket}${key}${shell}${flower}
-${words(W, H, 'Reportage · December 2026', ['What the', 'Year Kept'])}`);
+  const table = rect(0, 330, W, 870, C.deep);
+  const ticket = `<g transform="rotate(-8 230 480)">${rect(120, 420, 230, 114, C.amber)}${rect(140, 446, 140, 9, C.sky, 'opacity=".6"')}${rect(140, 470, 96, 9, C.sky, 'opacity=".6"')}</g>`;
+  const key = `<g transform="translate(-60 -150) scale(1.1)">${circle(440, 560, 30, 'none', `stroke="${C.ivory}" stroke-width="10"`)}${rect(468, 554, 110, 12, C.ivory)}${rect(550, 566, 10, 22, C.ivory)}${rect(572, 566, 10, 16, C.ivory)}</g>`;
+  const shell = path('M660 500 Q720 350 790 500 Z', C.rose) + circle(724, 468, 10, C.sky);
+  const flower = [0, 72, 144, 216, 288].map((a) => circle(560 + 32 * Math.cos(a * Math.PI / 180), 590 + 32 * Math.sin(a * Math.PI / 180), 22, C.ivory)).join('') + circle(560, 590, 15, C.blue);
+  return svg(W, H, `${rect(0, 0, W, H, C.sky)}${glow(450, 330, 460, C.amber, 0.35, 'l')}${table}${ticket}${key}${shell}${flower}
+${words(H, ['What the', 'Year Kept'])}`);
 }
 function fog() {
   const r = rng(37);
   let bands = '';
-  for (let i = 0; i < 7; i++) bands += rect(-40, 470 + i * 46, W + 80, 30, C.frost, `opacity="${(0.08 + r() * 0.1).toFixed(2)}" rx="15"`);
-  return svg(W, H, `${rect(0, 0, W, H, 'url(#s)')}${howrah(60, 840, 700, { ink: '#2A3352', lw: 7 })}${bands}
-${water(r, { y: 700, w: W, h: H, fill: C.deep, ripple: '#3A4566', n: 50 })}
-${words(W, H, 'Poetry · December 2026', ['Fog Over', 'the River'])}`, { defs: sky() });
+  for (let i = 0; i < 7; i++) bands += rect(-40, 330 + i * 40, W + 80, 26, C.frost, `opacity="${(0.14 + r() * 0.16).toFixed(2)}" rx="13"`);
+  return svg(W, H, `${rect(0, 0, W, H, 'url(#s)')}${howrah(40, 860, 570, { ink: '#BFD8F5', lw: 9 })}${bands}
+${water(r, { y: 568, w: W, h: H, fill: C.deep, ripple: '#4F82C6', n: 60 })}
+${words(H, ['Fog Over', 'the River'])}`, { defs: sky() });
 }
 function drawer() {
-  const papers = [[300, 520, -6, C.ivory], [390, 510, 4, C.frost], [470, 530, -2, C.amber], [560, 515, 7, C.ivory]].map(([x, y, t, c]) => `<g transform="rotate(${t} ${x + 60} ${y + 40})">${rect(x, y, 120, 90, c, 'opacity=".9"')}</g>`).join('');
+  const papers = [[230, 420, -6, C.ivory], [330, 410, 4, C.frost], [420, 430, -2, C.amber]].map(([x, y, t, c]) => `<g transform="rotate(${t} ${x + 60} ${y + 40})">${rect(x, y, 120, 90, c, 'opacity=".9"')}</g>`).join('');
   return svg(W, H, `${rect(0, 0, W, H, C.sky)}${glow(640, 300, 420, C.amber, 0.2, 'l')}
-${path('M640 140 L700 260 L580 260 Z', C.amber, 'opacity=".9"')}${rect(636, 260, 8, 180, C.mute)}
-${rect(200, 600, 500, 160, '#1D2440')}${papers}${rect(180, 620, 540, 26, '#2A3352')}${rect(200, 646, 500, 120, '#1D2440')}${rect(420, 690, 60, 12, C.mute, 'rx="6"')}
-${words(W, H, 'Prose · December 2026', ['Twelve', 'Months in', 'One Drawer'], 96)}`);
+${path('M640 140 L700 260 L580 260 Z', C.amber, 'opacity=".9"')}${rect(635, 260, 10, 230, C.ivory)}${papers}${rect(590, 488, 100, 14, C.ivory, 'rx="7"')}
+${rect(150, 500, 600, 28, '#4F82C6')}${rect(170, 528, 560, 140, C.deep)}${rect(200, 552, 500, 92, '#142B57')}${rect(405, 590, 90, 14, C.ivory, 'rx="7"')}${rect(170, 668, 26, 532, C.deep)}${rect(704, 668, 26, 532, C.deep)}
+${words(H, ['Twelve', 'Months in', 'One Drawer'], 108)}`);
 }
 function resolutions() {
   return svg(W, H, `${rect(0, 0, W, H, C.sky)}<g transform="rotate(-3 450 450)">${rect(240, 200, 420, 470, C.ivory)}${rect(240, 200, 420, 90, C.red)}
 <text x="450" y="262" text-anchor="middle" font-family="${mono}" font-size="34" letter-spacing="2" fill="${C.ivory}">DECEMBER</text>
 <text x="450" y="560" text-anchor="middle" font-family="${serif}" font-weight="500" font-size="250" fill="${C.sky}">31</text>
 ${path('M300 430 Q450 360 600 440 Q640 560 520 610 Q380 640 300 560 Q270 480 330 420', 'none', `stroke="${C.red}" stroke-width="7" stroke-linecap="round"`)}</g>
-${words(W, H, 'Dispatch · December 2026', ['Resolutions', 'We Won’t Keep'], 96)}`);
+${words(H, ['Resolutions', 'We Won’t Keep'], 108)}`);
 }
 
 // --- the photo wall (1200 × 900)
@@ -101,10 +102,10 @@ ${water(r, { y: 500, w: PW, h: PH, fill: C.deep, ripple: '#F2B65555', n: 70 })}`
 function hero() {
   const r = rng(61), w = 1600, h = 1000;
   return svg(w, h, `${rect(0, 0, w, h, 'url(#s)')}${stars(r, 260, w, 520, C.ivory)}
-${skyline(r, { x1: w, y: 800, hMin: 100, hMax: 330, fill: '#101A33', lit: C.amber, litChance: 0.14 })}
+${skyline(r, { x1: w, y: 800, hMin: 100, hMax: 330, fill: '#16305F', lit: C.amber, litChance: 0.14 })}
 ${howrah(130, 1470, 850, { ink: '#7FA7E6', lw: 7 })}
 ${skyline(r, { x1: w, y: 850, hMin: 30, hMax: 120, fill: C.deep, lit: C.frost, litChance: 0.16 })}
-${water(r, { y: 848, w, h, fill: '#0A1226', ripple: '#9FD4FA66', n: 110 })}`, { defs: sky() });
+${water(r, { y: 848, w, h, fill: '#0D2149', ripple: '#9FD4FA66', n: 110 })}`, { defs: sky() });
 }
 
 export default [
