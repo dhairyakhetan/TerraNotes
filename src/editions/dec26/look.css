@@ -71,7 +71,6 @@ html[data-edition="dec26"] .web .dtag:active .dtag-body,:host([data-edition="dec
 /* the shared pieces, December only, so each fits one screen (WinterHome.jsx Screen). A section's link stops at the top of
    its screen (--lead: how far down it the section starts). */
 html[data-edition="dec26"] .winter :is(#articles,#photos,#members,#words),:host([data-edition="dec26"]) .winter :is(#articles,#photos,#members,#words){scroll-margin-top:var(--lead,0px)}
-html[data-edition="dec26"] .winter-swipe,:host([data-edition="dec26"]) .winter-swipe{scrollbar-width:none}
 /* the web article line: its controls right under the cards */
 html[data-edition="dec26"] .web .winter .art-scroller,:host([data-edition="dec26"]) .web .winter .art-scroller{height:494px !important}
 html[data-edition="dec26"] .web .winter [data-ruled=""],:host([data-edition="dec26"]) .web .winter [data-ruled=""]{top:972px !important}
