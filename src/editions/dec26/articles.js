@@ -1,7 +1,7 @@
 // December 2026's stories and poems, in order (the order sets their numbers, 01, 02..., and the "next on the line" chain),
 // and the tags they use (tag colours: color = the tag, ink = text on it). Every field is explained at the top of
 // src/data/articles.js. All six are made up: winter-night tales by Dhairya Khetan, three in prose (tag Story) and three
-// rhyming ones (Poetry; a \n breaks the line inside a stanza). Covers (900 × 1200 paintings) are in
+// rhyming ones (Poetry, every stanza ABAB; a \n breaks the line inside a stanza). Covers (900 × 1200 paintings) are in
 // public/editions/dec26/articles/<slug>/, with their WebP copies (tools/make-card-covers.mjs).
 
 // icy colours: blues
@@ -47,17 +47,17 @@ export const ARTICLES = [
   piece('the-boatman-and-the-moon', {
     tag: 'Poetry', title: 'The Boatman and the Moon', dek: 'a poem about the night she slipped', alt: 'a painting of an old boatman sharing his tea and his patchwork quilt with the full moon, who is sitting in his boat', readTime: '1',
     body: [
-      'Old Shibu rowed the midnight boat\nwhen nobody would ride,\nwith tea, a lamp, a patchwork quilt\nand fog on either side.',
-      'One night he felt the whole boat dip\nas if a guest had come.\nHe turned around to ask the fare\nand then his mouth went numb:',
-      'the moon was sitting in the stern\nwith river in her hair.\n"I slipped," she said. "I\'m awfully late.\nCould you take me back up there?"',
-      'He scratched his cap. He checked the sky,\nthe hole where she had been.\n"I only go to Howrah, miss."\n"Then that\'s where I\'ll begin."',
-      'He gave her half the patchwork quilt,\nhe gave her all the tea.\nShe told him what the rooftops say\nand how it looks, the sea.',
-      'He told her of a girl he\'d loved\nwho\'d moved to Malda town,\nand how he still looked up some nights.\nShe said, "And I looked down.',
-      '"She has a window facing east,\na lemon tree, a cat.\nShe hums that rowing song of yours.\nI thought I\'d tell you that."',
-      'He didn\'t speak till Howrah ghat.\nHe tied the rope up slow.\nThe bridge leaned all its ladders up\nand showed her where to go.',
-      'She climbed it, silver, rung by rung,\npast rivet, bird and beam,\nand took her place, and all the town\nrolled over in its dream.',
-      'Now Shibu rows the midnight boat\nand no one thinks it\'s odd\nhe keeps two cups, and pours them both,\nand gives the sky a nod.',
-      'So if the moon\'s not up some night,\ndon\'t worry. Let her be.\nShe\'s somewhere out past Bagbazar\nand finishing her tea.',
+      'Old Shibu rowed the midnight boat\nwhen nobody would ride,\nwith tea, a lamp, a quilt, a coat\nand fog on either side.',
+      'One night he felt the whole boat dip\nas if a guest had come.\nHe turned to charge them for the trip\nand then his mouth went numb:',
+      'the moon was sitting in the stern\nwith river in her hair.\n"I slipped," she said. "I\'ll never learn.\nCould you take me back up there?"',
+      'He scratched his cap. He checked the sky.\nThere was a hole, all right.\n"I only go to Howrah." "Why,\nthen Howrah\'s fine tonight."',
+      'He gave her half the patchwork quilt\nand poured her out some tea,\nand only some of it got spilt.\nShe told him of the sea.',
+      'He told her of a girl he knew\nwho\'d moved to Malda town.\n"I still look up some nights." "Me too,"\nshe said. "But I look down.',
+      '"She has a window facing east,\na lemon tree, a cat.\nShe hums your song. Well, bits, at least.\nI thought I\'d tell you that."',
+      'He didn\'t talk the whole way in.\nHe tied the rope up slow.\nThe bridge had ladders, steep and thin.\nHe showed her where to go.',
+      'She climbed up slowly, rung by rung,\npast pigeon, bolt and beam,\nand back she went to where she\'d hung,\nand gave the roofs a gleam.',
+      'Now Shibu rows the way he did\nand no one finds it odd\nhe keeps a cup beneath a lid\nand gives the sky a nod.',
+      'So if the moon\'s not up some night,\ndon\'t worry. Let her be.\nShe\'s out past Bagbazar, all right?\nShe\'s finishing her tea.',
     ],
   }),
   piece('the-lamp-across-the-lane', {
@@ -128,19 +128,19 @@ export const ARTICLES = [
   piece('the-old-year-catches-a-train', {
     tag: 'Poetry', title: 'The Old Year Catches a Train', dek: 'a poem for 31 December, platform unknown', alt: 'a painting of an old man with a suitcase tied with string, having tea with a young tea seller on a misty station platform as his train comes in', readTime: '2',
     body: [
-      'The Old Year got to Howrah with\nhis suitcase tied with string.\nHe asked which platform. No one knew.\nThe board said not a thing.',
-      'His coat was thin, his shoes were through,\nhe\'d walked the whole way down\nfrom Shyambazar, past every shop,\nto say goodbye to town.',
-      'A girl called Jhumpa, selling tea,\nsaid, "Sit. You look half froze."\nShe poured him one. It warmed his hands.\nIt steamed against his nose.',
-      '"You going far?" "I think so, yes."\n"What\'s in the case?" "Oh, bits.\nSome rain. A wedding. Two lost keys.\nA glove that no one fits.',
-      '"A last-kick goal. A power cut.\nA baby\'s first real word.\nA song they played from every roof\nuntil it got absurd.',
-      '"The day you failed your driving test.\nThe night the neighbour cried.\nI\'ve rolled them up as small as socks.\nThey still won\'t fit inside."',
-      'She had a look and moved the rain\nand tucked the glove in tight,\nand found a corner for the song\nand got the lid shut, right',
-      'as lights came swimming up the track.\nNo whistle, and no name,\nand no one on the platform turned\nto see it when it came.',
-      '"I was a mess," the Old Year said.\n"I meant to be much more."\n"You were all right," said Jhumpa. "Go.\nYou\'re holding up the door."',
-      'He laughed, and gave her for the tea\na coin worn thin as thread.\n"The new one\'s young, and scared of crowds.\nBe nice to her," he said.',
-      'Then he was gone. The crackers cracked.\nThe river boats all blew.\nAnd down the steps, with one lace loose,\ncame somebody brand new,',
-      'who blinked at all the lights and noise,\nher ticket upside down.\n"Excuse me," said the New Year. "Is\nthis the way to town?"',
-      'And Jhumpa said, "It is, it is.\nYou\'re early. Have some tea,"\nand shifted up along the bench.\n"The first cup\'s always free."',
+      'The Old Year got to Howrah late,\nhis suitcase tied with string.\n"Is this the seven or the eight?"\nThe board said not a thing.',
+      'His coat was thin, his shoes were through,\nhe\'d walked the whole way down\nfrom Shyambazar, past shops he knew,\nto say goodbye to town.',
+      'A girl called Jhumpa, selling tea,\nsaid, "Sit. You look half froze."\nHe had it balanced on his knee\nand steam went up his nose.',
+      '"You going far?" "I think so, yes."\n"What\'s in the case?" "Oh, bits.\nSome rain. A wedding. One blue dress.\nA glove that no one fits.',
+      '"A last-kick goal. A power cut.\nA baby\'s first real word.\nA sweet shop, on the day it shut.\nA song the whole lane heard.',
+      '"The day you failed your driving test.\nThe night the neighbour cried.\nI\'ve rolled them up, I\'ve done my best.\nThey still won\'t fit inside."',
+      'She had a look and moved the rain\nand tucked the glove in tight,\nand sat on it, and tried again,\nand got the lid shut, right',
+      'as lights came swimming up the track.\nIt didn\'t have a name.\nThe porters, sleeping back to back,\nall missed it when it came.',
+      '"I was a mess," the Old Year said.\n"I meant to be much more."\n"You were all right. Go on ahead.\nYou\'re holding up the door."',
+      'He laughed and left, inside the cup,\na coin worn nearly through.\n"The next one\'s scared. She might throw up.\nBe nice to her. She\'s new."',
+      'The train pulled out. The crackers went.\nThe boats blew, long and loud,\nand someone small, her collar bent,\ncame down into the crowd.',
+      'The New Year blinked at it. She\'d got\nher ticket upside down.\n"Excuse me, please, is this or not\nthe way you get to town?"',
+      '"It is," said Jhumpa. "Sit right here.\nYou\'re early. Have some tea."\nShe moved along. "Happy New Year.\nThe first cup\'s always free."',
     ],
   }),
 ];
