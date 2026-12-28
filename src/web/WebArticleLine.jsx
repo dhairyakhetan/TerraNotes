@@ -6,7 +6,7 @@ import { Clip } from '../shared/Tapes.jsx';
 import { homeLink } from '../data/editions.js';
 import { useByWriter } from '../lib/byWriter.js';
 import { useEdition } from '../lib/edition.js';
-import { HANGERS } from '../editions/pages.js';
+import { HANGERS, LAYOUT } from '../editions/pages.js';
 import { pad2 } from '../lib/format.js';
 import { pageZoom } from '../lib/layoutMode.js';
 import { calm } from '../lib/motion.js';
@@ -34,6 +34,13 @@ const wireFrom = (pegs, width, from) => {
   const last = pegs[pegs.length - 1];
   return `${d} Q${(last.x + width) / 2} 110 ${width} 78`;
 };
+// LAYOUT smoothLine: one wire with no corners, a gentle wave that is flat at every peg and at every dip between two (where a
+// hanger ties on). Its height at x along the line:
+const waveAt = (pegs, pitch, x) => {
+  const u = (x - pegs[0].x) / pitch, i = Math.floor(u), f = (u - i) * 2, y = (n) => pegs[0].y + (n % 2 ? 10 : 0);
+  const dip = (y(i) + y(i + 1)) / 2 + 11, ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;
+  return f < 1 ? y(i) + (dip - y(i)) * ease(f) : dip + (y(i + 1) - dip) * ease(f - 1);
+};
 const KICK = [1, 0.8, 1.15, 0.9, 1.05]; // how strongly each card answers the swing
 const RETIE_MS = 220;                    // the lead string sliding over to the next card
 const PULL_WAIT = 160;                   // after the last scroll/drag, the wait before the string pulls
@@ -44,10 +51,12 @@ const PULL_K = 0.07, PULL_DAMP = 0.8;    // the pull's spring: a little overshoo
 // - cards on screen (or one away) get .live: only they sway (CSS); moving the line swings them (a damped spring)
 // - the lead string runs from the label's knot to the card nearest the spot; once you let go of the line it pulls
 //   that card into the spot (or to the very end, so the last cards are reachable)
+// - smooth (LAYOUT smoothLine): instead of that string, the whole wire is redrawn as it scrolls, always from the knot, and
+//   what hangs near the knot rides up onto it and fades before the scroller's edge would cut it
 // - progress bar and arrow states are written directly, so scrolling never re-renders React
-function runLine(r, pegs, width) {
+function runLine(r, pegs, width, smooth) {
   const { el, svg, knot, lead, wire, bar, prev, next } = r;
-  const hangs = [...r.hangs], kicks = [...r.kicks]; // copies: React clears the originals on unmount
+  const hangs = [...r.hangs], kicks = [...r.kicks], ties = [...r.ties]; // copies: React clears the originals on unmount
   const still = calm();
 
   const live = new Set();
@@ -83,6 +92,23 @@ function runLine(r, pegs, width) {
     g.kx = (kr.left + kr.width / 2 - sr.left) / z; g.ky = (kr.top + kr.height / 2 - sr.top) / z;
     tie = -1; // redraw the string
   };
+  const drawSmooth = (s) => {
+    // from the knot's height (0) to the wire's own (1) by the time it reaches the spot
+    const wire = (x) => { // x, y: in the scroller's coordinates
+      const t = Math.max(0, Math.min(1, (x - g.kx + g.ox) / (SPOT - g.kx + g.ox))), y = waveAt(pegs, smooth, x + s), k0 = g.ky - g.oy;
+      return k0 + (y - k0) * t * t * (3 - 2 * t);
+    };
+    let d = '';
+    for (let x = g.kx - g.ox; x < 1150; x += 8) d += `${d ? 'L' : 'M'}${(x + g.ox).toFixed(1)} ${(wire(x) + g.oy).toFixed(2)}`;
+    lead.setAttribute('d', d);
+    const ride = (n, at, y, gone, full) => {
+      const x = at - s;
+      n.style.translate = x < SPOT && x > -200 ? `0 ${(wire(x) - y).toFixed(2)}px` : '';
+      n.style.opacity = x < full ? Math.max(0, (x - gone) / (full - gone)).toFixed(2) : '';
+    };
+    hangs.forEach((n, i) => ride(n, pegs[i].x, pegs[i].y, -20, 100));
+    ties.forEach((n, i) => { const x = pegs[i].x + smooth / 2; ride(n, x, waveAt(pegs, smooth, x), 0, 30); });
+  };
   const progress = () => {
     const max = el.scrollWidth - el.clientWidth, p = max > 0 ? el.scrollLeft / max : 0;
     bar.style.width = `${Math.round(Math.max(0.06, p) * 100)}%`;
@@ -108,6 +134,11 @@ function runLine(r, pegs, width) {
       swinging = Math.abs(lean) > 0.02 || Math.abs(speed) > 0.02;
       if (swinging) live.forEach((i) => { kicks[i].style.transform = `rotate(${(lean * KICK[i % KICK.length]).toFixed(2)}deg)`; });
       else { lean = speed = 0; kicks.forEach((k) => { k.style.transform = ''; }); }
+    }
+    if (smooth) {
+      if (moved || tie < 0) { tie = 0; drawSmooth(s); }
+      if (shown && (moved || swinging || pulling)) raf = requestAnimationFrame(frame);
+      return;
     }
     const k = nearest(s), target = { x: g.ox + pegs[k].x - s, y: g.oy + pegs[k].y };
     const retie = k !== tie;
@@ -160,15 +191,18 @@ function runLine(r, pegs, width) {
   };
 }
 
+const SOFT_EDGE = 'linear-gradient(to right, transparent, #000 20px)';
+
 export default function WebArticleLine() {
-  const refs = useRef({ hangs: [], kicks: [] }).current;
+  const refs = useRef({ hangs: [], kicks: [], ties: [] }).current;
   const { by, mine, isMine, list } = useByWriter(); // ?by=<name>: that writer's pieces first, taped
   const { number, id } = useEdition();
   const Hanger = HANGERS[id]; // the edition's little hangers between the cards (October's diyas), if any
   const pitch = Hanger ? 250 : PITCH; // room for them: clear of the cards on both sides
   const pegs = list.map((_, i) => peg(i, pitch));
   const width = pegs[pegs.length - 1].x + 224;
-  useEffect(() => runLine(refs, pegs, width), []);
+  const smooth = LAYOUT[id]?.smoothLine && pitch;
+  useEffect(() => runLine(refs, pegs, width, smooth), []);
   const scrollBy = (dx) => { refs.stopPull?.(); refs.el.scrollBy({ left: dx, behavior: 'smooth' }); };
 
   // mouse: drag the line sideways (touch and trackpads scroll it natively); a drag doesn't count as a click on a card
@@ -214,11 +248,11 @@ export default function WebArticleLine() {
           <div ref={(n) => { refs.knot = n; }} style={{ position: "absolute", left: "166px", top: "32px", width: "12px", height: "12px", boxSizing: "border-box", borderRadius: "50%", background: "var(--ink)", border: "2px solid var(--page)", zIndex: "2" }} />
         </div>
       </div>
-      <div ref={(n) => { refs.el = n; }} role="region" className="art-scroller" onPointerDown={onPointerDown} onClickCapture={onClickCapture} onDragStart={(e) => e.preventDefault()} tabIndex={0} aria-label="All write-ups, scroll sideways" style={{ position: "absolute", left: "300px", top: "470px", width: "1140px", height: "530px", overflowX: "auto", overflowY: "hidden", userSelect: "none", WebkitUserSelect: "none" }}>
+      <div ref={(n) => { refs.el = n; }} role="region" className="art-scroller" onPointerDown={onPointerDown} onClickCapture={onClickCapture} onDragStart={(e) => e.preventDefault()} tabIndex={0} aria-label="All write-ups, scroll sideways" style={{ position: "absolute", left: "300px", top: "470px", width: "1140px", height: "530px", overflowX: "auto", overflowY: "hidden", userSelect: "none", WebkitUserSelect: "none", ...(smooth && { maskImage: SOFT_EDGE, WebkitMaskImage: SOFT_EDGE }) }}>
         <div style={{ position: "relative", width: `${width}px`, height: "520px" }}>
-          <svg width={width} height="200" viewBox={`0 0 ${width} 200`} style={{ position: "absolute", left: "0", top: "0" }} aria-hidden="true">
+          {!smooth && <svg width={width} height="200" viewBox={`0 0 ${width} 200`} style={{ position: "absolute", left: "0", top: "0" }} aria-hidden="true">
             <path ref={(n) => { refs.wire = n; }} d={wireFrom(pegs, width, 0)} fill="none" strokeWidth="1.8" style={{ stroke: "var(--string)" }} />
-          </svg>
+          </svg>}
 
           {list.map((a, i) => {
             const p = pegs[i];
@@ -235,8 +269,8 @@ export default function WebArticleLine() {
             );
           })}
           {Hanger && pegs.slice(1).map((q, k) => { // in the gap between two cards, tied on where the wire dips, in front of them
-            const p = pegs[k];
-            return <Hanger key={k} v={k} string={[30, 78, 48, 96, 38, 64][k % 6]} s={34} delay={-k * 0.9} style={{ left: `${(p.x + q.x) / 2 - 17}px`, top: `${(p.y + q.y) / 4 + 55 - 2}px` }} />;
+            const p = pegs[k], y = smooth ? waveAt(pegs, pitch, (p.x + q.x) / 2) : (p.y + q.y) / 4 + 55 - 2;
+            return <div key={k} ref={(n) => { refs.ties[k] = n; }}><Hanger v={k} string={[30, 78, 48, 96, 38, 64][k % 6]} s={34} delay={-k * 0.9} style={{ left: `${(p.x + q.x) / 2 - 17}px`, top: `${y}px` }} /></div>;
           })}
         </div>
       </div>

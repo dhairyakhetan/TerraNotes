@@ -72,5 +72,6 @@ export const RULED = { sep26: Sep26Rule };
 //     introMast: the intro card leads with "TerraNotes" in big letters, the tagline smaller under it
 //               (shared/HomeIntroCard.jsx)
 //     plainViewer: the expanded photo wall is just the photo on black, like a photos app (shared/PhotoViewer.jsx)
-export const LAYOUT = { oct26: { wordsRow: true, introMast: true }, nov26: { wordsRow: true, introMast: true }, dec26: { wordsRow: true, introMast: true, plainViewer: true } };
+//     smoothLine: the web article wire is one smooth wave, always tied to the "Articles" card (web/WebArticleLine.jsx)
+export const LAYOUT = { oct26: { wordsRow: true, introMast: true }, nov26: { wordsRow: true, introMast: true }, dec26: { wordsRow: true, introMast: true, plainViewer: true, smoothLine: true } };
 export const TEAM_FIT = { sep26: Sep26TeamFit };

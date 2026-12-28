@@ -227,7 +227,9 @@ function PhoneLine({ room }) {
   const { by, isMine, list } = useByWriter();
   const H = Math.min(room, 700), card = H - 194, W = 236, step = W + 24, width = 20 + list.length * step;
   const at = (i) => 20 + i * step + W / 2;
-  const wire = `M0 8 ${list.map((_, i) => `Q${i ? at(i) - step / 2 : at(0) / 2} ${i ? 30 : 16} ${at(i)} 14`).join(' ')} Q${width - 40} 26 ${width} 8`;
+  // one smooth wave: flat at every peg (y 14) and at every dip between two (y 23)
+  const flow = (x0, y0, x1, y1) => `C${(x0 + x1) / 2} ${y0} ${(x0 + x1) / 2} ${y1} ${x1} ${y1}`;
+  const wire = `M0 23 ${list.map((_, i) => `${flow(i ? at(i) - step / 2 : 0, 23, at(i), 14)} ${flow(at(i), 14, i < list.length - 1 ? at(i) + step / 2 : width, 23)}`).join(' ')}`;
   return (
     <div id="articles" ref={line} style={{ height: `${room}px`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
       <Head style={{ paddingTop: "10px" }}>articles and <em>adda</em></Head>
