@@ -1,7 +1,8 @@
 // December 2026's team (from the owner's member sheet, December), shown in "Meet the team" on
 // its home page (dec26/Team.jsx). Fields: see src/editions/oct26/team.js, plus title: (optional) shown in place of their role in
 // the profile (the tags show no role, only the photo and name), and credits: (optional) one line per team they did the work of, in
-// that team's colour, in place of their team's credit. Team colours: five clearly
+// that team's colour, in place of their team's credit, and site: (optional) their own website's address, without https://, a
+// link under their bio. Team colours: five clearly
 // different ones (gold, red, royal blue, lilac, mint), the only warm colours in the winter look.
 
 // label: the legend and profile tag. made: what the team made; credit: the same as a sentence, shown on its members' profiles (writers also get "their articles").
@@ -17,7 +18,7 @@ export const TEAMS = {
 export const MEMBERS = [
   { name: 'Aarav Agarwal', role: 'Head of department', team: 'heads', photo: '/team/aarav.webp', bio: 'sleeping', instagram: 'aaravagarwal2010' },
   { name: 'Sara Abedin', role: 'Writing team', team: 'writing', photo: '/team/sara.webp', bio: 'I love turning little thoughts and feelings into poetry especially when it turns into something other people can enjoy!', instagram: 'saraabe1in' },
-  { name: 'Dhairya Khetan', role: 'Tech team', title: 'Head of Tech', team: 'tech', photo: '/team/dhairya.webp', flip: '/team/dhairya-flip.webp', bio: 'One man army', instagram: 'dhairyakhetan', credits: { design: 'Designed the entire page alone', tech: 'Made this entire page alone', writing: 'Wrote all the articles alone' }, crown: true, badge: { img: '/badges/barca-crest.webp', text: 'born culer' } },
+  { name: 'Dhairya Khetan', role: 'Tech team', title: 'Head of Tech', team: 'tech', photo: '/team/dhairya.webp', flip: '/team/dhairya-flip.webp', bio: 'One man army', site: 'dhairyakhetan.vercel.app', instagram: 'dhairyakhetan', credits: { design: 'Designed the entire page alone', tech: 'Made this entire page alone', writing: 'Wrote all the articles alone' }, crown: true, badge: { img: '/badges/barca-crest.webp', text: 'born culer' } },
   { name: 'Pahal Sethi', role: 'Writing team', team: 'writing', photo: '/team/pahal.webp', bio: 'Writing, Creating, and Romanticising the little things. Mentally somewhere in New York.', instagram: 'pahalsethi' },
   { name: 'Aarushi Gupta', role: 'Tech team', team: 'tech', photo: '/team/aarushi.webp', bio: 'Just winging life with questionable decisions and great vibes.', instagram: 'aarushihihi._' },
   { name: 'Ahel Sarkar', role: 'Writing team', team: 'writing', photo: '/team/ahel.webp', bio: 'Find me a new fandom to get into, and I will bring to you a thesis on it. Also some poems and stuff.', instagram: 'ahelsarkar' },

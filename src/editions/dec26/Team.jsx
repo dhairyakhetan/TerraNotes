@@ -225,7 +225,9 @@ function Profile({ sel, at, L, color, edition, web, anim, leaving, hidden, cardR
             <div style={{ fontFamily: FONT.hand, fontSize: C.role, lineHeight: "1.1", color: "var(--hand)" }}>{role}</div>
           </div>
         </div>
-        <p style={{ margin: "0", fontSize: C.bio, lineHeight: "1.55", color: "var(--bioText)" }}>{sel.bio || '[Two lines about them: where they work from, what they write or shoot, what they care about.]'}</p>
+        <p style={{ margin: "0", fontSize: C.bio, lineHeight: "1.55", color: "var(--bioText)" }}>{sel.bio || '[Two lines about them: where they work from, what they write or shoot, what they care about.]'}
+          {sel.site && <a href={`https://${sel.site}`} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", width: "fit-content", minHeight: "44px", margin: "-6px 0 -12px", color: "var(--hand)", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>{`${sel.site} ↗`}</a>}
+        </p>
         {/* what their team made (their own `credit` line instead, if they have one); the team's name only when they're in two */}
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           {credits.map(([t, credit]) => {
