@@ -20,7 +20,6 @@ import Dec26Home from './dec26/WinterHome.jsx';
 import { Bauble as Dec26Bauble } from './dec26/festive/Ornaments.jsx';
 import Dec26Frost from './dec26/festive/Frost.jsx';
 import { Steam as Dec26Steam, WORD_MARKS as Dec26Marks } from './dec26/festive/Cocoa.jsx';
-import Dec26Team, { teamHeight as dec26TeamHeight } from './dec26/Team.jsx';
 import Dec26Snowfall from './dec26/festive/Snowfall.jsx';
 
 // Pages an edition draws its own way, for a month that wants more than a new look.js: its own home page and/or article
@@ -45,9 +44,8 @@ export const DECOR = { sep26: Sep26Decor, oct26: Oct26Decor, nov26: Nov26Decor }
 //   web }: where and how big, from shared/TeamSection.jsx), e.g. September's diary, October's dhak players
 export const TEAM_NOTE = { sep26: Sep26Diary, oct26: Oct26Dhakis };
 // - TEAM_SECTION: an edition's own "Meet the team" in place of the shared one ({ Section ({ web }), height (edition,
-//   'web' | 'phone') }: shared/TeamSection.jsx hands over to it), e.g. December's gift tags on gold garlands, with its
-//   snowman drawn in it (dec26/Team.jsx)
-export const TEAM_SECTION = { dec26: { Section: Dec26Team, height: dec26TeamHeight } };
+//   'web' | 'phone') }: shared/TeamSection.jsx hands over to it). None now: December's home page draws its own (dec26/Team.jsx)
+export const TEAM_SECTION = {};
 // - HANGERS: a little thing hung from the web article wire between the cards (web/WebArticleLine.jsx; { delay, string }),
 //   e.g. October's diyas
 export const HANGERS = { oct26: Oct26Diya, dec26: Dec26Bauble };

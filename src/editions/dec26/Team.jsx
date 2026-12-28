@@ -1,13 +1,14 @@
-// December 2026's "Meet the team" (id="members"; src/editions/pages.js TEAM_SECTION, in place of shared/TeamSection.jsx),
+// December 2026's "Meet the team" (id="members"; drawn by WinterHome.jsx, in place of shared/TeamSection.jsx),
 // both layouts: every team hangs on a silver garland, each member a gift tag on it (photo, name, role, a hard shadow in the
 // team's colour). A team's label sits on the garland where its tags start, so the garlands are the legend. Small teams
-// share a garland; a team too long for one goes on to the next. Tapping a tag grows it into their profile: the page
+// share a garland; a team too long for one goes on to the next. The whole section is one screen: on phones the garlands
+// run on past the edge and swipe sideways. Tapping a tag grows it into their profile: the page
 // dims and the tag grows, in one motion, into a bigger gift tag with their photo (crown, photo that turns over), title,
 // bio, what their team made, their articles and Instagram. Closing shrinks it back into the tag. Reduced motion and
 // low-end devices (LITE): the profile just drops in (card-drop). Transform / opacity only.
 // PHONE and WEB hold each layout's positions and sizes; the section grows with the number of members (teamHeight).
 // The tags sway on their loops (.sway, styles/loops.css: still with reduced motion, on low-end devices, off screen).
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '../../router.jsx';
 import { CloseIcon, PhotoIcon } from '../../shared/Icons.jsx';
 import { Crown, Badge, FlipPhoto, NUMBER_WORDS, photoFill, preloadBadges } from '../../shared/memberBits.jsx';
@@ -25,26 +26,26 @@ import Snowman from './festive/Snowman.jsx';
 // tag: a gift tag's size (w × h), its cut top corners, the loop from the garland (drop), photo, name size (most, least);
 // row*: the garlands (rowTop = the first one's ends, rowH = from one to the next, sag = how far each dips in the middle)
 const WEB = {
-  width: 1440, top: 2570, header: 80,
-  tag: { w: 140, h: 200, cut: 18, drop: 26, photo: 88, name: [15, 11], role: "10px", roleSpacing: "0.8px", shadow: 6, gap: 22 },
-  x0: 80, x1: 1360, ends: [44, 1396], groupGap: 64, rowTop: 360, rowH: 304, sag: 16, labelUp: 30, label: "11px", bottom: 56,
-  title: { top: "26px", fontSize: "84px", letterSpacing: "-0.8px" },
-  count: { left: "0", right: "0", top: "124px", fontSize: "11px", letterSpacing: "1.8px" },
-  blurb: { left: "390px", top: "156px", width: "660px", fontSize: "17px", lineHeight: "1.55", textAlign: "center" },
-  note: { left: "430px", top: "256px", width: "580px", fontSize: "27px", textAlign: "center" },
-  snowman: { left: "1130px", top: "0px" },
+  width: 1440, view: 1440, top: 2570, header: 80,
+  tag: { w: 104, h: 164, cut: 15, drop: 20, photo: 58, name: [12.5, 9], role: "9.5px", roleSpacing: "0.5px", shadow: 5, gap: 14 },
+  x0: 60, x1: 1380, ends: [28, 1412], groupGap: 50, rowTop: 176, rowH: 228, sag: 14, labelUp: 28, label: "11px", bottom: 14,
+  title: { top: "8px", fontSize: "72px", letterSpacing: "-0.8px" },
+  count: { left: "0", right: "0", top: "84px", fontSize: "11px", letterSpacing: "1.8px" },
+  blurb: { left: "60px", top: "22px", width: "440px", fontSize: "15px", lineHeight: "1.45" },
+  note: { left: "470px", top: "106px", width: "500px", fontSize: "25px", textAlign: "center" },
+  snowman: { left: "1196px", top: "8px", width: "140px" },
   card: { width: 400, padding: "24px", cut: 22, shadow: 9, photo: 112, name: [32, 20], role: "24px", bio: "15px", credit: "14px" },
   dim: "rgba(17,17,17,.35)",
 };
 const PHONE = {
-  width: 390, top: 2470, header: 64,
-  tag: { w: 100, h: 158, cut: 14, drop: 20, photo: 62, name: [12, 9], role: "9.5px", roleSpacing: "0.5px", shadow: 5, gap: 20 },
-  x0: 20, x1: 370, ends: [12, 378], groupGap: 28, rowTop: 412, rowH: 234, sag: 10, labelUp: 26, label: "10px", bottom: 40,
-  title: { top: "14px", fontSize: "46px", letterSpacing: "-0.3px" },
-  count: { left: "0", right: "0", top: "72px", fontSize: "10.5px", letterSpacing: "1.4px" },
-  blurb: { left: "20px", top: "104px", width: "340px", fontSize: "15px", lineHeight: "1.5" },
-  note: { left: "22px", top: "248px", width: "196px", fontSize: "21px" },
-  snowman: { left: "222px", top: "232px" },
+  width: 390, view: 1310, top: 2470, header: 64, left: true,
+  tag: { w: 100, h: 158, cut: 14, drop: 18, photo: 62, name: [12, 9], role: "9.5px", roleSpacing: "0.5px", shadow: 5, gap: 14 },
+  x0: 20, x1: 1290, ends: [-10, 1320], groupGap: 44, rowTop: 200, rowH: 216, sag: 8, labelUp: 26, label: "10px", bottom: 8,
+  title: { top: "8px", fontSize: "42px", letterSpacing: "-0.3px" },
+  count: { left: "0", right: "0", top: "56px", fontSize: "10.5px", letterSpacing: "1.4px" },
+  blurb: { left: "20px", top: "82px", width: "352px", fontSize: "13.5px", lineHeight: "1.4" },
+  note: { left: "1180px", top: "356px", width: "112px", fontSize: "18px", textAlign: "center" },
+  snowman: { left: "1176px", top: "238px", width: "120px" },
   card: { width: 334, padding: "20px", cut: 18, shadow: 8, photo: 88, name: [26, 17], role: "20px", bio: "14px", credit: "13px" },
   dim: "rgba(17,17,17,.55)",
 };
@@ -56,23 +57,26 @@ const tagShape = (cut, inset = 0) => {
 };
 
 // Where everything goes, for an edition's team on one layout: each team's tags in a run (a "segment"), the runs packed
-// onto garlands left to right (a team's first run joins an earlier garland if it fits; a long team goes on over more).
+// onto as few garlands as they fit, the longest first (a team too long for one goes on to the next); then back in the
+// teams' own order, down the garlands and along each.
 const layoutOf = (L, { members, teams }) => {
   const T = L.tag, room = L.x1 - L.x0, per = Math.max(1, Math.floor((room + T.gap) / (T.w + T.gap)));
   const segW = (n) => n * T.w + (n - 1) * T.gap;
-  const rows = []; // [{ segs: [{ team, idx: [member index], first }], used }]
-  for (const team of Object.keys(teams)) {
+  const segs = Object.keys(teams).flatMap((team, order) => {
     const idx = members.map((m, i) => i).filter((i) => teamsOf(members[i])[0] === team);
-    for (let k = 0; k < idx.length; k += per) {
-      const seg = { team, idx: idx.slice(k, k + per), first: k === 0 }, w = segW(seg.idx.length);
-      const fit = k === 0 && idx.length <= per && rows.find((r) => r.used + L.groupGap + w <= room);
-      if (fit) { fit.segs.push(seg); fit.used += L.groupGap + w; } else rows.push({ segs: [seg], used: w });
-    }
+    return Array.from({ length: Math.ceil(idx.length / per) }, (_, k) => ({ team, order, idx: idx.slice(k * per, (k + 1) * per), first: k === 0 }));
+  });
+  const rows = []; // [{ segs: [{ team, order, idx: [member index], first }], used }]
+  for (const seg of [...segs].sort((a, b) => b.idx.length - a.idx.length)) {
+    const w = segW(seg.idx.length), fit = rows.find((r) => r.used + L.groupGap + w <= room);
+    if (fit) { fit.segs.push(seg); fit.used += L.groupGap + w; } else rows.push({ segs: [seg], used: w });
   }
+  rows.forEach((r) => r.segs.sort((a, b) => a.order - b.order));
+  rows.sort((a, b) => a.segs[0].order - b.segs[0].order);
   const [e0, e1] = L.ends, yAt = (row, x) => { const t = (x - e0) / (e1 - e0); return L.rowTop + row * L.rowH + 4 * L.sag * t * (1 - t); };
   const tags = [], labels = [];
   rows.forEach((r, row) => {
-    let x = L.x0 + (room - r.used) / 2; // each garland's tags sit in its middle
+    let x = L.x0 + (L.left ? 0 : (room - r.used) / 2); // each garland's tags sit in its middle (phone: from its start)
     for (const s of r.segs) {
       if (s.first) labels.push({ team: s.team, x, y: yAt(row, x) - L.labelUp, count: members.filter((m) => teamsOf(m)[0] === s.team).length });
       s.idx.forEach((i, k) => {
@@ -86,13 +90,17 @@ const layoutOf = (L, { members, teams }) => {
   const garlands = rows.map((r, row) => { const y = L.rowTop + row * L.rowH; return `M${e0} ${y} Q${(e0 + e1) / 2} ${y + 2 * L.sag} ${e1} ${y}`; });
   return { ...L, tags: tags.sort((a, b) => a.i - b.i), labels, garlands, height };
 };
-const LAYOUTS = new WeakMap();
-const layoutFor = (edition) => {
-  if (!LAYOUTS.has(edition.members)) LAYOUTS.set(edition.members, { phone: layoutOf(PHONE, edition), web: layoutOf(WEB, edition) });
-  return LAYOUTS.get(edition.members);
+// room: the screen's height under the nav. A tall phone gets bigger tags on longer garlands.
+const layoutFor = (edition, web, room) => {
+  if (web) return layoutOf(WEB, edition);
+  const L = PHONE, T = L.tag, k = Math.max(1, Math.min(1.28, (room - L.rowTop) / 412)), px = (n) => Math.round(n * k);
+  return layoutOf({
+    ...L, rowH: px(L.rowH), view: px(L.view), x1: px(L.x1), ends: [L.ends[0], px(L.ends[1])], groupGap: px(L.groupGap),
+    tag: { ...T, w: px(T.w), h: px(T.h), cut: px(T.cut), photo: px(T.photo), gap: px(T.gap), name: [T.name[0] * k, T.name[1] * k] },
+    note: { ...L.note, left: `${px(1180)}px`, top: `${L.rowTop + px(156)}px` }, snowman: { ...L.snowman, left: `${px(1176)}px` },
+  }, edition);
 };
-// the section's height ('phone' / 'web'): the home pages grow with it (shared/TeamSection.jsx teamHeight)
-export const teamHeight = (edition, layout) => layoutFor(edition)[layout].height;
+export const teamHeight = (edition, web, room) => layoutFor(edition, web, room).height;
 
 // shrinks a one-line-per-word heading (px, from `max` down to `min`) until no word runs past its box: long names
 // ("Priyadarshini") on a small tag. Measured on the device, again once the fonts have loaded: one jump to the
@@ -220,9 +228,9 @@ function Profile({ sel, at, L, color, edition, web, anim, leaving, hidden, cardR
   );
 }
 
-export default function Team({ web }) {
+export default function Team({ web, room }) {
   const edition = useEdition(), { members: MEMBERS, teams: TEAMS } = edition;
-  const L = layoutFor(edition)[web ? 'web' : 'phone'], T = L.tag, H = L.height;
+  const L = useMemo(() => layoutFor(edition, web, room), [edition, web, room]), T = L.tag, H = L.height;
   useEffect(() => preloadBadges(MEMBERS), [MEMBERS]);
   const self = useRef(null);
   usePauseOffscreen(self);
@@ -231,6 +239,7 @@ export default function Team({ web }) {
   const anim = !calm() && !LITE; // reduced motion and low-end phones: the plain drop-in instead of the grow
   const busy = useRef(false), openNow = useRef(null), grown = useRef(null), atNow = useRef(null);
   openNow.current = open; // refs, so Esc (useDialogA11y keeps the first close it was given) sees the current state
+  const line = useRef(null); // phone: the garlands' sideways scroller
   const card = useRef(null), face = useRef(null), dim = useRef(null);
   const spotOf = (i) => L.tags.find((t) => t.i === i);
   // the card's spot: always the middle of the screen (below the sticky header), measured before it's painted and kept
@@ -239,9 +248,9 @@ export default function Team({ web }) {
   atNow.current = cardAt;
   const centre = () => {
     if (openNow.current == null || !card.current || !self.current) return;
-    const zoom = pageZoom(), h = card.current.offsetHeight, pad = 16;
-    const y0 = -self.current.getBoundingClientRect().top / zoom; // how far the screen's top is into the section
-    const vTop = y0 + L.header + pad, vBot = y0 + innerHeight / zoom - pad;
+    const box = self.current.getBoundingClientRect(), zoom = box.width / L.width, h = card.current.offsetHeight, pad = 16; // zoom: the page's, and the section's own (WinterHome Screen)
+    const y0 = -box.top / zoom; // how far the screen's top is into the section
+    const vTop = y0 + (L.header * pageZoom()) / zoom + pad, vBot = y0 + innerHeight / zoom - pad;
     const top = Math.round(vBot - vTop >= h ? (vTop + vBot - h) / 2 : vTop);
     // the dim: just the screen (and a little more), never the whole page: a page-tall translucent layer is a huge
     // texture for a phone's GPU to redraw on every frame of the fade
@@ -260,7 +269,7 @@ export default function Team({ web }) {
   // the card's transform when it sits exactly on the tag (it grows out of it, and shrinks back into it)
   const onTag = (i) => {
     const s = spotOf(i), W = L.card.width, h = card.current.offsetHeight, c = atNow.current;
-    const dx = s.left + T.w / 2 - (c.left + W / 2), dy = s.hang + T.drop + T.h / 2 - (c.top + h / 2);
+    const dx = s.left - (line.current?.scrollLeft || 0) + T.w / 2 - (c.left + W / 2), dy = s.hang + T.drop + T.h / 2 - (c.top + h / 2);
     return `translate(${dx}px, ${dy}px) scale(${T.w / W}, ${T.h / h}) rotate(${s.tilt}deg)`;
   };
   // open: the page dims and the tag grows into the profile, in one motion
@@ -299,27 +308,31 @@ export default function Team({ web }) {
   return (
     <section ref={self} id="members" className={anim && open != null ? 'dteam-hold' : undefined} style={{ position: "absolute", left: "0", top: `${L.top}px`, width: `${L.width}px`, height: `${H}px` }}>
       <h2 className="winter-head" style={{ position: "absolute", margin: "0", left: "0", right: "0", textAlign: "center", fontFamily: FONT.serif, fontWeight: "400", lineHeight: "1", color: "var(--ink)", ...L.title }}>meet the <em>team</em></h2>
-      <div style={{ position: "absolute", textAlign: "center", fontFamily: FONT.mono, color: "var(--ink)", ...L.count }}>{`${count.toUpperCase()} OF US · ${web ? 'CLICK' : 'TAP'} A TAG`}</div>
+      <div style={{ position: "absolute", textAlign: "center", fontFamily: FONT.mono, color: "var(--ink)", ...L.count }}>{`${count.toUpperCase()} OF US · ${web ? 'CLICK A TAG' : 'SWIPE, TAP A TAG'}`}</div>
       <p style={{ position: "absolute", margin: "0", color: "var(--text)", ...L.blurb }}>one magazine, a meeting every Friday, {count} people who are all doing something else the rest of the week. writing writes the articles, design made this site's look and layout, tech built it, and the heads keep everyone on track.</p>
-      <div style={{ position: "absolute", fontFamily: FONT.hand, lineHeight: "1.1", color: "var(--hand)", transform: "rotate(-2deg)", ...L.note }}>nobody here is a professional. that is the point.</div>
-      <Snowman web={web} style={L.snowman} />
-      {/* the garlands, with a knot where each tag hangs */}
-      <svg aria-hidden="true" width={L.width} height={H} viewBox={`0 0 ${L.width} ${H}`} style={{ position: "absolute", left: "0", top: "0", pointerEvents: "none" }} fill="none">
-        {L.garlands.map((d) => <path key={d} d={d} strokeWidth={web ? 1.8 : 1.5} strokeLinecap="round" style={{ stroke: "var(--string)" }} />)}
-        {L.tags.map((t) => <circle key={t.i} cx={t.cx} cy={t.hang} r={web ? 3 : 2.5} style={{ fill: "var(--string)" }} />)}
-      </svg>
-      {/* each team's label where its tags start */}
-      {L.labels.map((l) => (
-        <div key={l.team} style={{ position: "absolute", left: `${l.x}px`, top: `${l.y}px`, display: "flex", alignItems: "center", gap: web ? "10px" : "8px", fontFamily: FONT.mono, fontWeight: "700", fontSize: L.label, letterSpacing: web ? "1.4px" : "1px", textTransform: "uppercase", color: "var(--ink)", whiteSpace: "nowrap" }}>
-          <span style={{ width: web ? "14px" : "12px", height: web ? "14px" : "12px", boxSizing: "border-box", borderRadius: "50%", border: "1.5px solid var(--ink)", background: TEAMS[l.team].color }} />
-          {TEAMS[l.team].label}<span style={{ color: "var(--grey)" }}>{l.count}</span>
+      <div ref={line} className="winter-swipe" {...(!web && { role: "region", tabIndex: 0, "aria-label": "The team, swipe sideways" })} style={{ position: "absolute", left: "0", top: "0", width: `${L.width}px`, height: "100%", ...(!web && { overflowX: "auto", overflowY: "hidden" }) }}>
+        <div style={{ position: "relative", width: `${L.view}px`, height: "100%" }}>
+          <div style={{ position: "absolute", fontFamily: FONT.hand, lineHeight: "1.1", color: "var(--hand)", transform: "rotate(-2deg)", ...L.note }}>nobody here is a professional. that is the point.</div>
+          <Snowman style={L.snowman} />
+          {/* the garlands, with a knot where each tag hangs */}
+          <svg aria-hidden="true" width={L.view} height={H} viewBox={`0 0 ${L.view} ${H}`} style={{ position: "absolute", left: "0", top: "0", pointerEvents: "none" }} fill="none">
+            {L.garlands.map((d) => <path key={d} d={d} strokeWidth={web ? 1.8 : 1.5} strokeLinecap="round" style={{ stroke: "var(--string)" }} />)}
+            {L.tags.map((t) => <circle key={t.i} cx={t.cx} cy={t.hang} r={web ? 3 : 2.5} style={{ fill: "var(--string)" }} />)}
+          </svg>
+          {/* each team's label where its tags start */}
+          {L.labels.map((l) => (
+            <div key={l.team} style={{ position: "absolute", left: `${l.x}px`, top: `${l.y}px`, display: "flex", alignItems: "center", gap: web ? "10px" : "8px", fontFamily: FONT.mono, fontWeight: "700", fontSize: L.label, letterSpacing: web ? "1.4px" : "1px", textTransform: "uppercase", color: "var(--ink)", whiteSpace: "nowrap" }}>
+              <span style={{ width: web ? "14px" : "12px", height: web ? "14px" : "12px", boxSizing: "border-box", borderRadius: "50%", border: "1.5px solid var(--ink)", background: TEAMS[l.team].color }} />
+              {TEAMS[l.team].label}<span style={{ color: "var(--grey)" }}>{l.count}</span>
+            </div>
+          ))}
+          {L.tags.map((t) => <Tag key={MEMBERS[t.i].name} m={MEMBERS[t.i]} t={t} T={T} web={web} color={colorOf(MEMBERS[t.i], TEAMS)} onOpen={() => openProfile(t.i)} gone={anim && open === t.i} />)}
         </div>
-      ))}
-      {L.tags.map((t) => <Tag key={MEMBERS[t.i].name} m={MEMBERS[t.i]} t={t} T={T} web={web} color={colorOf(MEMBERS[t.i], TEAMS)} onOpen={() => openProfile(t.i)} gone={anim && open === t.i} />)}
+      </div>
       {/* profile over the dimmed screen (the dim follows the screen, past the section if need be; the page clips it) */}
       {sel && (
         <>
-          <button ref={dim} className={anim ? undefined : leaving ? 'fade-out' : 'fade-in'} onClick={close} aria-label="Close profile" style={{ position: "absolute", left: "0", top: `${at.dimTop}px`, width: `${L.width}px`, height: `${at.dimH}px`, border: "0", padding: "0", background: L.dim, cursor: web ? "default" : undefined, zIndex: "4" }} />
+          <button ref={dim} className={anim ? undefined : leaving ? 'fade-out' : 'fade-in'} onClick={close} aria-label="Close profile" style={{ position: "absolute", left: "-20%", top: `${at.dimTop}px`, width: "140%", height: `${at.dimH}px`, border: "0", padding: "0", background: L.dim, cursor: web ? "default" : undefined, zIndex: "4" }} />
           <Profile sel={sel} at={at} L={L} color={color} edition={edition} web={web} anim={anim} leaving={leaving} hidden={anim && grown.current !== open} cardRef={card} faceRef={face} close={close} turnKey={open} />
         </>
       )}

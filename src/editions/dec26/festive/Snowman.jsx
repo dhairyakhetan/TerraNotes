@@ -1,5 +1,5 @@
-// December's snowman in "Meet the team" (dec26/Team.jsx places it: web at the top right,
-// phones beside the note): a snowman in a blue scarf and a navy hat with a holly sprig, waving a twig arm,
+// December's snowman in "Meet the team" (dec26/Team.jsx places it: web at the top right, phones at the end of the
+// first garland): a snowman in a blue scarf and a navy hat with a holly sprig, waving a twig arm,
 // with a small present at his feet. Flat shapes, ink outlines, the look's colours. Motion: the arm waves from the
 // shoulder (an SVG animation), left out with reduced motion or on a low-end device (lib/motion.js), where it stands still.
 // Decoration only: hidden from screen readers.
@@ -8,10 +8,10 @@ import { useEdition } from '../../../lib/edition.js';
 
 const ln = { stroke: "var(--ink)", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" };
 
-export default function Snowman({ web, style }) {
+export default function Snowman({ style }) {
   const still = calm() || LITE, a = useEdition().look.art;
   return (
-    <svg aria-hidden="true" viewBox="0 0 220 200" style={{ position: "absolute", height: "auto", overflow: "visible", ...style, width: web ? "250px" : "150px", marginTop: web ? "64px" : "0" }}>
+    <svg aria-hidden="true" viewBox="0 0 220 200" style={{ position: "absolute", height: "auto", overflow: "visible", ...style }}>
       <ellipse cx="100" cy="196" rx="92" ry="5" style={{ fill: "var(--ink)", opacity: ".12" }} />
       {/* the waving arm, from his right shoulder */}
       <g>

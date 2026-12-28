@@ -51,19 +51,46 @@ html[data-edition="dec26"] .web .dtag:active .dtag-body,:host([data-edition="dec
 /* "Meet the team" while a profile is open (Team.jsx): the tags under the dim stop swaying, so a phone only has the card
    to move. Pauses CSS animations only; the card's own grow / shrink (Web Animations) is unaffected. */
 .dteam-hold,.dteam-hold *{animation-play-state:paused !important}
-/* the shared pieces, December only. The phone's article cards hang straight and swing less, so none covers another's
-   text; the first card swings from the wire (372px down its string), not from above the screen */
-html[data-edition="dec26"] .winter-line .sway,:host([data-edition="dec26"]) .winter-line .sway{--a:.45deg !important}
-html[data-edition="dec26"] .winter-line>.hang:nth-last-child(-n+2)>.flutter,:host([data-edition="dec26"]) .winter-line>.hang:nth-last-child(-n+2)>.flutter{transform:none !important}
-html[data-edition="dec26"] .winter-line>.hang:last-child,:host([data-edition="dec26"]) .winter-line>.hang:last-child{transform-origin:50% 372px}
-/* the photo wall: ice-blue lights; on web the nudge's arrow points at the photos; on phones the third photo clears the edge */
+/* the shared pieces, December only, so each fits one screen (WinterHome.jsx Screen). A section's link stops at the top of
+   its screen (--lead: how far down it the section starts). */
+html[data-edition="dec26"] .winter :is(#articles,#photos,#members,#words),:host([data-edition="dec26"]) .winter :is(#articles,#photos,#members,#words){scroll-margin-top:var(--lead,0px)}
+html[data-edition="dec26"] .winter-swipe,:host([data-edition="dec26"]) .winter-swipe{scrollbar-width:none}
+/* the web article line: its controls right under the cards */
+html[data-edition="dec26"] .web .winter .art-scroller,:host([data-edition="dec26"]) .web .winter .art-scroller{height:494px !important}
+html[data-edition="dec26"] .web .winter [data-ruled=""],:host([data-edition="dec26"]) .web .winter [data-ruled=""]{top:972px !important}
+/* the web photo wall: one string of lights with all five photos on it, in a 600px panel */
+html[data-edition="dec26"] .web .winter #photos,:host([data-edition="dec26"]) .web .winter #photos{height:600px !important}
+html[data-edition="dec26"] .web .winter #photos>svg:first-child,:host([data-edition="dec26"]) .web .winter #photos>svg:first-child{translate:0 -160px}
+html[data-edition="dec26"] .web .winter #photos>svg g path:nth-child(2),:host([data-edition="dec26"]) .web .winter #photos>svg g path:nth-child(2),
+html[data-edition="dec26"] .web .winter #photos .bulb:nth-of-type(n+22),:host([data-edition="dec26"]) .web .winter #photos .bulb:nth-of-type(n+22),
+html[data-edition="dec26"] .web .winter #photos .spark:is(.sp3,.sp1.sp-late),:host([data-edition="dec26"]) .web .winter #photos .spark:is(.sp3,.sp1.sp-late),
+html[data-edition="dec26"] .web .winter #photos>div:last-child svg,:host([data-edition="dec26"]) .web .winter #photos>div:last-child svg{display:none}
+html[data-edition="dec26"] .web .winter #photos figure,:host([data-edition="dec26"]) .web .winter #photos figure{scale:1.16}
+html[data-edition="dec26"] .web .winter #photos figure:nth-of-type(1),:host([data-edition="dec26"]) .web .winter #photos figure:nth-of-type(1){translate:-90px -12px}
+html[data-edition="dec26"] .web .winter #photos figure:nth-of-type(2),:host([data-edition="dec26"]) .web .winter #photos figure:nth-of-type(2){translate:-10px 0}
+html[data-edition="dec26"] .web .winter #photos figure:nth-of-type(3),:host([data-edition="dec26"]) .web .winter #photos figure:nth-of-type(3){translate:70px -12px}
+html[data-edition="dec26"] .web .winter #photos figure:nth-of-type(4),:host([data-edition="dec26"]) .web .winter #photos figure:nth-of-type(4){translate:-20px -273px}
+html[data-edition="dec26"] .web .winter #photos figure:nth-of-type(5),:host([data-edition="dec26"]) .web .winter #photos figure:nth-of-type(5){translate:40px -289px}
+html[data-edition="dec26"] .web .winter #photos>div:last-child,:host([data-edition="dec26"]) .web .winter #photos>div:last-child{left:950px !important;top:52px !important;width:370px !important;text-align:right}
+/* the photo wall: ice-blue lights; on phones the third photo clears the edge */
 html[data-edition="dec26"] .bulb,:host([data-edition="dec26"]) .bulb{background:radial-gradient(circle closest-side,rgba(159,212,250,.6),rgba(159,212,250,0))}
-html[data-edition="dec26"] .web #photos>div:last-child svg,:host([data-edition="dec26"]) .web #photos>div:last-child svg{scale:-1 1}
 html[data-edition="dec26"] .page-home #photos figure:nth-of-type(3),:host([data-edition="dec26"]) .page-home #photos figure:nth-of-type(3){translate:-8px 0}
-/* on web the "Articles" links stop at the heading above the line, not under it */
-html[data-edition="dec26"] .web .winter #articles,:host([data-edition="dec26"]) .web .winter #articles{scroll-margin-top:168px}
 /* the words game sits under "mind workout", so its own line is a size down */
-html[data-edition="dec26"] .winter #words h2,:host([data-edition="dec26"]) .winter #words h2{font-size:28px !important}
+html[data-edition="dec26"] .winter #words h2,:host([data-edition="dec26"]) .winter #words h2{top:8px !important;font-size:25px !important;white-space:nowrap}
+html[data-edition="dec26"] .page-home #words [data-ruled="1"],:host([data-edition="dec26"]) .page-home #words [data-ruled="1"]{top:6px !important}
+html[data-edition="dec26"] .page-home #words>:not([data-ruled]),:host([data-edition="dec26"]) .page-home #words>:not([data-ruled]){margin-top:-80px !important}
+/* a tall phone (--more: its extra height, WinterHome.jsx): the sections spread out over it */
+html[data-edition="dec26"] .page-home #words>:is(.w-in,.w-hint,.w-reveal),:host([data-edition="dec26"]) .page-home #words>:is(.w-in,.w-hint,.w-reveal){margin-top:calc(var(--more) * .18 - 80px) !important}
+html[data-edition="dec26"] .page-home #photos,:host([data-edition="dec26"]) .page-home #photos{height:calc(600px + var(--more)) !important}
+html[data-edition="dec26"] .page-home #photos>svg:first-child,:host([data-edition="dec26"]) .page-home #photos>svg:first-child{translate:0 var(--more)}
+html[data-edition="dec26"] .page-home #photos>svg g path:nth-child(2),:host([data-edition="dec26"]) .page-home #photos>svg g path:nth-child(2),
+html[data-edition="dec26"] .page-home #photos .bulb:nth-of-type(n+9),:host([data-edition="dec26"]) .page-home #photos .bulb:nth-of-type(n+9),
+html[data-edition="dec26"] .page-home #photos .spark:is(.sp3,.sp1.sp-late),:host([data-edition="dec26"]) .page-home #photos .spark:is(.sp3,.sp1.sp-late),
+html[data-edition="dec26"] .page-home #photos figure:nth-of-type(n+4),:host([data-edition="dec26"]) .page-home #photos figure:nth-of-type(n+4){translate:0 calc(var(--more) * .6)}
 html[data-edition="dec26"] .web .winter #words h2,:host([data-edition="dec26"]) .web .winter #words h2{top:44px !important;font-size:46px !important}
 /* phone articles: as tall as the piece (the shared page keeps a 2606px minimum: a long blank after short ones) */
 html[data-edition="dec26"] .page-article .rise-in,:host([data-edition="dec26"]) .page-article .rise-in{min-height:0 !important}
+/* the word stays inside its cloud, however long */
+html[data-edition="dec26"] .winter #words .word-pop:nth-child(2),:host([data-edition="dec26"]) .winter #words .word-pop:nth-child(2){zoom:.86}
+/* the phone cards' covers keep their foot, where their title is lettered */
+html[data-edition="dec26"] .page-home .art-scroller .card img,:host([data-edition="dec26"]) .page-home .art-scroller .card img{object-position:50% 100% !important}

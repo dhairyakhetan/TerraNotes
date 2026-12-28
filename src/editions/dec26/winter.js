@@ -19,10 +19,10 @@ export const COVER = {
 
 // "Just some winter essentials": each cut-out and where it sits, [left, top, width] in px of the section, per layout
 export const ESSENTIALS = [
-  { file: 'scarf', alt: 'a paisley scarf', web: [129, 48, 327], phone: [8, 226, 172], tilt: -1 },
-  { file: 'bangles', alt: 'a stack of bangles', web: [605, 100, 214], phone: [220, 244, 144], tilt: 2 },
-  { file: 'book', alt: 'A Little Life by Hanya Yanagihara', web: [930, 84, 372], phone: [192, 424, 186], tilt: 1 },
-  { file: 'coffee', alt: 'a cup of black coffee', web: [188, 424, 278], phone: [16, 432, 160], tilt: -2 },
-  { file: 'boots', alt: 'a pair of sheepskin boots', web: [596, 552, 248], phone: [12, 632, 176], tilt: 1 },
-  { file: 'gloves', alt: 'a pair of leather gloves', web: [944, 434, 300], phone: [202, 612, 172], tilt: -1.5 },
+  { file: 'scarf', alt: 'a paisley scarf', web: [84, 26, 236], phone: [8, 176, 120], tilt: -1 },
+  { file: 'bangles', alt: 'a stack of bangles', web: [528, 316, 172], phone: [142, 188, 108], tilt: 2 },
+  { file: 'book', alt: 'A Little Life by Hanya Yanagihara', web: [944, 28, 290], phone: [256, 182, 128], tilt: 1 },
+  { file: 'coffee', alt: 'a cup of black coffee', web: [294, 254, 226], phone: [8, 314, 116], tilt: -2 },
+  { file: 'boots', alt: 'a pair of sheepskin boots', web: [716, 344, 204], phone: [134, 330, 120], tilt: 1 },
+  { file: 'gloves', alt: 'a pair of leather gloves', web: [1120, 256, 250], phone: [264, 312, 118], tilt: -1.5 },
 ];

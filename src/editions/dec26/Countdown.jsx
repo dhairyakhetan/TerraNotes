@@ -33,7 +33,7 @@ export default function CountdownTag({ web, string = 44, style }) {
           <div style={{ fontFamily: FONT.hand, fontSize: web ? "38px" : "24px", lineHeight: "1", color: "var(--hand)", padding: "8px 0" }}>Happy 2027!</div>
         ) : (
           <>
-            <div style={{ fontFamily: FONT.mono, fontWeight: "700", fontSize: web ? "11px" : "8px", letterSpacing: web ? "1.6px" : "1px", textTransform: "uppercase", marginTop: web ? "4px" : "2px" }}>{web ? "Countdown to 2027" : "2027 in"}</div>
+            <div style={{ fontFamily: FONT.mono, fontWeight: "700", fontSize: web ? "11px" : "8px", letterSpacing: web ? "1.6px" : "1px", textTransform: "uppercase", marginTop: web ? "4px" : "7px" }}>{web ? "Countdown to 2027" : "2027 in"}</div>
             <div style={{ display: "grid", gridTemplateColumns: web ? "repeat(4, 1fr)" : "1fr 1fr", gap: web ? "2px" : "4px 2px", marginTop: web ? "10px" : "6px" }}>
               {parts.map(([n, u], i) => (
                 <div key={u} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2px" }}>

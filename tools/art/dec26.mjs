@@ -101,12 +101,12 @@ ${water(r, { y: 500, w: PW, h: PH, fill: C.deep, ripple: '#F2B65555', n: 70 })}`
 // the home page's hero (WinterHome.jsx): Calcutta at night, the Howrah bridge over the river, in icy light. Only what holds
 // still: the twinkling stars and the flowing water are drawn over it by River.jsx
 function hero() {
-  const r = rng(61), w = 1600, h = 1000;
-  return svg(w, h, `${rect(0, 0, w, h, 'url(#s)')}${stars(r, 70, w, 300, C.ivory)}
-${skyline(r, { x1: w, y: 800, hMin: 100, hMax: 330, fill: '#16305F', lit: C.amber, litChance: 0.14 })}
-${howrah(130, 1470, 850, { ink: '#7FA7E6', lw: 7 })}
-${skyline(r, { x1: w, y: 850, hMin: 30, hMax: 120, fill: C.deep, lit: C.frost, litChance: 0.16 })}
-${water(r, { y: 848, w, h, fill: '#0D2149', ripple: '#9FD4FA66', n: 0 })}`, { defs: sky() });
+  const r = rng(61), w = 1600, h = 800;
+  return svg(w, h, `${rect(0, 0, w, h, 'url(#s)')}${stars(r, 60, w, 300, C.ivory)}
+${skyline(r, { x1: w, y: 640, hMin: 80, hMax: 240, fill: '#16305F', lit: C.amber, litChance: 0.14 })}
+<g transform="translate(0 168.5) scale(1 .75)">${howrah(130, 1470, 674, { ink: '#7FA7E6', lw: 7 })}</g>
+${skyline(r, { x1: w, y: 674, hMin: 24, hMax: 96, fill: C.deep, lit: C.frost, litChance: 0.16 })}
+${water(r, { y: 672, w, h, fill: '#0D2149', ripple: '#9FD4FA66', n: 0 })}`, { defs: sky() });
 }
 
 // the magazine cover in the hero (WinterHome.jsx): the last tram coming up a foggy street, the Victoria Memorial and a
@@ -130,7 +130,7 @@ ${lamp(172)}${lamp(508)}${tram}`, { defs: sky() });
 }
 
 export default [
-  { out: `public${D}/winter/skyline.webp`, w: 1600, h: 1000, svg: hero() },
+  { out: `public${D}/winter/skyline.webp`, w: 1600, h: 800, svg: hero() },
   { out: `public${D}/winter/cover-art.webp`, w: 680, h: 720, svg: coverScene() },
   { out: `public${D}/articles/the-longest-night/cover.jpg`, w: W, h: H, svg: longest() },
   { out: `public${D}/articles/notes-from-a-rooftop/cover.jpg`, w: W, h: H, svg: rooftop() },
