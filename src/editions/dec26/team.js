@@ -1,14 +1,14 @@
 // December 2026's team (from the owner's member sheet, December), shown in "Meet the team" on
 // its home page (dec26/Team.jsx). Fields: see src/editions/oct26/team.js, plus title: (optional) shown in place of their role in
-// the profile only (their tag keeps the role). Team colours: the Christmas look's.
+// the profile only (their tag keeps the role). Team colours: the winter look's blues and silver.
 
 // label: the legend and profile tag. made: what the team made; credit: the same as a sentence, shown on its members' profiles (writers also get "their articles").
 export const TEAMS = {
-  heads: { label: 'Heads', color: '#F4B731', made: 'keep everyone on track', credit: 'Keeps everyone on track' },
-  design: { label: 'Design team', color: '#3C7BD9', made: 'made the layout and style of this website, along with its other design elements', credit: 'Made the layout and style of this website, along with its other design elements' },
-  writing: { label: 'Writing team', color: '#E0263C', made: 'wrote the articles on this website', credit: 'Wrote the articles on this website' },
-  insta: { label: 'Insta team', color: '#1F9254', made: 'run TerraNotes on Instagram', credit: 'Runs TerraNotes on Instagram' },
-  tech: { label: 'Tech team', color: '#8A5CD6', made: 'made this website', credit: 'Made this website' },
+  heads: { label: 'Heads', color: '#AEBBD0', made: 'keep everyone on track', credit: 'Keeps everyone on track' },
+  design: { label: 'Design team', color: '#4A90E2', made: 'made the layout and style of this website, along with its other design elements', credit: 'Made the layout and style of this website, along with its other design elements' },
+  writing: { label: 'Writing team', color: '#1B3F8B', made: 'wrote the articles on this website', credit: 'Wrote the articles on this website' },
+  insta: { label: 'Insta team', color: '#5CC4E0', made: 'run TerraNotes on Instagram', credit: 'Runs TerraNotes on Instagram' },
+  tech: { label: 'Tech team', color: '#6272D9', made: 'made this website', credit: 'Made this website' },
 };
 
 // Mixed on purpose: the order sets where each face sits, so teams end up spread around the section.

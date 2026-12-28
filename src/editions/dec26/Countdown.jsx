@@ -1,4 +1,4 @@
-// December's countdown to the new year, on the home page (Decor.jsx): a paper tag hung from a gold thread, like a gift
+// December's countdown to the new year, on the home page (WinterHome.jsx's hero): a paper tag hung from a silver thread, like a gift
 // tag, counting the days, hours, minutes and seconds to 1 January 2027, 00:00 India time (the time every launch on this
 // site uses), ticking once a second. Once it's past, the tag says "Happy 2027!". Web: the four numbers in a row; phone: a
 // narrow tag with them two by two.

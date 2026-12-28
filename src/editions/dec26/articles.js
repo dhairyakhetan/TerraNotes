@@ -5,14 +5,14 @@
 // Covers (900 × 1200) are drawn by tools/art/dec26.mjs into public/editions/dec26/articles/<slug>/, with their WebP
 // copies (tools/make-card-covers.mjs).
 
-// night colours: lamplight, frost, rose, sage, lilac, ember
+// icy colours: blues and silvers
 export const TAGS = {
-  Essay: { color: '#E0263C', ink: '#FFFFFF' },
-  'Field notes': { color: '#1F9254', ink: '#FFFFFF' },
-  Reportage: { color: '#3C7BD9', ink: '#FFFFFF' },
-  Poetry: { color: '#F4B731', ink: '#173A2C' },
-  Prose: { color: '#F27BA0', ink: '#173A2C' },
-  Dispatch: { color: '#8A5CD6', ink: '#FFFFFF' },
+  Essay: { color: '#1B3F8B', ink: '#FFFFFF' },
+  'Field notes': { color: '#1F7596', ink: '#FFFFFF' },
+  Reportage: { color: '#2F6BD0', ink: '#FFFFFF' },
+  Poetry: { color: '#BFE0F7', ink: '#0F2142' },
+  Prose: { color: '#C3CEDD', ink: '#0F2142' },
+  Dispatch: { color: '#4F5FC4', ink: '#FFFFFF' },
 };
 
 const D = 'Dec 2026';

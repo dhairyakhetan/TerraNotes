@@ -1,9 +1,9 @@
 // December 2026's pictures (tools/make-art.mjs), PLACEHOLDERS until the team's own artwork and readers' photos arrive:
 // the six covers in one night-poster style (the night sky, a thin ivory frame, a mono kicker, a Cormorant title with its
-// last line in lamplight amber) and six night scenes for the photo wall. Flat vector shapes, same seed every run.
+// last line in ice blue) and six night scenes for the photo wall. Flat vector shapes, same seed every run.
 import { circle, glow, grad, howrah, lights, path, rect, rng, skyline, stars, svg, tram, water } from './kit.mjs';
 
-const C = { sky: '#0B1020', sky2: '#141A2E', deep: '#070A15', ivory: '#EEE8DC', moon: '#F4EEDF', amber: '#F2B655', frost: '#DCE6F4', blue: '#7FA7E6', rose: '#E89AB8', red: '#E0675B', sage: '#7CC4A0', lilac: '#A895E8', mute: '#8D96B0' };
+const C = { sky: '#0B1020', sky2: '#141A2E', deep: '#070A15', ivory: '#EEE8DC', moon: '#F4EEDF', amber: '#9FD4FA', frost: '#DCE6F4', blue: '#7FA7E6', rose: '#B9C6F0', red: '#2F6BD0', sage: '#8FD3E8', lilac: '#A9B8F0', mute: '#8D96B0' };
 const serif = "'Cormorant Garamond', Georgia, serif", mono = "'JetBrains Mono', monospace";
 const D = '/editions/dec26';
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -13,7 +13,7 @@ const sky = (w, h, id = 's') => grad(id, [[0, C.deep], [0.7, C.sky], [1, C.sky2]
 // a crescent: the moon, with a disc of sky laid over one side
 const moon = (x, y, r, bg = C.sky) => `${glow(x, y, r * 3.2, C.moon, 0.12, `m${x}`)}${circle(x, y, r, C.moon)}${circle(x + r * 0.42, y - r * 0.18, r * 0.9, bg)}`;
 
-// the cover's words: kicker up top, the title at the bottom, the last line in amber, inside a thin frame
+// the cover's words: kicker up top, the title at the bottom, the last line in ice blue, inside a thin frame
 function words(w, h, kicker, lines, size = 108) {
   const last = h - 120;
   return `<rect x="40" y="40" width="${w - 80}" height="${h - 80}" fill="none" stroke="${C.ivory}" stroke-opacity=".5" stroke-width="2"/>
@@ -41,7 +41,7 @@ function kept() {
   const ticket = `<g transform="rotate(-8 230 560)">${rect(150, 520, 170, 84, C.amber)}${rect(160, 536, 100, 6, C.sky, 'opacity=".5"')}${rect(160, 552, 70, 6, C.sky, 'opacity=".5"')}</g>`;
   const key = `${circle(440, 560, 30, 'none', `stroke="${C.ivory}" stroke-width="10"`)}${rect(468, 554, 110, 12, C.ivory)}${rect(550, 566, 10, 22, C.ivory)}${rect(572, 566, 10, 16, C.ivory)}`;
   const shell = path('M650 600 Q690 500 740 600 Z', C.rose) + circle(696, 578, 7, C.sky);
-  const flower = [0, 72, 144, 216, 288].map((a) => circle(310 + 22 * Math.cos(a * Math.PI / 180), 440 + 22 * Math.sin(a * Math.PI / 180), 15, C.ivory)).join('') + circle(310, 440, 10, '#E8873A');
+  const flower = [0, 72, 144, 216, 288].map((a) => circle(310 + 22 * Math.cos(a * Math.PI / 180), 440 + 22 * Math.sin(a * Math.PI / 180), 15, C.ivory)).join('') + circle(310, 440, 10, C.blue);
   return svg(W, H, `${rect(0, 0, W, H, C.sky)}${glow(450, 520, 460, C.amber, 0.16, 'l')}${table}${ticket}${key}${shell}${flower}
 ${words(W, H, 'Reportage · December 2026', ['What the', 'Year Kept'])}`);
 }
@@ -97,7 +97,18 @@ function riverNight() {
   return svg(PW, PH, `${rect(0, 0, PW, PH, 'url(#s)')}${stars(r, 140, PW, 420, C.ivory)}${moon(260, 180, 60)}${rect(0, 470, PW, 30, '#121828')}${far}
 ${water(r, { y: 500, w: PW, h: PH, fill: C.deep, ripple: '#F2B65555', n: 70 })}`, { defs: sky() });
 }
+// the home page's hero (WinterHome.jsx): Calcutta at night, the Howrah bridge over the river, in icy light
+function hero() {
+  const r = rng(61), w = 1600, h = 1000;
+  return svg(w, h, `${rect(0, 0, w, h, 'url(#s)')}${stars(r, 260, w, 520, C.ivory)}
+${skyline(r, { x1: w, y: 800, hMin: 100, hMax: 330, fill: '#101A33', lit: C.amber, litChance: 0.14 })}
+${howrah(130, 1470, 850, { ink: '#7FA7E6', lw: 7 })}
+${skyline(r, { x1: w, y: 850, hMin: 30, hMax: 120, fill: C.deep, lit: C.frost, litChance: 0.16 })}
+${water(r, { y: 848, w, h, fill: '#0A1226', ripple: '#9FD4FA66', n: 110 })}`, { defs: sky() });
+}
+
 export default [
+  { out: `public${D}/winter/skyline.webp`, w: 1600, h: 1000, svg: hero() },
   { out: `public${D}/articles/the-longest-night/cover.jpg`, w: W, h: H, svg: longest() },
   { out: `public${D}/articles/notes-from-a-rooftop/cover.jpg`, w: W, h: H, svg: rooftop() },
   { out: `public${D}/articles/what-the-year-kept/cover.jpg`, w: W, h: H, svg: kept() },

@@ -16,7 +16,7 @@ import { WebFallArticle as Nov26WebArticle, PhoneFallArticle as Nov26PhoneArticl
 import { GamesLeaves as Nov26GamesLeaves } from './nov26/Leaves.jsx';
 import Nov26Decor from './nov26/Decor.jsx';
 import dec26Css from './dec26/look.css?inline';
-import Dec26Decor from './dec26/Decor.jsx';
+import Dec26Home from './dec26/WinterHome.jsx';
 import { Bauble as Dec26Bauble } from './dec26/festive/Ornaments.jsx';
 import Dec26Frost from './dec26/festive/Frost.jsx';
 import { Steam as Dec26Steam, WORD_MARKS as Dec26Marks } from './dec26/festive/Cocoa.jsx';
@@ -33,13 +33,14 @@ import Dec26Snowfall from './dec26/festive/Snowfall.jsx';
 // keys: edition id → { home: { web, phone }, article: { web, phone } }
 // November: its fall home page draws both layouts itself (nov26/FallHome.jsx); its article pages are the shared ones with
 // falling leaves (nov26/Article.jsx)
-export const OWN_PAGES = { nov26: { home: { web: Nov26Home, phone: Nov26Home }, article: { web: Nov26WebArticle, phone: Nov26PhoneArticle } } };
+// December: its winter home page draws both layouts itself (dec26/WinterHome.jsx); its article pages are the shared ones
+export const OWN_PAGES = { nov26: { home: { web: Nov26Home, phone: Nov26Home }, article: { web: Nov26WebArticle, phone: Nov26PhoneArticle } }, dec26: { home: { web: Dec26Home, phone: Dec26Home } } };
 
 // An edition's own decorations, beyond its look.js colours and fonts:
 // - EDITION_CSS: its look.css (scoped to [data-edition="<id>"]), put on the page while one of its pages shows (App.jsx)
 // - DECOR: a component drawn on its home pages' artboard ({ web }: which layout), for doodles and the like
 export const EDITION_CSS = { sep26: sep26Css, oct26: oct26Css, nov26: nov26Css + nov26FallCss, dec26: dec26Css };
-export const DECOR = { sep26: Sep26Decor, oct26: Oct26Decor, nov26: Nov26Decor, dec26: Dec26Decor };
+export const DECOR = { sep26: Sep26Decor, oct26: Oct26Decor, nov26: Nov26Decor };
 // - TEAM_NOTE: a component drawn in its "Meet the team" section, web under the legend, phone beside it ({ style, size,
 //   web }: where and how big, from shared/TeamSection.jsx), e.g. September's diary, October's dhak players
 export const TEAM_NOTE = { sep26: Sep26Diary, oct26: Oct26Dhakis };

@@ -1,40 +1,23 @@
-/* December 2026's look, "Christmas & New Year" (src/editions/dec26/look.js): a candy-cane border down both sides of the
-   page (red and white stripes with a gold edge) over warm cream paper with a faint pattern of red and green dots, like
-   wrapping paper. Only this edition's pages get it (html / the shadow host carry data-edition="dec26": lib/edition.js);
-   loaded through src/editions/pages.js EDITION_CSS, on the pages with class="page-sheet". The pages set their
-   background inline, so these use !important. The stripe colours are written out (a gradient stop can't take the look's
-   variables without other editions changing). */
+/* December 2026's look, "a Calcutta winter" (src/editions/dec26/look.js): on the article pages, a silver and ice-blue
+   edge down both sides of the frost-white page over a faint fall of snow dots. Only this edition's pages get it (html /
+   the shadow host carry data-edition="dec26": lib/edition.js); loaded through src/editions/pages.js EDITION_CSS, on the
+   pages with class="page-sheet". The pages set their background inline, so these use !important. The stripe colours are
+   written out (a gradient stop can't take the look's variables without other editions changing). The home page
+   (WinterHome.jsx, class "winter") paints its own sections. */
 html[data-edition="dec26"] .page-sheet,:host([data-edition="dec26"]) .page-sheet{
-  --b:8px;
+  --b:6px;
   background-image:
-    linear-gradient(to right,transparent var(--b),#F4B731 var(--b) calc(var(--b) + 2px),transparent calc(var(--b) + 2px) calc(100% - var(--b) - 2px),#F4B731 calc(100% - var(--b) - 2px) calc(100% - var(--b)),transparent calc(100% - var(--b))),
-    repeating-linear-gradient(135deg,#E0263C 0 7px,#FFFFFF 7px 14px),
-    repeating-linear-gradient(135deg,#E0263C 0 7px,#FFFFFF 7px 14px),
-    radial-gradient(circle,rgba(224,38,60,.12) 0 2px,transparent 2.5px),
-    radial-gradient(circle,rgba(31,146,84,.14) 0 2px,transparent 2.5px) !important;
-  background-size:auto,var(--b) 100%,var(--b) 100%,30px 30px,30px 30px !important;
-  background-position:0 0,left top,right top,0 0,15px 15px !important;
-  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat !important;
+    linear-gradient(to right,#8796AE 0 var(--b),#BFE0F7 var(--b) calc(var(--b) + 3px),transparent calc(var(--b) + 3px) calc(100% - var(--b) - 3px),#BFE0F7 calc(100% - var(--b) - 3px) calc(100% - var(--b)),#8796AE calc(100% - var(--b))),
+    radial-gradient(circle,rgba(74,144,226,.14) 0 2px,transparent 2.5px),
+    radial-gradient(circle,rgba(135,150,174,.18) 0 2px,transparent 2.5px) !important;
+  background-size:auto,30px 30px,30px 30px !important;
+  background-position:0 0,0 0,15px 15px !important;
+  background-repeat:no-repeat,repeat,repeat !important;
 }
-html[data-edition="dec26"] .web .page-sheet,:host([data-edition="dec26"]) .web .page-sheet{
-  --b:24px;
-  background-image:
-    linear-gradient(to right,transparent var(--b),#F4B731 var(--b) calc(var(--b) + 4px),transparent calc(var(--b) + 4px) calc(100% - var(--b) - 4px),#F4B731 calc(100% - var(--b) - 4px) calc(100% - var(--b)),transparent calc(100% - var(--b))),
-    repeating-linear-gradient(135deg,#E0263C 0 12px,#FFFFFF 12px 24px),
-    repeating-linear-gradient(135deg,#E0263C 0 12px,#FFFFFF 12px 24px),
-    radial-gradient(circle,rgba(224,38,60,.11) 0 2.5px,transparent 3px),
-    radial-gradient(circle,rgba(31,146,84,.13) 0 2.5px,transparent 3px) !important;
-  background-size:auto,var(--b) 100%,var(--b) 100%,38px 38px,38px 38px !important;
-  background-position:0 0,left top,right top,0 0,19px 19px !important;
-}
-/* Fraunces Black's capitals are tall: headings get a little more leading (the shared components multiply their heading
-   leading by --head-lead; other editions leave it at 1) */
-html[data-edition="dec26"],:host([data-edition="dec26"]){--head-lead:1.04}
+html[data-edition="dec26"] .web .page-sheet,:host([data-edition="dec26"]) .web .page-sheet{--b:18px}
 
-/* the decorations move a little (Decor.jsx and festive/, class .dz: stopped by reduced motion, LITE and page changes in
+/* the decorations move a little (WinterHome.jsx, Countdown.jsx and festive/, class .dz: stopped by reduced motion, LITE and page changes in
    styles/loops.css, paused off screen). translate / rotate / scale / opacity only, so their tilt stays. */
-.dec-blink{animation:dec-blink 2.4s ease-in-out infinite}
-@keyframes dec-blink{0%,100%{opacity:1}50%{opacity:.35}}
 .dec-sway{transform-origin:50% 0;animation:dec-sway 4.4s ease-in-out infinite alternate}
 @keyframes dec-sway{from{rotate:-4deg}to{rotate:4deg}}
 .dec-tag{transform-origin:50% 0;animation:dec-tag 4.2s ease-in-out infinite alternate}
@@ -47,6 +30,14 @@ html[data-edition="dec26"],:host([data-edition="dec26"]){--head-lead:1.04}
 @keyframes dec-steam{0%{translate:0 4px;opacity:0}30%{opacity:.9}100%{translate:3px -10px;opacity:0}}
 .dec-fall{animation:dec-fall linear infinite}
 @keyframes dec-fall{from{translate:0 -10vh}to{translate:24px 110vh}}
+/* the home page (WinterHome.jsx): the essentials drift up and down; on web they, the banners and the recipe cards lift
+   under the pointer; Buddy's note is light over the night hero */
+.winter-float{animation:winter-float 6s ease-in-out infinite alternate}
+@keyframes winter-float{from{translate:0 -4px}to{translate:0 6px}}
+html[data-edition="dec26"] .winter-item,:host([data-edition="dec26"]) .winter-item{transition:scale 180ms cubic-bezier(0.22,1,0.36,1)}
+html[data-edition="dec26"] .web .winter-item:hover,:host([data-edition="dec26"]) .web .winter-item:hover{scale:1.04}
+html[data-edition="dec26"] .web .winter-link:hover,:host([data-edition="dec26"]) .web .winter-link:hover{text-decoration:underline !important;text-underline-offset:6px}
+html[data-edition="dec26"] .winter .buddy-note,:host([data-edition="dec26"]) .winter .buddy-note{color:#BFE0F7 !important}
 /* "Meet the team" (Team.jsx): a gift tag lifts off its shadow on hover (web) and drops into it while pressed */
 html[data-edition="dec26"] .dtag-body,:host([data-edition="dec26"]) .dtag-body{transition:translate 160ms cubic-bezier(0.22,1,0.36,1)}
 html[data-edition="dec26"] .web .dtag:hover .dtag-body,:host([data-edition="dec26"]) .web .dtag:hover .dtag-body{translate:-2px -2px}
