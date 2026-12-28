@@ -1,13 +1,15 @@
-import { stripBase } from './base.js';
+import { isTnPath, stripBase } from './base.js';
 import { gamesOf, isDemoPath } from './routes.js';
 
-// When the opening notebook animation (shared/IntroNotebook.jsx) plays: on a first visit, again 2½ hours after it was
-// last seen, on a hard refresh (Ctrl/Cmd+Shift+R), and always with ?intro in the address (the ?intro is then dropped).
-// Automated browsers (tests, crawlers) never get it.
+// When the opening notebook animation (shared/IntroNotebook.jsx) plays: once per session (this tab, until it's closed),
+// however often the page is reloaded, and always with ?intro in the address (the ?intro is then dropped). A page of the
+// magazine opened in a new tab from another one belongs to the same visit, so it doesn't play there. Automated browsers (tests,
+// crawlers) never get it.
 const KEY = 'aq-intro';
-export const INTRO_TTL = 2.5 * 60 * 60 * 1000; 
+const fromHere = () => { const from = document.referrer && new URL(document.referrer); return !!from && from.origin === location.origin && isTnPath(from.pathname); };
 
-// A hard refresh re-downloads everything: this script arrived over the network in full rather than from the cache.
+// A hard refresh (for lib/photoPick.js) re-downloads everything: this script arrived over the network in full rather than
+// from the cache. A reload after the site was updated looks the same.
 export function hardRefresh() {
   const nav = performance.getEntriesByType?.('navigation')[0];
   if (!nav || nav.type !== 'reload') return false;
@@ -36,7 +38,7 @@ function decide() {
       return true;
     }
     if (navigator.webdriver) return false;
-    return Date.now() - (Number(localStorage.getItem(KEY)) || 0) > INTRO_TTL || hardRefresh();
+    return !sessionStorage.getItem(KEY) && !fromHere();
   } catch {
     return false; // no storage (some private modes): don't replay it on every page
   }
@@ -44,5 +46,5 @@ function decide() {
 
 export function introSeen() {
   pending = false;
-  try { localStorage.setItem(KEY, String(Date.now())); } catch { /* private mode */ }
+  try { sessionStorage.setItem(KEY, '1'); } catch { /* private mode */ }
 }
