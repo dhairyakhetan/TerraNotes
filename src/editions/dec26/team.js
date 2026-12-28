@@ -1,6 +1,6 @@
 // December 2026's team (from the owner's member sheet, December), shown in "Meet the team" on
 // its home page (dec26/Team.jsx). Fields: see src/editions/oct26/team.js, plus title: (optional) shown in place of their role in
-// the profile only (their tag keeps the role). Team colours: the winter look's blues and silver.
+// the profile (the tags show no role, only the photo and name). Team colours: the winter look's blues and silver.
 
 // label: the legend and profile tag. made: what the team made; credit: the same as a sentence, shown on its members' profiles (writers also get "their articles").
 export const TEAMS = {
@@ -22,13 +22,13 @@ export const MEMBERS = [
   { name: 'Priyam Agarwal', role: 'Tech team', team: 'tech', photo: '/team/priyam.webp', bio: 'Hey, I’m Priyam! I’m into tech, maths, and quant finance, and I like messing around with new ideas and building random stuff. Mostly just curious and figuring things out as I go :)', instagram: 'priyamagarwal3', badge: { img: '/badges/barca-crest.webp', text: 'born culer' } },
   { name: 'Dhriti Agarwal', role: 'Writing team', team: 'writing', photo: '/team/dhriti.webp', bio: "I'm a student of class 11 flowing through life and accounts!!", instagram: 'wtf__dhriti' },
   { name: 'Khushi Shah', role: 'Tech team', team: 'tech', photo: '/team/khushi.webp', bio: "god's plan broo", instagram: 'khxshi_txt' },
-  { name: 'Divya Rathi', role: 'Head of Writing', team: 'writing', photo: '/team/divya.webp', bio: 'probably drinking coffee or already five cups in.', instagram: '' },
+  { name: 'Divya Rathi', role: 'Writing team', title: 'Head of Writing', team: 'writing', photo: '/team/divya.webp', bio: 'probably drinking coffee or already five cups in.', instagram: '' },
   { name: 'Diti Shah', role: 'Writing team', team: 'writing', photo: '/team/diti.webp', bio: 'Hii…this is Diti Shah', instagram: '_ditishah' },
   { name: 'Priyadarshini Hazra', role: 'Writing team', team: 'writing', photo: '/team/priyadarshini.webp', bio: 'Writing things I’d want to read myself.', instagram: 'pr1yadxrshini_' },
   { name: 'Rishavi Banerjee', role: 'Writing team', team: 'writing', photo: '/team/rishavi.webp', bio: 'Writer at heart, storyteller by nature, finding meaning in every word', instagram: 'the_awful_moon' },
   { name: 'Aman Pansari', role: 'Tech team', team: 'tech', photo: '/team/aman.webp', bio: "Hey i'm Aman 😎", instagram: 'aman_pnsri' },
   { name: 'Harshita Chandnani', role: 'Design team', team: 'design', photo: '/team/harshita.webp', bio: 'Love to experiment and experience new things', instagram: 'just.harshii' },
-  { name: 'Alisha Ahmed', role: 'Design team', team: 'design', photo: '/team/alisha.webp', bio: 'visuals made with love, caffeine & an unhealthy obsession with making things look cool. ★', instagram: 'al.cvre' },
+  { name: 'Alisha Ahmed', role: 'Design team', title: 'Head of Design', team: 'design', photo: '/team/alisha.webp', bio: 'visuals made with love, caffeine & an unhealthy obsession with making things look cool. ★', instagram: 'al.cvre' },
   { name: 'Diya Choudhury', role: 'Design team', team: 'design', photo: '/team/diya.webp', bio: 'hungry for life', instagram: 'di.iiyy' },
   { name: 'Ashmit Giri', role: 'Tech team', team: 'tech', photo: '/team/ashmit.webp', bio: 'Zoned out', instagram: 'ashhh.wxy' },
   { name: 'Dhwani Sethia', role: 'Insta team', team: 'insta', photo: '/team/dhwani.webp', bio: 'i basically edit to see smiles on peoples faces🫶🏻', instagram: 'dhwani.sethia' },

@@ -1,5 +1,5 @@
 // December 2026's "Meet the team" (id="members"; drawn by WinterHome.jsx, in place of shared/TeamSection.jsx),
-// both layouts: every team hangs on a silver garland, each member a gift tag on it (photo, name, role, a hard shadow in the
+// both layouts: every team hangs on a silver garland, each member a gift tag on it (photo, name, a hard shadow in the
 // team's colour). A team's label sits on the garland where its tags start, so the garlands are the legend. Small teams
 // share a garland; a team too long for one goes on to the next. The whole section is one screen: on phones the garlands
 // run on past the edge and swipe sideways. Tapping a tag grows it into their profile: the page
@@ -27,7 +27,7 @@ import Snowman from './festive/Snowman.jsx';
 // row*: the garlands (rowTop = the first one's ends, rowH = from one to the next, sag = how far each dips in the middle)
 const WEB = {
   width: 1440, view: 1440, top: 2570, header: 80,
-  tag: { w: 104, h: 164, cut: 15, drop: 20, photo: 58, name: [12.5, 9], role: "9.5px", roleSpacing: "0.5px", shadow: 5, gap: 14 },
+  tag: { w: 104, h: 164, cut: 15, drop: 20, photo: 76, name: [12.5, 9], shadow: 5, gap: 14 },
   x0: 60, x1: 1380, ends: [28, 1412], groupGap: 50, rowTop: 176, rowH: 228, sag: 14, labelUp: 28, label: "11px", bottom: 14,
   title: { top: "8px", fontSize: "72px", letterSpacing: "-0.8px" },
   count: { left: "0", right: "0", top: "84px", fontSize: "11px", letterSpacing: "1.8px" },
@@ -39,7 +39,7 @@ const WEB = {
 };
 const PHONE = {
   width: 390, view: 1310, top: 2470, header: 64, left: true,
-  tag: { w: 100, h: 158, cut: 14, drop: 18, photo: 62, name: [12, 9], role: "9.5px", roleSpacing: "0.5px", shadow: 5, gap: 14 },
+  tag: { w: 100, h: 158, cut: 14, drop: 18, photo: 76, name: [12, 9], shadow: 5, gap: 14 },
   x0: 20, x1: 1290, ends: [-10, 1320], groupGap: 44, rowTop: 200, rowH: 216, sag: 8, labelUp: 26, label: "10px", bottom: 8,
   title: { top: "8px", fontSize: "42px", letterSpacing: "-0.3px" },
   count: { left: "0", right: "0", top: "56px", fontSize: "10.5px", letterSpacing: "1.4px" },
@@ -157,7 +157,6 @@ function Tag({ m, t, T, color, web, onOpen, gone }) {
           <Eyelet top={eye - ring / 2} size={ring} />
           <span style={{ position: "relative", marginTop: web ? "8px" : "6px" }}><Face m={m} size={T.photo} lazy /></span>
           <span ref={name} style={{ position: "relative", alignSelf: "stretch", marginTop: web ? "10px" : "8px", overflow: "hidden", fontFamily: FONT.head, lineHeight: "1.05", textTransform: "uppercase", textAlign: "center", color: "var(--ink)", overflowWrap: "normal" }}>{m.name}</span>
-          <span style={{ position: "relative", marginTop: web ? "6px" : "4px", fontFamily: FONT.mono, fontSize: T.role, lineHeight: "1.3", letterSpacing: T.roleSpacing, textTransform: "uppercase", textAlign: "center", color: "var(--grey)" }}>{m.role}</span>
         </span>
       </button>
     </div>
@@ -169,7 +168,7 @@ function Profile({ sel, at, L, color, edition, web, anim, leaving, hidden, cardR
   const C = L.card, teams = edition.teams, mine = teamsOf(sel);
   const name = useFitWidth(sel.name, C.name[0], C.name[1]);
   const eye = Math.round(C.cut * 0.75), ring = web ? 14 : 12;
-  const role = sel.title || sel.role; // title: shown here only, the tag keeps their role ("Head of Tech" / "Tech team")
+  const role = sel.title || sel.role; // title: "Head of Tech", for a "Tech team" member
   // the team as its own chip, unless their role already says it ("Writing team")
   const chips = mine.filter((t) => teams[t].label.toLowerCase() !== role.toLowerCase());
   const btn = web ? 'btn' : 'press';
