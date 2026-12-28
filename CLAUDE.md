@@ -6,8 +6,12 @@ file starts with a comment saying what it does; read that before editing it.
 
 ## Integrating into AQ's website (for Claude in AQ's repo: start here)
 
-You are in AQ's site repo (the one with `frontend/`), asked to bring TerraNotes in. The `handoff` branch of this repo
-(`https://github.com/dhairyakhetan/TerraNotes`, public) is a cleaned, tested snapshot made for this. Integrating is
+**Adding an edition to AQ's live site? Read [`HANDOFF.md`](HANDOFF.md) and follow it.** It is the current handoff (December
+2026), it exports from `main`, and it wins over anything below. The rest of this section is background, and the full steps
+for a site that has no TerraNotes yet. The `handoff` branch is an old snapshot (31 Oct 2026, no November or December):
+wherever it is named below, use `main`.
+
+You are in AQ's site repo (the one with `frontend/`), asked to bring TerraNotes in. Integrating is
 running this repo's export into AQ's `frontend/`: it writes three folders there and nothing else. Never copy files by
 hand, and never edit those three folders in AQ's repo afterwards (the next export replaces them).
 
@@ -19,22 +23,13 @@ hand, and never edit those three folders in AQ's repo afterwards (the next expor
 
 ### Pending on AQ's site: do these (the owner removes each one once it's done there)
 
-This list grows until the owner says it's been added. Claude in AQ's repo: do every item, in order, then tell the owner
-which you did. Claude in this repo: add every change AQ's site needs here, and only delete an item when the owner says
+This list grows until the owner says it's been added. Claude in AQ's repo: do item 1, then tell the owner
+which of the others still look undone. Claude in this repo: add every change AQ's site needs here, and only delete an item when the owner says
 it's on AQ's site.
 
-1. **Update TerraNotes from the `handoff` branch** with the export ("Updating a site that already has it" below), after
-   31 Oct 2026, 5:45 pm India time (October's launch), so the build already has October in it (check:
-   `TZ=Asia/Kolkata date`). It keeps October at 5:45 pm (AQ had it hand-set in its copy; this repo has it now). It brings:
-   - the edition pills ("Latest edition →", "All editions") on an older edition's home page itself, clear of Buddy's
-     hidden call button (they covered it on web);
-   - link previews right for every address: `/terranotes` the latest edition's, `/terranotes/sep26` September's (also
-     while it's the latest: its address gets its own page), `/terranotes/editions` all of them; a scheduled edition's
-     nothing until it's live;
-   - the launch timer's default: an edition goes live at 8 pm India time on the last day of its month, nothing to set.
-   - an "Edition opened" event (`{ edition: 'oct26' }`), once per edition per page load (sent to Clarity: 4c).
-2. **Delete the `public/terranotes/` files the export says it left alone** (`og/home.jpg`, replaced by one preview per
-   edition).
+1. **Bring in December (`dec26`)**: all of [`HANDOFF.md`](HANDOFF.md). September, October and November are already on AQ's
+   site (the owner, 28 Dec 2026). The items below are older and not part of that job:
+   do one only when the owner asks, after looking whether it's already done.
 3. **Install the go-live rebuild, once:** copy `frontend/scripts/terranotes/terranotes-go-live.yml` (the export writes
    it) to `.github/workflows/terranotes-go-live.yml`, and ask the owner to create a Vercel deploy hook for AQ's project
    (Settings → Git → Deploy Hooks, branch `main`) and save it as the repository secret `VERCEL_DEPLOY_HOOK`. From then on
@@ -49,19 +44,9 @@ it's on AQ's site.
    `article`, `depth`, `game`…), but only when `window.clarity` exists. Nothing to change in
    AQ's own code: its `index.html` already loads Clarity for visitors who aren't signed in, and `AuthContext` stops it
    on sign-in. Check after the deploy: Clarity → Recordings → Filters → Custom events lists "Edition opened".
-6. **Bring in December (`dec26`, "Christmas & New Year")** with the export, once the owner has moved `handoff` to it:
-   its files (`src/terranotes/editions/dec26/`, `public/terranotes/editions/dec26/`, `og/dec26*.jpg`, `og/home-dec26.jpg`).
-   Check: `/terranotes` shows December (cream paper, candy-cane border, fairy lights, a countdown tag), `/terranotes/nov26` November.
-   It also takes six members' photos out (they've left; older editions show their initials): delete
-   `public/terranotes/team/{anoushka,hiya,syeda,ashwika,ayushi,bhavishya,priyam-flip}.webp` when the export lists them as left alone.
-5. **Full build, check, push to `main`**: `npm run build`; at 1440px and 390px `/terranotes` shows October and
-   `/terranotes/sep26` September with its pills; don't commit `public/sitemap.xml` (Vercel's build makes it, with
-   Supabase). After Vercel deploys: `https://www.ngoaquaterra.com/sitemap.xml` lists
-   `/terranotes/articles/whispers-in-the-weave` and `/terranotes/sep26/articles/exam-stress`; `/terranotes`'s
-   `og:image` is October's (`og/oct26-….jpg`), `/terranotes/sep26`'s September's.
 
 **Updating a site that already has it** (the usual case: AQ's site is live with TerraNotes; this is a fix or a new
-edition, not a new integration): skip the setup. From `frontend/`: clone the `handoff` branch next to the repo, run
+edition, not a new integration): skip the setup. From `frontend/`: clone `main` next to the repo, run
 `node <clone>/tools/export-aq.mjs . --dry`, then without `--dry`; delete the `public/terranotes/` files it says it left
 alone (old ones nothing uses); `npm run build`; check the pages in step 5; commit the three folders. Don't touch AQ's
 own code unless the prompt asks for it. Step 6's go-live workflow is optional.
@@ -353,7 +338,7 @@ and its A/B/C marks a dhunuchi, a lantern and a firework (`Dhunuchi.jsx`, `WORDS
 legend (`DhakPlayers.jsx`, `TEAM_NOTE`), and Buddy's games are re-dressed (`games.js`, `GAME_SKIN`; their names in
 `data/games.js`): Snake is Durga Maa chasing demon faces with a marigold garland for a tail, Fling a bow and arrow at
 demon faces. The illustrations' own colours are in its `look.js` `art`. Pujo, Diwali and festive-feeling words; the
-writers' six articles (covers in one poster style: two frame the team's artwork, Aarav's poem has a pencil sketch of her eyes in a heart drawn straight on, three are drawn) and readers' photos on a black photo wall (20 of them, five hung at a time, picked at random: `lib/photoPick.js`). December 2026 (`dec26`, the latest edition, live since 22 Dec with placeholder content) is **"Christmas & New Year"**: October's layout (intro card, hanging articles, photo wall, words game, team) dressed for Christmas week. Warm cream paper with a candy-cane border and wrapping-paper dots (`look.css`), pine-green ink, holly-red handwriting, gold strings, a pine-green photo wall; Fraunces Black headings. `Decor.jsx`: fairy lights across the top, a "Merry Christmas!" tag, gold stars, falling snowflakes and a gift-tag countdown to 2027 at midnight India time (`Countdown.jsx`; "Happy 2027!" after). The rest is in `dec26/festive/`, switched on through `src/editions/pages.js`: baubles on the web article wire (`Ornaments.jsx`, `HANGERS`), frost ferns and a snowdrift on the photo wall (`Frost.jsx`, `WALL_DECOR`), the words game's cloud as steam off a mug of hot chocolate with bauble / star / present marks (`Cocoa.jsx`, `WORDS_ART`), its own "Meet the team" (`dec26/Team.jsx`, `TEAM_SECTION`): every team on a gold garland, each member a gift tag (photo, name, role, a shadow in the team's colour), the team's label on its garland in place of the legend, small teams sharing one, a profile that opens as a bigger gift tag, and a waving snowman in its corner (`Snowman.jsx`) and snow behind Buddy's games (`Snowfall.jsx`, `GAMES_DECOR`). A new edition starts from a copy of the newest look and changes the values; its own CSS and
+writers' six articles (covers in one poster style: two frame the team's artwork, Aarav's poem has a pencil sketch of her eyes in a heart drawn straight on, three are drawn) and readers' photos on a black photo wall (20 of them, five hung at a time, picked at random: `lib/photoPick.js`). December 2026 (`dec26`, the latest edition) is a **Calcutta winter**, from the design team's mockup: white, blue and silver, with its own home page (`dec26/WinterHome.jsx`, registered in `OWN_PAGES`), each section one screen tall (on phones inside AQ less `DOCK`, 64px, for AQ's dock). Top to bottom: a night hero with Howrah Bridge, a moon, twinkling stars and a flowing river (`River.jsx`), the magazine's cover and a countdown to 2027 (`Countdown.jsx`), winter essentials, "articles and adda" on one smooth wire (`LAYOUT` `smoothLine`), the photo wall, its own "meet the team" (`Team.jsx`: tags on strings on web, everyone at once in team-coloured frames on phones), "mind workout" (the words game) and the end cards. `Opening.jsx` follows the shared notebook: the magazine drops into the river, floats to the middle and lifts into the page by itself. Six stories and rhyming poems by Dhairya Khetan, with painted covers. A new edition starts from a copy of the newest look and changes the values; its own CSS and
 doodles are registered in `src/editions/pages.js` (`EDITION_CSS`, `DECOR`, `TEAM_NOTE` for a secret by the team legend: under it on web, beside it on phones; `TEAM_SECTION` for its own "Meet the team" (`shared/TeamSection.jsx` hands over to it); `HANGERS`, `WALL_DECOR`, `WORDS_ART` and `GAME_SKIN` to dress the article wire, the photo wall, the words game and Buddy's games; `LAYOUT` switches on newer layouts of the shared home sections per edition, so older ones keep theirs: copy the newest edition's entry).
 Use the variables, nothing else (the look lists a few more, for the photo wall, dark panels and details).
 
