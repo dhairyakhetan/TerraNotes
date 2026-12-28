@@ -186,8 +186,11 @@ function Profile({ sel, at, L, color, edition, web, anim, leaving, hidden, cardR
   const role = sel.title || sel.role; // title: "Head of Tech", for a "Tech team" member
   // the team as its own chip, unless their role already says it ("Writing team")
   const chips = mine.filter((t) => teams[t].label.toLowerCase() !== role.toLowerCase());
+  const credits = sel.credits ? Object.entries(sel.credits) : mine.map((t) => [t, sel.credit || teams[t].credit]);
+  const writes = articlesBy(sel.name, edition.articles).length > 0, both = writes && sel.instagram; // both buttons: side by side, a little tighter
   const btn = web ? 'btn' : 'press';
-  const btnText = { fontFamily: FONT.mono, fontWeight: "700", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", textDecoration: "none" };
+  const btnText = { fontFamily: FONT.mono, fontWeight: "700", fontSize: "11px", letterSpacing: both ? ".4px" : "1px", textTransform: "uppercase", textDecoration: "none", whiteSpace: "nowrap" };
+  const grow = both ? { flexGrow: "1", justifyContent: "center" } : {};
   return (
     <div ref={cardRef} className={anim ? undefined : leaving ? 'card-lift' : 'card-drop'} role="dialog" aria-modal="true" aria-label={`${sel.name}: profile`} style={{ position: "absolute", left: `${at.left}px`, top: `${at.top}px`, width: `${C.width}px`, transform: "rotate(-1deg)", zIndex: "4", opacity: hidden ? "0" : undefined }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", translate: `${C.shadow}px ${C.shadow}px`, clipPath: tagShape(C.cut), background: color }} />
@@ -199,7 +202,7 @@ function Profile({ sel, at, L, color, edition, web, anim, leaving, hidden, cardR
         <path d={`M20 0 L15 ${28 + eye} M20 0 L25 ${28 + eye}`} style={{ stroke: "var(--string)" }} />
       </svg>
       <Eyelet top={eye - ring / 2} size={ring} />
-      {sel.badge && <Badge b={sel.badge} />}
+      {sel.badge && (both ? <div style={{ position: "absolute", left: "0", right: "0", bottom: "60px" }}><Badge b={sel.badge} /></div> : <Badge b={sel.badge} />)}
       <div style={{ position: "relative", padding: C.padding, paddingTop: `${eye + ring + 14}px`, display: "flex", flexDirection: "column", gap: "16px" }}>
         <button className={btn} onClick={close} aria-label="Close profile" style={{ "--c": "var(--ink)", position: "absolute", right: web ? "16px" : "14px", top: `${C.cut + 6}px`, width: "44px", height: "44px", background: "var(--card)", border: "2px solid var(--ink)", boxShadow: "3px 3px 0 var(--ink)", padding: "0", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <CloseIcon size={16} />
@@ -225,15 +228,14 @@ function Profile({ sel, at, L, color, edition, web, anim, leaving, hidden, cardR
         <p style={{ margin: "0", fontSize: C.bio, lineHeight: "1.55", color: "var(--bioText)" }}>{sel.bio || '[Two lines about them: where they work from, what they write or shoot, what they care about.]'}</p>
         {/* what their team made (their own `credit` line instead, if they have one); the team's name only when they're in two */}
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          {mine.map((t) => {
-            const credit = sel.credit || teams[t].credit;
-            return <p key={t} style={{ margin: "0", paddingLeft: "12px", borderLeft: `3px solid ${teams[t].color}`, fontSize: C.credit, lineHeight: "1.45", color: "var(--text)" }}>{mine.length > 1 && <strong style={{ fontWeight: "600" }}>{`${teams[t].label}: `}</strong>}{`${credit}.`}</p>;
+          {credits.map(([t, credit]) => {
+            return <p key={t} style={{ margin: "0", paddingLeft: "12px", borderLeft: `3px solid ${teams[t].color}`, fontSize: C.credit, lineHeight: "1.45", color: "var(--text)" }}>{!sel.credits && mine.length > 1 && <strong style={{ fontWeight: "600" }}>{`${teams[t].label}: `}</strong>}{`${credit}.`}</p>;
           })}
         </div>
-        {(articlesBy(sel.name, edition.articles).length > 0 || sel.instagram) && (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", paddingRight: sel.badge ? "40px" : "0" }}>
-            {articlesBy(sel.name, edition.articles).length > 0 && <Link className={btn} to={byLink(sel.name, edition.number)} onClick={web ? close : undefined} style={{ "--c": "var(--yellow)", minHeight: "44px", padding: "0 18px", display: "flex", alignItems: "center", background: "var(--ink)", color: "var(--card)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--yellow)", ...btnText }}>Their articles</Link>}
-            {sel.instagram && <a className={btn} href={instagramUrl(sel.instagram)} target="_blank" rel="noreferrer" style={{ "--c": "var(--ink)", minHeight: "44px", padding: "0 14px", display: "flex", alignItems: "center", background: "var(--card)", color: "var(--ink)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--ink)", ...btnText, textTransform: "none" }}><span style={{ fontFamily: FONT.body, fontSize: "13px", letterSpacing: "0", marginRight: "1px" }}>@</span>{`${sel.instagram} ↗`}</a>}
+        {(writes || sel.instagram) && (
+          <div style={{ display: "flex", flexWrap: both ? "nowrap" : "wrap", gap: "12px", paddingRight: sel.badge && !both ? "40px" : "0" }}>
+            {writes && <Link className={btn} to={byLink(sel.name, edition.number)} onClick={web ? close : undefined} style={{ "--c": "var(--yellow)", minHeight: "44px", padding: both ? "0 10px" : "0 18px", ...grow, display: "flex", alignItems: "center", background: "var(--ink)", color: "var(--card)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--yellow)", ...btnText }}>Their articles</Link>}
+            {sel.instagram && <a className={btn} href={instagramUrl(sel.instagram)} target="_blank" rel="noreferrer" style={{ "--c": "var(--ink)", minHeight: "44px", padding: both ? "0 10px" : "0 14px", ...grow, display: "flex", alignItems: "center", background: "var(--card)", color: "var(--ink)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--ink)", ...btnText, textTransform: "none" }}><span style={{ fontFamily: FONT.body, fontSize: "13px", letterSpacing: "0", marginRight: "1px" }}>@</span>{`${sel.instagram} ↗`}</a>}
           </div>
         )}
       </div>
