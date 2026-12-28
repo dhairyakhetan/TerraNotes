@@ -29,7 +29,7 @@ import { withBase } from '../../lib/base.js';
 import { FONT } from '../../styles/fonts.js';
 import CountdownTag from './Countdown.jsx';
 import { Moon, River, Stars } from './River.jsx';
-import { Magazine, useOpening } from './Opening.jsx';
+import { Magazine, useOpening, useReady } from './Opening.jsx';
 import { COVER, ESSENTIALS, TRENDING } from './winter.js';
 
 const art = (file) => withBase(`/editions/dec26/winter/${file}.webp`);
@@ -97,7 +97,7 @@ function Cover({ s, pic, number, note, style }) {
   const px = (n) => `${Math.round(n * s * 10) / 10}px`;
   const label = { fontFamily: FONT.mono, fontWeight: "700", fontSize: `${Math.max(9.5, 11 * s)}px`, letterSpacing: "1px", textTransform: "uppercase" };
   return (
-    <div style={{ position: "relative", width: px(340), background: "var(--card)", color: "var(--ink)", boxShadow: "3px 3px 0 var(--mutedDark), 4px 4px 0 var(--string), 7px 7px 0 var(--card), 8px 8px 0 var(--string)", ...style }}>
+    <div style={{ position: "relative", width: px(340), background: "var(--card)", color: "var(--ink)", boxShadow: "3px 3px 0 var(--mutedDark), 4px 4px 0 var(--string), 7px 7px 0 var(--card), 8px 8px 0 var(--string), 0 22px 44px rgba(0,0,0,.45)", ...style }}>
       <div style={{ position: "relative", height: `${pic}px`, overflow: "hidden", color: "var(--card)" }}>
         <img src={art('cover-art')} alt="The last tram on a foggy Calcutta night, the Victoria Memorial and a full moon behind it" width="680" height="720" fetchPriority="high" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 72%" }} />
         {pic < 330 * s && <span aria-hidden="true" style={{ position: "absolute", left: "0", right: "0", top: "0", height: px(130), background: "linear-gradient(rgba(10,26,60,.94) 55%,transparent)" }} />}
@@ -118,7 +118,7 @@ function Cover({ s, pic, number, note, style }) {
 // the night: one screen, whatever its height. Web: the title over the issue, the list and "read more" on its left, the
 // countdown hanging on its right. Phone: the title, the issue with the countdown beside it, the list over the river.
 // While the opening plays (Opening.jsx) the night is all there is, its moon big and near; the rest fades in as it ends.
-function Hero({ web, room, number, opening }) {
+function Hero({ web, room, number, opening, ready }) {
   const title = web ? Math.round(Math.max(104, Math.min(150, room * 0.19))) : 62;
   const under = web ? 14 + title * 1.05 : 84; // where the issue starts
   const s = web ? Math.min(1.12, (room - under - 40) / 500) : 250 / 340;
@@ -127,6 +127,7 @@ function Hero({ web, room, number, opening }) {
   const water = web ? 150 : foot + 142, bank = room - water; // the river's height, and its far bank
   const { on } = opening;
   const rest = { opacity: on ? 0 : 1, visibility: on ? "hidden" : "visible", transition: opening.step === 'home' ? "opacity 700ms ease-out 260ms" : "none" };
+  const shown = { opacity: ready ? 1 : 0, transition: "opacity 500ms ease-out" }; // the bridge, moon and river come in whole, together
   const near = calm() ? "none" : "transform 1100ms cubic-bezier(0.22,1,0.36,1)";
   const list = (
     <ul style={{ margin: "0", padding: "0", listStyle: "none", ...(!web && { display: "grid", gridTemplateColumns: "1fr 1fr" }) }}>
@@ -148,16 +149,18 @@ function Hero({ web, room, number, opening }) {
       {/* the bridge stands on the section's foot (the picture's river is `water` tall), the moon over its east tower */}
       <div aria-hidden="true" style={{ position: "absolute", inset: "0" }}>
         <Stars h={Math.round(room * 0.7)} />
+        <div style={{ position: "absolute", inset: "0", ...shown }}>
         <Moon {...(web ? { x: 992, y: Math.max(196, bank - 312), r: 74 } : { x: 322, y: bank - 128, r: 34 })} near={on} web={web} transition={near} />
         <img src={art(web ? 'skyline' : 'skyline-phone')} alt="" width={web ? 2400 : 1170} height={web ? 800 : 1080} fetchPriority="high" style={{ position: "absolute", left: "0", bottom: `${water - (web ? 150 : 206)}px`, width: "100%", height: "auto" }} />
         <River h={water} moon={web ? 992 / 14.4 : 322 / 3.9} quiet={!web && !on} />
+        </div>
       </div>
       <div style={rest}>
       <h1 style={{ position: "absolute", left: web ? "0" : "18px", right: "0", top: web ? "14px" : "12px", margin: "0", textAlign: web ? "center" : "left", fontFamily: FONT.body, fontWeight: "600", fontSize: `${title}px`, lineHeight: "1.05", letterSpacing: web ? "-3px" : "-1.5px", color: "var(--card)", textShadow: GLOW }}>terranotes</h1>
       {/* the countdown hangs from the section's top edge */}
       <CountdownTag web={web} string={web ? Math.round(room * 0.34) : 92} style={{ left: web ? "1106px" : "280px", top: "0" }} />
       </div>
-      <Magazine web={web} room={room} water={water} w={340 * s} left={web ? 720 - 170 * s : 18} top={under + (web ? 12 : 0)} opening={opening} onPick={(id) => opening.close(() => go(id)({ preventDefault() {} }))}>
+      <Magazine web={web} room={room} water={water} w={340 * s} left={web ? 720 - 170 * s : 18} top={under + (web ? 12 : 0)} opening={opening}>
         <Cover s={s} pic={pic} number={number} note={web ? 14 * s : 12} />
       </Magazine>
       <div style={rest}>
@@ -244,7 +247,8 @@ export default function WinterHome() {
   const [photo, setPhoto] = useState(null); // index open in the photo viewer
   const [shownPhoto, photoLeaving] = usePresence(photo, 180);
   const page = useRef(null);
-  const opening = useOpening(), { on } = opening;
+  const ready = useReady([art(web ? 'skyline' : 'skyline-phone'), art('moon'), art('cover-art')]);
+  const opening = useOpening(ready), { on } = opening;
   useEffect(() => { document.title = homeTitle(edition); }, [edition]);
   usePauseEach(page, '.dz,.fl1,.fl2,.fl3,.fl4,.fl5,.fl6,.fk1,.fk2,.fk3,.fk4,.spark,.bulb,.buddy-bob'); // loops hold still once scrolled away
   const team = teamHeight(edition, web, room), fit = { web, room };
@@ -256,7 +260,7 @@ export default function WinterHome() {
       {!on && (web ? <WebBuddy /> : <PhoneBuddy at={{ left: 302, top: 284 }} />)}
       {!on && <EditionPills web={web} />}
 
-      <Hero web={web} room={room} number={edition.number} opening={opening} />
+      <Hero web={web} room={room} number={edition.number} opening={opening} ready={ready} />
       <div inert={on}>
       <Essentials web={web} room={room} more={more} />
 

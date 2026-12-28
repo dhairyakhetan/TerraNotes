@@ -9,7 +9,6 @@ import { withBase } from '../lib/base.js';
 //   theme: the issue's name, shown on /editions (pages/EditionsPage.jsx)
 //   home:  true = this one is the home page even though newer ones are live (they live under their ids, like older
 //          ones). Delete it to let the newest take the home page again.
-//   opening: true = its home page plays its own opening instead of the notebook (December: dec26/Opening.jsx)
 //   draft: true = still being made: not the latest, not listed anywhere (edition picker, /editions, sitemap), but
 //          viewable at its own address (/oct26) with a "draft" tape. Delete the flag to put it live.
 //   live:  when it goes live by itself. Left out: LAUNCH below, 8 pm India time on the last day of its month (October
@@ -23,7 +22,7 @@ const EDITION_LIST = [
   { number: 1, month: 'September 2026', theme: 'Exam season' },
   { number: 2, month: 'October 2026', theme: 'Pujo & Diwali', live: '2026-10-31 17:45' },
   { number: 3, month: 'November 2026', theme: 'Fall', live: 'now' }, // out on 20 Nov, with placeholder content (the owner's call)
-  { number: 4, month: 'December 2026', theme: 'Christmas & New Year', live: 'now', opening: true }, // out on 22 Dec, with placeholder content (the owner's call)
+  { number: 4, month: 'December 2026', theme: 'Christmas & New Year', live: 'now' }, // out on 22 Dec, with placeholder content (the owner's call)
 ];
 
 // an edition's launch, unless its `live` says otherwise: at this time (India time) on the last day of its month

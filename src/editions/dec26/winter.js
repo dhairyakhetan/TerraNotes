@@ -10,15 +10,6 @@ export const TRENDING = [
   ['workout', 'mind workout'],
 ];
 
-// the contents page of the magazine as it opens (Opening.jsx): [section id on the page, its line, what's in it]
-export const contents = ({ articles, words, members }) => [
-  ['essentials', 'winter essentials', ESSENTIALS.map((e) => e.file).join(', ')],
-  ...(articles.length ? [['articles', 'articles and adda', articles.map((a) => a.title).join(' · ')]] : []),
-  ['photos', 'photo wall', 'pictures from our readers'],
-  ['members', 'team meet', `the ${members.length} of us who made it`],
-  ['workout', 'mind workout', `${words.length} words to bring back, and three games`],
-];
-
 // the magazine cover in the hero
 export const COVER = {
   blurb: 'good morning calcutta. this winter, we have something to look forward to. so open aq and check it out and i assure you, you’ll like what you see.',

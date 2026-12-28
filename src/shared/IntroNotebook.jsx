@@ -16,12 +16,7 @@ import { calm } from '../lib/motion.js';
 const PLAY = 4300, REDUCED = 1800, LEAVE = 450;
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 
-// an edition with its own opening (data/editions.js `opening`) plays that on its home page instead
 export default function IntroNotebook() {
-  return editionOf(editionAt(useLocation().pathname)).opening ? null : <Notebook />;
-}
-
-function Notebook() {
   const [leaving, setLeaving] = useState(false);
   const [gone, setGone] = useState(false);
   const skip = useRef(null);
@@ -51,6 +46,8 @@ function Notebook() {
   useEffect(() => {
     if (!leaving) return undefined;
     document.documentElement.style.overflow = '';
+    window.aqIntroOut = true; // a page can carry on from here (December's does: editions/dec26/Opening.jsx)
+    dispatchEvent(new Event('aq-intro-out'));
     const t = setTimeout(() => setGone(true), LEAVE);
     return () => clearTimeout(t);
   }, [leaving]);
