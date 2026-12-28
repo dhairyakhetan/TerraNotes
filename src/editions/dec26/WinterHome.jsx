@@ -71,8 +71,11 @@ function useRoom(web) {
   };
   const [room, setRoom] = useState(read);
   useEffect(() => {
-    const on = () => setRoom(read());
-    on();
+    // a phone's own bars sliding away as you scroll change the window's height (some browsers' 100svh with it): the page
+    // must not re-stretch under the finger, so there only a new width (turning the phone) counts
+    let wide = innerWidth;
+    const on = () => { if (!web && innerWidth === wide) return; wide = innerWidth; setRoom(read()); };
+    setRoom(read());
     addEventListener('resize', on);
     return () => removeEventListener('resize', on);
   }, [web]);
@@ -97,7 +100,7 @@ function Cover({ web, s, pic, number, note, style }) {
   const px = (n) => `${Math.round(n * s * 10) / 10}px`;
   const label = { fontFamily: FONT.mono, fontWeight: "700", fontSize: `${Math.max(9.5, 11 * s)}px`, letterSpacing: "1px", textTransform: "uppercase" };
   return (
-    <div style={{ position: "relative", width: px(340), background: "var(--card)", color: "var(--ink)", boxShadow: "3px 3px 0 var(--mutedDark), 4px 4px 0 var(--string), 7px 7px 0 var(--card), 8px 8px 0 var(--string), 0 22px 44px rgba(0,0,0,.45)", ...style }}>
+    <div style={{ position: "relative", width: px(340), background: `linear-gradient(var(--ink) ${pic - 1}px,var(--card) 0)`, color: "var(--ink)", outline: "1px solid transparent", boxShadow: "3px 3px 0 var(--mutedDark), 4px 4px 0 var(--string), 7px 7px 0 var(--card), 8px 8px 0 var(--string), 0 22px 44px rgba(0,0,0,.45)", ...style }}>
       <div style={{ position: "relative", height: `${pic}px`, overflow: "hidden", color: "var(--card)" }}>
         <img src={art('cover-art')} alt="The last tram on a foggy Calcutta night, the Victoria Memorial and a full moon behind it" width="680" height="720" fetchPriority="high" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 72%" }} />
         {(!web || pic < 330 * s) && <span aria-hidden="true" style={{ position: "absolute", left: "0", right: "0", top: "0", height: px(pic < 330 * s ? 130 : 112), background: "linear-gradient(rgba(10,26,60,.94) 55%,transparent)" }} />}
@@ -120,13 +123,14 @@ function Cover({ web, s, pic, number, note, style }) {
 // While the opening plays (Opening.jsx) the night is all there is, its moon big and near; the rest fades in as it ends.
 // the phone's READ MORE and Buddy's button (look.css .buddy-call), side by side in the middle: how far up from the hero's
 // foot, how wide Buddy's is, and the space between
-const rowUp = (room) => Math.round(Math.max(50, Math.min(84, room - 510)));
+const rowUp = (room) => Math.round(Math.max(50, Math.min(84, room - 540)));
 const BUDDY = { w: 52, gap: 16, left: 265 };
 function Hero({ web, room, number, opening, ready }) {
   const title = web ? Math.round(Math.max(104, Math.min(150, room * 0.19))) : 62;
   const under = web ? 14 + title * 1.05 : 84; // where the issue starts
   const s = web ? Math.min(1.12, (room - under - 40) / 500) : 250 / 340;
-  const pic = web ? 360 * s : Math.max(170, Math.min(272, room - 321));
+  // (phones: what the title, the buttons, 16px between and the magazine's own 122px of words and shadow leave)
+  const pic = web ? 360 * s : Math.max(170, Math.min(272, room - rowUp(room) - 52 - 16 - under - 122));
   const foot = web ? 0 : Math.min(64, Math.max(22, room - 540)); // a tall phone's river is taller
   const water = web ? 150 : foot + 142, bank = room - water; // the river's height, and its far bank
   const row = rowUp(room); // the phone's buttons lie on the river, this far up

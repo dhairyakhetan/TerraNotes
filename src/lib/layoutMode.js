@@ -54,7 +54,7 @@ export function useIsWeb() {
   // applied during the first render, so the first jump to a section already has the right header offset
   const [web, setWeb] = useState(() => { const w = innerWidth >= WEB_FROM; apply(w); return w; });
   useEffect(() => {
-    let now = web, wait = 0, spot = null; // spot: where the reader was when this resize began
+    let now = web, wait = 0, wide = innerWidth, spot = null; // spot: where the reader was when this resize began
     const settle = () => {
       const next = now ? innerWidth >= PHONE_BELOW : innerWidth >= WEB_FROM, at = spot;
       spot = null;
@@ -67,6 +67,8 @@ export function useIsWeb() {
       t.finished.finally(() => flag('tnLayout', null));
     };
     const on = () => {
+      if (innerWidth === wide) return; // only the height changed (a phone's bars sliding away mid-scroll): nothing to refit
+      wide = innerWidth;
       spot ??= readingSpot();
       fit(now); // the scale follows the window at once, keeping the reader's place
       goTo(spot);
