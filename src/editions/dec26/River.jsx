@@ -1,21 +1,21 @@
 // The moving part of December's night hero (WinterHome.jsx), around the still picture winter/skyline.webp: stars that
-// twinkle, the river flowing under the Howrah Bridge, and the moon with its light on the water. Each piece is one layer that only changes opacity or slides sideways
-// (class dz + look.css .dec-star / .dec-flow / .dec-glint), so it stays cheap on phones, and it holds still for reduced
+// twinkle, the river flowing under the Howrah Bridge, and the moon with its light on the water. Each piece is one small layer that only
+// changes opacity or slides sideways (class dz + look.css .dec-star / .dec-flow / .dec-glint), so it stays cheap on phones, and it holds still for reduced
 // motion, LITE, page changes and off screen. The same picture every visit (a seeded random). Decoration only.
 import { withBase } from '../../lib/base.js';
 
 const rng = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const fill = { position: "absolute", left: "0", top: "0", width: "100%", height: "100%" };
 
-// six handfuls of stars, each fading at its own pace, so together they seem to twinkle one by one
-const SKY = (() => { const r = rng(17); return Array.from({ length: 6 }, () => Array.from({ length: 15 }, () => [r() * 100, r() * 100, 0.9 + r() * 1.5]).filter(([x, y]) => x > 23 || y < 36)); })(); // none behind "now trending"
+// the stars: one still picture of them all, and the biggest few twinkling, each a layer no bigger than itself. (Never a
+// see-through sheet over the whole sky per handful: laying six of those over each other every frame took most of a
+// frame's time.)
+const SKY = (() => { const r = rng(17); return Array.from({ length: 90 }, () => [r() * 100, r() * 100, 0.9 + r() * 1.5]).filter(([x, y]) => x > 23 || y < 36); })(); // none behind "now trending"
+const [STILL, TWINKLE] = [SKY.filter((s) => s[2] <= 2.05), SKY.filter((s) => s[2] > 2.05)];
 export const Stars = ({ h }) => (
   <div aria-hidden="true" style={{ ...fill, height: `${h}px` }}>
-    {SKY.map((group, i) => (
-      <svg key={i} className="dz dec-star" style={{ ...fill, animationDuration: `${2.3 + i * 0.7}s`, animationDelay: `${-i * 1.3}s` }}>
-        {group.map(([x, y, s]) => <circle key={x} cx={`${x}%`} cy={`${y}%`} r={s} style={{ fill: "var(--spark)" }} />)}
-      </svg>
-    ))}
+    <svg style={fill}>{STILL.map(([x, y, r], i) => <circle key={x} cx={`${x}%`} cy={`${y}%`} r={r} opacity={0.45 + (i % 5) * 0.12} style={{ fill: "var(--spark)" }} />)}</svg>
+    {TWINKLE.map(([x, y, r], i) => <span key={x} className="dz dec-star" style={{ position: "absolute", left: `${x}%`, top: `${y}%`, width: `${2 * r}px`, height: `${2 * r}px`, borderRadius: "50%", background: "var(--spark)", animationDuration: `${2.3 + (i % 6) * 0.7}s`, animationDelay: `${-i * 1.3}s` }} />)}
   </div>
 );
 

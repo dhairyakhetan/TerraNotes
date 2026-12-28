@@ -11,6 +11,7 @@ import { stripBase, withBase } from '../../lib/base.js';
 import { homeOf } from '../../lib/routes.js';
 import { useEdition } from '../../lib/edition.js';
 import { calm } from '../../lib/motion.js';
+import { pageZoom } from '../../lib/layoutMode.js';
 import { lockScroll, unlockScroll } from '../../lib/scrollLock.js';
 import { FONT } from '../../styles/fonts.js';
 import { useCountdown } from './Countdown.jsx';
@@ -70,14 +71,16 @@ export function Magazine({ web, room, water, w, left, top, opening, onPick, chil
   useLayoutEffect(() => { setH(mag.current.offsetHeight); }, [w, room]);
 
   const mid = web ? 720 : 195, still = calm();
-  const k = Math.min((room - (web ? 64 : 104)) / h, web ? 1.45 : 350 / w); // open, facing the reader
-  const afloat = (web ? 224 : 184) / w, wet = room - water * (web ? 0.96 : 0.7) - (top + h / 2);
+  const low = Math.max(0, room - (innerHeight / pageZoom() - (web ? 80 : 64))); // how much of the hero a very short screen can't show
+  const k = Math.min((room - low - (web ? 64 : 104)) / h, web ? 1.45 : 350 / w); // open, facing the reader
+  // afloat it's small enough to lie wholly in the river
+  const size = web ? 126 : Math.min(132, water * 0.68), deep = web ? 0.55 : 0.54, afloat = size / w, wet = room - low - water * deep - (top + h / 2);
   const [x, y, rx, rz, s] = {
     night: [-(web ? 450 : 96), -(top + h), 24, -30, afloat],
     fall: [-(web ? 450 : 96), wet, 62, -16, afloat],
     drift: [0, wet, 56, 5, afloat],
     here: [0, wet, 56, 5, afloat],
-    open: [web ? (w * k) / 2 : 0, room / 2 + (web ? 0 : 14) - (top + h / 2), 0, 0, k],
+    open: [web ? (w * k) / 2 : 0, (room - low) / 2 + (web ? 0 : 14) - (top + h / 2), 0, 0, k],
   }[step] || [0, 0, 0, -1.5, 1];
   const move = { fall: '620ms cubic-bezier(.55,.06,.9,.6)', drift: '1700ms cubic-bezier(.3,.1,.3,1)', open: `900ms ${EASE}`, home: `900ms ${EASE} 120ms` }[step];
   const dx = on ? mid - (left + w / 2) + x : 0;
@@ -89,7 +92,7 @@ export function Magazine({ web, room, water, w, left, top, opening, onPick, chil
   // 3D would lie in front of them; every other click falls to the scene behind)
   return (
     <div onClick={step === 'open' ? () => opening.close() : on ? opening.open : undefined} style={{ position: "absolute", inset: "0", zIndex: on ? "2" : undefined, perspective: step === 'done' ? undefined : "1300px", pointerEvents: on ? "auto" : "none", cursor: on ? "pointer" : undefined }}>
-      {floating && [0, 1].map((i) => <span key={i} aria-hidden="true" className={`dz ${step === 'here' ? 'dec-ring' : 'dec-splash'}`} style={{ position: "absolute", left: `${mid + (step === 'here' ? 0 : x - (web ? 450 : 96)) - w * 0.5}px`, top: `${room - water * (web ? 0.6 : 0.5) - w * 0.14}px`, width: `${w}px`, height: `${w * 0.3}px`, boxSizing: "border-box", border: "2px solid var(--yellow)", borderRadius: "50%", animationDelay: `${i * (step === 'here' ? 1.9 : 0.16)}s` }} />)}
+      {floating && [0, 1].map((i) => <span key={i} aria-hidden="true" className={`dz ${step === 'here' ? 'dec-ring' : 'dec-splash'}`} style={{ position: "absolute", left: `${mid + (step === 'here' ? 0 : x - (web ? 450 : 96)) - size * 0.75}px`, top: `${room - low - water * (deep - 0.04) - size * 0.22}px`, width: `${size * 1.5}px`, height: `${size * 0.44}px`, boxSizing: "border-box", border: "2px solid var(--yellow)", borderRadius: "50%", animationDelay: `${i * (step === 'here' ? 1.9 : 0.16)}s` }} />)}
       <div ref={mag} style={{ position: "absolute", left: `${left}px`, top: `${top}px`, width: `${w}px`, transformStyle: step === 'done' ? undefined : "preserve-3d", transform: `translate3d(${dx.toFixed(1)}px,${y.toFixed(1)}px,0) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${s.toFixed(3)})`, transition: tween(move), pointerEvents: step === 'done' ? "auto" : "none" }}>
         <div className={floating ? 'dz dec-bob' : undefined} style={{ position: "relative", transformStyle: step === 'done' ? undefined : "preserve-3d" }}>
           {/* its soft shadow is a sheet of its own: on the cover it would reach past the spine and cut into the page as it turns */}
@@ -102,19 +105,20 @@ export function Magazine({ web, room, water, w, left, top, opening, onPick, chil
           </div>
         </div>
       </div>
-      {step === 'here' && <Hint web={web} style={web ? { left: `${mid + 118}px`, top: `${room - water - 126}px` } : { left: `${mid + 6}px`, top: `${room - water - 122}px` }} />}
+      {step === 'here' && <Hint web={web} style={{ left: `${mid}px`, bottom: `${low + water * deep + size * (web ? 0.56 : 0.6)}px` }} />}
       {on && <button type="button" onClick={(e) => { e.stopPropagation(); opening.close(); }} style={{ position: "absolute", right: web ? "40px" : "12px", top: web ? "24px" : "10px", minWidth: "44px", minHeight: "44px", padding: "0 12px", border: "0", background: "none", cursor: "pointer", fontFamily: FONT.body, fontWeight: "600", fontSize: web ? "17px" : "15px", letterSpacing: "0.4px", color: "var(--card)" }}>Skip <span aria-hidden="true">→</span></button>}
     </div>
   );
 }
 
-// the small prompt, its arrow pointing down at the magazine
+// the small prompt: a paper tag (the bridge behind it is as white as handwriting would be) and an arrow down to the
+// magazine, outlined in ink for the same reason
 const Hint = ({ web, style }) => (
-  <div aria-hidden="true" className="dec-hint" style={{ position: "absolute", display: "flex", alignItems: "flex-end", gap: "6px", pointerEvents: "none", color: "var(--card)", ...style }}>
-    <svg className="dz dec-point" width={web ? 74 : 58} height={web ? 84 : 66} viewBox="0 0 74 84" fill="none" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: "var(--card)", order: "0" }}>
-      <path d="M68 8 C44 10 22 30 14 72" /><path d="M3 56 L13 75 L30 62" />
+  <div aria-hidden="true" className="dec-hint" style={{ position: "absolute", width: "200px", marginLeft: "-100px", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", pointerEvents: "none", ...style }}>
+    <span style={{ padding: web ? "8px 22px 10px" : "6px 18px 8px", background: "var(--card)", color: "var(--ink)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--red)", rotate: "-3deg", fontFamily: FONT.hand, fontWeight: "700", fontSize: web ? "40px" : "34px", lineHeight: "1", whiteSpace: "nowrap" }}>{web ? 'click it' : 'tap it'}</span>
+    <svg className="dz dec-point" width="44" height={web ? 60 : 52} viewBox="0 0 44 60" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ overflow: "visible" }}>
+      {[["var(--ink)", 12], ["var(--card)", 5]].map(([c, n]) => <path key={n} d="M27 5 C15 18 16 34 22 53 M8 39 L22 54 L35 38" strokeWidth={n} style={{ stroke: c }} />)}
     </svg>
-    <span style={{ fontFamily: FONT.hand, fontWeight: "700", fontSize: web ? "46px" : "38px", lineHeight: "1", whiteSpace: "nowrap", rotate: "-4deg", marginBottom: web ? "52px" : "40px" }}>{web ? 'click it' : 'tap it'}</span>
   </div>
 );
 
