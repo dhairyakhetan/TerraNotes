@@ -93,14 +93,14 @@ function Screen({ web, room, h, max = 1, lead = 0, id, label, style, children })
 
 // this month's issue, lying as a magazine: the masthead and cover line over the picture (`pic` px tall), the editors'
 // note at its foot, the edges of its pages at the right and bottom. s: its size (1 = 340px wide)
-function Cover({ s, pic, number, note, style }) {
+function Cover({ web, s, pic, number, note, style }) {
   const px = (n) => `${Math.round(n * s * 10) / 10}px`;
   const label = { fontFamily: FONT.mono, fontWeight: "700", fontSize: `${Math.max(9.5, 11 * s)}px`, letterSpacing: "1px", textTransform: "uppercase" };
   return (
     <div style={{ position: "relative", width: px(340), background: "var(--card)", color: "var(--ink)", boxShadow: "3px 3px 0 var(--mutedDark), 4px 4px 0 var(--string), 7px 7px 0 var(--card), 8px 8px 0 var(--string), 0 22px 44px rgba(0,0,0,.45)", ...style }}>
       <div style={{ position: "relative", height: `${pic}px`, overflow: "hidden", color: "var(--card)" }}>
         <img src={art('cover-art')} alt="The last tram on a foggy Calcutta night, the Victoria Memorial and a full moon behind it" width="680" height="720" fetchPriority="high" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 72%" }} />
-        {pic < 330 * s && <span aria-hidden="true" style={{ position: "absolute", left: "0", right: "0", top: "0", height: px(130), background: "linear-gradient(rgba(10,26,60,.94) 55%,transparent)" }} />}
+        {(!web || pic < 330 * s) && <span aria-hidden="true" style={{ position: "absolute", left: "0", right: "0", top: "0", height: px(pic < 330 * s ? 130 : 112), background: "linear-gradient(rgba(10,26,60,.94) 55%,transparent)" }} />}
         <div style={{ position: "absolute", left: "0", right: "0", top: px(12), textAlign: "center", fontFamily: FONT.head, fontSize: px(43), lineHeight: "1", letterSpacing: `${-1.5 * s}px`, textTransform: "uppercase" }}>TerraNotes</div>
         <div style={{ position: "absolute", left: px(18), right: px(18), top: px(60), display: "flex", justifyContent: "space-between", ...label }}><span>Edition {number}</span><span>December 2026</span></div>
         <div style={{ position: "absolute", left: "0", right: "0", bottom: px(12), textAlign: "center", fontFamily: FONT.serif, fontStyle: "italic", fontSize: px(29), lineHeight: "1", whiteSpace: "nowrap" }}>{COVER.line}</div>
@@ -118,32 +118,37 @@ function Cover({ s, pic, number, note, style }) {
 // the night: one screen, whatever its height. Web: the title over the issue, the list and "read more" on its left, the
 // countdown hanging on its right. Phone: the title, the issue with the countdown beside it, the list over the river.
 // While the opening plays (Opening.jsx) the night is all there is, its moon big and near; the rest fades in as it ends.
+// the phone's READ MORE and Buddy's button (look.css .buddy-call), side by side in the middle: how far up from the hero's
+// foot, how wide Buddy's is, and the space between
+const rowUp = (room) => Math.round(Math.max(50, Math.min(84, room - 510)));
+const BUDDY = { w: 52, gap: 16, left: 265 };
 function Hero({ web, room, number, opening, ready }) {
   const title = web ? Math.round(Math.max(104, Math.min(150, room * 0.19))) : 62;
   const under = web ? 14 + title * 1.05 : 84; // where the issue starts
   const s = web ? Math.min(1.12, (room - under - 40) / 500) : 250 / 340;
-  const pic = web ? 360 * s : Math.max(170, Math.min(272, room - 398));
-  const foot = web ? 0 : Math.min(64, Math.max(22, room - 540)); // the phone's list lies on the river, this far up
+  const pic = web ? 360 * s : Math.max(170, Math.min(272, room - 321));
+  const foot = web ? 0 : Math.min(64, Math.max(22, room - 540)); // a tall phone's river is taller
   const water = web ? 150 : foot + 142, bank = room - water; // the river's height, and its far bank
+  const row = rowUp(room); // the phone's buttons lie on the river, this far up
   const { on } = opening;
   const rest = { opacity: on ? 0 : 1, visibility: on ? "hidden" : "visible", transition: opening.step === 'home' ? "opacity 700ms ease-out 260ms" : "none" };
   const shown = { opacity: ready ? 1 : 0, transition: "opacity 500ms ease-out" }; // the bridge, moon and river come in whole, together
   const near = calm() ? "none" : "transform 1100ms cubic-bezier(0.22,1,0.36,1)";
   const list = (
-    <ul style={{ margin: "0", padding: "0", listStyle: "none", ...(!web && { display: "grid", gridTemplateColumns: "1fr 1fr" }) }}>
+    <ul style={{ margin: "0", padding: "0", listStyle: "none" }}>
       {TRENDING.map(([id, t]) => (
-        <li key={id} style={{ fontSize: web ? "24px" : "17px" }}>
+        <li key={id} style={{ fontSize: "24px" }}>
           <a className="winter-link" href={`#${id}`} onClick={go(id)} style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", color: "var(--card)", textDecoration: "none" }}>{t}</a>
         </li>
       ))}
     </ul>
   );
   const more = (
-    <a className={`winter-more ${web ? 'btn' : 'press'}`} href="#essentials" onClick={go('essentials')} style={{ "--c": "var(--red)", display: "inline-flex", alignItems: "center", gap: web ? "18px" : "10px", minHeight: web ? "52px" : "44px", boxSizing: "border-box", padding: web ? "0 10px 0 28px" : "0 7px 0 16px", borderRadius: "999px", background: "var(--card)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--red)", fontFamily: FONT.body, fontWeight: "600", fontSize: web ? "18px" : "14px", letterSpacing: web ? "1.5px" : "1px", color: "var(--ink)", textDecoration: "none", textShadow: "none" }}>
-      READ MORE<span aria-hidden="true" style={{ width: web ? "34px" : "28px", height: web ? "34px" : "28px", borderRadius: "50%", background: "var(--ink)", color: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center" }}>↓</span>
+    <a className={`winter-more ${web ? 'btn' : 'press'}`} href="#essentials" onClick={go('essentials')} style={{ "--c": "var(--red)", display: "inline-flex", alignItems: "center", gap: web ? "18px" : "14px", minHeight: "52px", boxSizing: "border-box", padding: web ? "0 10px 0 28px" : "0 9px 0 22px", borderRadius: "999px", background: "var(--card)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--red)", fontFamily: FONT.body, fontWeight: "600", fontSize: web ? "18px" : "15px", letterSpacing: web ? "1.5px" : "1px", color: "var(--ink)", textDecoration: "none", textShadow: "none" }}>
+      READ MORE<span aria-hidden="true" style={{ width: web ? "34px" : "32px", height: web ? "34px" : "32px", borderRadius: "50%", background: "var(--ink)", color: "var(--card)", display: "flex", alignItems: "center", justifyContent: "center" }}>↓</span>
     </a>
   );
-  const night = { fontFamily: FONT.body, fontWeight: "600", letterSpacing: web ? "1px" : "0.4px", color: "var(--card)", textShadow: "0 1px 8px rgba(0,0,0,.9)" };
+  const night = { fontFamily: FONT.body, fontWeight: "600", letterSpacing: "1px", color: "var(--card)", textShadow: "0 1px 8px rgba(0,0,0,.9)" };
   return (
     <section aria-label="Cover" style={{ position: "relative", height: `${room}px`, overflow: "hidden", background: `linear-gradient(#0A1A3C,#1B3A70 ${Math.round(bank * 0.8)}px,#2C5794 ${bank}px)` }}>
       {/* the bridge stands on the section's foot (the picture's river is `water` tall), the moon over its east tower */}
@@ -152,7 +157,7 @@ function Hero({ web, room, number, opening, ready }) {
         <div style={{ position: "absolute", inset: "0", ...shown }}>
         <Moon {...(web ? { x: 992, y: Math.max(196, bank - 312), r: 74 } : { x: 322, y: bank - 128, r: 34 })} near={on} web={web} transition={near} />
         <img src={art(web ? 'skyline' : 'skyline-phone')} alt="" width={web ? 2400 : 1170} height={web ? 800 : 1080} fetchPriority="high" style={{ position: "absolute", left: "0", bottom: `${water - (web ? 150 : 206)}px`, width: "100%", height: "auto" }} />
-        <River h={water} moon={web ? 992 / 14.4 : 322 / 3.9} quiet={!web && !on} />
+        <River h={water} web={web} moon={992 / 14.4} quiet={!web && !on} />
         </div>
       </div>
       <div style={rest}>
@@ -161,7 +166,7 @@ function Hero({ web, room, number, opening, ready }) {
       <CountdownTag web={web} string={web ? Math.round(room * 0.34) : 92} style={{ left: web ? "1106px" : "280px", top: "0" }} />
       </div>
       <Magazine web={web} room={room} water={water} w={340 * s} left={web ? 720 - 170 * s : 18} top={under + (web ? 12 : 0)} opening={opening}>
-        <Cover s={s} pic={pic} number={number} note={web ? 14 * s : 12} />
+        <Cover web={web} s={s} pic={pic} number={number} note={web ? 14 * s : 12} />
       </Magazine>
       <div style={rest}>
       {web ? (
@@ -171,10 +176,7 @@ function Hero({ web, room, number, opening, ready }) {
           <div style={{ marginTop: "24px" }}>{more}</div>
         </nav>
       ) : (
-        <nav aria-label="Now trending" style={{ ...night, position: "absolute", left: "20px", right: "16px", bottom: `${foot}px` }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "2px" }}><span style={{ fontSize: "23px" }}>now trending</span>{more}</div>
-          {list}
-        </nav>
+        <div style={{ position: "absolute", left: "0", right: `${BUDDY.w + BUDDY.gap}px`, bottom: `${row}px`, textAlign: "center" }}>{more}</div>
       )}
       {web && [[62, 96, 22, 0], [62, 40, 22, -0.9], [46, 76, 70, -1.7]].map(([z, right, bottom, delay]) => <Sparkle key={right} s={z} delay={delay} style={{ right: `${right}px`, bottom: `${bottom}px` }} />)}
       </div>
@@ -257,7 +259,7 @@ export default function WinterHome() {
   const body = (
     <div id="top" ref={page} className={web ? 'winter' : 'winter page-home'} style={{ "--more": `${more}px`, position: "relative", width: `${web ? 1440 : 390}px`, margin: "0 auto", overflow: "clip", background: "var(--page)", fontFamily: FONT.body, color: "var(--ink)" }}>
       {web ? <WebHeader /> : <PhoneHeader current="home" />}
-      {!on && (web ? <WebBuddy /> : <PhoneBuddy at={{ left: 302, top: 284 }} />)}
+      {!on && (web ? <WebBuddy /> : <PhoneBuddy at={{ left: BUDDY.left - 13, top: 64 + room - rowUp(room) - 52 - 30 }} />)}
       {!on && <EditionPills web={web} />}
 
       <Hero web={web} room={room} number={edition.number} opening={opening} ready={ready} />

@@ -31,7 +31,7 @@ html[data-edition="dec26"] .web .page-sheet,:host([data-edition="dec26"]) .web .
 .dec-star{animation:dec-star 3s ease-in-out infinite alternate}
 @keyframes dec-star{from{opacity:.12}to{opacity:1}}
 .dec-flow{animation:dec-flow linear infinite}
-@keyframes dec-flow{from{translate:-1440px 0}to{translate:0 0}}
+@keyframes dec-flow{from{translate:-50% 0}to{translate:0 0}}
 .dec-glint{opacity:.3;transform-origin:50% 0;animation:dec-glint 3s ease-in-out infinite alternate}
 @keyframes dec-glint{from{opacity:.14;scale:.7 .86}to{opacity:.42;scale:1.25 1}}
 .dec-path{opacity:.35;animation:dec-path 2.7s ease-in-out infinite alternate}
@@ -50,6 +50,14 @@ html[data-edition="dec26"] .winter-item,:host([data-edition="dec26"]) .winter-it
 html[data-edition="dec26"] .web .winter-item:hover,:host([data-edition="dec26"]) .web .winter-item:hover{scale:1.04}
 html[data-edition="dec26"] .web .winter-link:hover,:host([data-edition="dec26"]) .web .winter-link:hover{text-decoration:underline !important;text-underline-offset:6px}
 html[data-edition="dec26"] .winter .buddy-note,:host([data-edition="dec26"]) .winter .buddy-note{color:#BFE0F7 !important}
+/* on phones Buddy's button stands beside READ MORE and matches it (white, ink edge, hard blue shadow), with a note
+   under it; once called, he floats there, his "tap him" under him too, light over the river */
+html[data-edition="dec26"] .page-home .buddy-call,:host([data-edition="dec26"]) .page-home .buddy-call{position:relative;width:52px !important;height:52px !important;opacity:1;background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--red);transition:translate 100ms ease-out,box-shadow 100ms ease-out;transform:none}
+html[data-edition="dec26"] .page-home .buddy-call:active,:host([data-edition="dec26"]) .page-home .buddy-call:active{translate:3px 3px;box-shadow:1px 1px 0 var(--red)}
+html[data-edition="dec26"] .page-home .buddy-call svg,:host([data-edition="dec26"]) .page-home .buddy-call svg{width:28px;height:33px}
+.page-home .buddy-call::after{content:"play?";position:absolute;left:50%;top:58px;translate:-50% 0;rotate:-5deg;font-family:var(--font-hand);font-size:20px;line-height:1;color:#BFE0F7}
+.page-home :has(> .buddy-bob){display:flex;flex-direction:column-reverse;padding-top:26px}
+.page-home :has(> .buddy-bob) > div:first-child{color:#BFE0F7 !important}
 /* "Meet the team" (Team.jsx): a gift tag lifts off its shadow on hover (web) and drops into it while pressed */
 html[data-edition="dec26"] .dtag-body,:host([data-edition="dec26"]) .dtag-body{transition:translate 160ms cubic-bezier(0.22,1,0.36,1)}
 html[data-edition="dec26"] .web .dtag:hover .dtag-body,:host([data-edition="dec26"]) .web .dtag:hover .dtag-body{translate:-2px -2px}
