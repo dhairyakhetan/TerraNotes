@@ -6,6 +6,8 @@
 //   <edition id>.jpg    each edition (sep26.jpg): its paper (September ruled notebook, October's Pujo ribbon and toran),
 //                       the name, its month and a "No. 01" stamp, and up to three of its covers (topped up from its
 //                       photo wall) hanging on a string
+//                       (December's two, home-dec26.jpg and dec26.jpg, are its home page's night: the Howrah Bridge under
+//                       the moon, winterCard)
 //   <id>-<slug>.jpg     each article (sep26-labs.jpg): on its edition's paper, the cover hanging in a frame its own shape
 //                       (never cropped), a "TerraNotes · No. 01 · September 2026" tape, the tag, title, dek and byline
 //   <id>-game-<g>.jpg   each of Buddy's games in each edition (data/games.js; /games/<g>, /sep26/games/<g>): on the
@@ -61,7 +63,7 @@ function toran(C) { // marigolds across the top, a mango leaf every few
   for (let x = 6, i = 0; x < 1200; x += 14, i++) s += `<circle cx="${x}" cy="${y(x)}" r="7" fill="${i % 3 === 2 ? C.red : C.yellow}" stroke="${C.ink}" stroke-width="1.2"/>`;
   return s + '</svg>';
 }
-const TAGLINE = { sep26: 'exam season: write-ups, photos & words', oct26: 'the Pujo issue: pandals, dhak & bhog', nov26: 'the fall issue: leaves, fog & chai', dec26: 'Christmas and the new year: the year’s last issue' };
+const TAGLINE = { sep26: 'exam season: write-ups, photos & words', oct26: 'the Pujo issue: pandals, dhak & bhog', nov26: 'the fall issue: leaves, fog & chai' };
 function shell(e, inner, extraCss = '') {
   const { look: { colors: C, fonts: F, fontsCss } } = editionData(e.number);
   const sep = e.id === 'sep26';
@@ -76,7 +78,27 @@ function shell(e, inner, extraCss = '') {
   </style></head><body>${sep ? '<div class="holes"><i style="top:120px"></i><i style="top:300px"></i><i style="top:480px"></i></div>' : e.id === 'oct26' ? toran(C) : e.id === 'nov26' ? '<div class="fallband"></div>' : ''}${inner}</body></html>`;
 }
 
+// December: its home page's night (dec26/WinterHome.jsx, its pictures from tools/art/dec26.mjs), for the main page and the edition
+function winterCard(e) {
+  const { colors: C, fonts: F } = editionData(e.number).look, pic = (f) => data(withBase(`/editions/dec26/winter/${f}.webp`));
+  const star = (i) => `<circle cx="${(i * 397) % 1200}" cy="${(i * 131 + ((i * i) % 47)) % 330}" r="${0.9 + (i % 4) * 0.4}" fill="${C.spark}" opacity="${0.35 + (i % 5) * 0.14}"/>`;
+  return `<!doctype html><html><head><style>${FACES}
+  *{box-sizing:border-box} body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:linear-gradient(#0A1A3C,#1B3A70 400px,#2C5794 505px);color:${C.card};font-family:${F.body}}
+  .abs{position:absolute} .left{left:72px;top:52px}
+  h1{margin:0;font:600 136px/1 ${F.body};letter-spacing:-4px}
+  .line{margin-top:14px;font:italic 400 44px/1 ${F.serif};color:${C.yellow}}
+  .foot{left:72px;right:72px;bottom:38px;display:flex;justify-content:space-between;font:600 25px/1 ${F.body};letter-spacing:.3px}
+  </style></head><body>
+  <svg class="abs" width="1200" height="360" style="left:0;top:0">${Array.from({ length: 70 }, (_, i) => star(i + 1)).join('')}</svg>
+  <img class="abs" src="${pic('moon')}" style="left:792px;top:-14px;width:384px">
+  <img class="abs" src="${pic('skyline')}" style="left:0;bottom:0;width:1200px">
+  <div class="abs left"><h1>terranotes</h1><div class="line">Winter rendezvous in Calcutta</div></div>
+  <div class="abs foot"><span>Aquaterra’s monthly magazine</span><span>${esc(e.month)} · Edition ${e.number}</span></div></body></html>`;
+}
+
 function editionCard(e) {
+  if (e.id === 'dec26') return winterCard(e);
+
   const d = editionData(e.number), { colors: C, fonts: F } = d.look, sep = e.id === 'sep26';
   // up to three prints on the wire: the edition's covers, topped up from its photo wall (October: Maa Durga)
   const picks = [...d.articles.filter((a) => a.cover).map((a) => ({ src: cover(a), color: tagOf(a).color })),
@@ -137,6 +159,7 @@ function articleCard(e, a) {
 // it, in its look. So a scheduled edition (data/editions.js `live`) has its own ready, unused until it goes live.
 const SHOWN = EDITIONS.filter((e) => !e.draft || e.until); // live and scheduled ones (not plain drafts)
 function mainCard(top) {
+  if (editionId(top) === 'dec26') return winterCard(SHOWN.find((e) => e.number === top));
   // a few editions fan wide; more fan tighter (spacing and tilt shrink) so the fan stays clear of the name
   const eds = SHOWN.filter((e) => e.number <= top), L = editionData(top).look, F = L.fonts;
   const n = eds.length, gap = n <= 2 ? 235 : 440 / (n - 1), tilt = n <= 2 ? 10 : 18 / Math.max(1, (n - 1) / 2) / 2, mid = n <= 2 ? 790 : 860;

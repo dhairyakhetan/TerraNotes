@@ -21,16 +21,16 @@ const page = await browser.newPage();
 let n = 0;
 for (const file of lists) {
   const { default: items } = await import(pathToFileURL(join(ROOT, 'tools/art', file)).href);
-  for (const { out, w, h, svg } of items) {
+  for (const { out, w, h, svg, clear } of items) { // clear: a see-through background, its alpha's quality (.webp only)
     await page.setViewportSize({ width: w, height: h });
-    await page.setContent(`<!doctype html><html><head><style>${fontsCss} html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
+    await page.setContent(`<!doctype html><html><head><style>${fontsCss} html,body{margin:0;background:${clear ? 'transparent' : '#000'}}</style></head><body>${svg}</body></html>`);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(80);
-    const png = await page.screenshot({ clip: { x: 0, y: 0, width: w, height: h } });
+    const png = await page.screenshot({ clip: { x: 0, y: 0, width: w, height: h }, omitBackground: !!clear });
     const dest = join(ROOT, out);
     mkdirSync(dirname(dest), { recursive: true });
     const img = sharp(png);
-    if (out.endsWith('.webp')) await img.webp({ quality: 82 }).toFile(dest); else await img.jpeg({ quality: 84, mozjpeg: true }).toFile(dest);
+    if (out.endsWith('.webp')) await img.webp({ quality: 82, ...(clear && { alphaQuality: clear }) }).toFile(dest); else await img.jpeg({ quality: 84, mozjpeg: true }).toFile(dest);
     console.log(`${out} ${w}x${h}`);
     n++;
   }

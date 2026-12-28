@@ -34,6 +34,21 @@ html[data-edition="dec26"] .web .page-sheet,:host([data-edition="dec26"]) .web .
 @keyframes dec-flow{from{translate:-1440px 0}to{translate:0 0}}
 .dec-glint{opacity:.3;transform-origin:50% 0;animation:dec-glint 3s ease-in-out infinite alternate}
 @keyframes dec-glint{from{opacity:.14;scale:.7 .86}to{opacity:.42;scale:1.25 1}}
+.dec-path{animation:dec-path 2.7s ease-in-out infinite alternate}
+@keyframes dec-path{from{opacity:.18;scale:.8 1}to{opacity:.62;scale:1.1 1}}
+/* the opening (Opening.jsx): the magazine rocks on the water, rings spread where it lands and where it waits, the arrow
+   nudges; the contents' lines turn blue under the pointer */
+.dec-bob{animation:dec-bob 2.6s ease-in-out infinite alternate}
+@keyframes dec-bob{from{translate:0 -7px;rotate:-1.4deg}to{translate:0 7px;rotate:1.4deg}}
+.dec-splash{opacity:0;animation:dec-splash .9s cubic-bezier(.2,.7,.4,1) both}
+@keyframes dec-splash{from{scale:.3;opacity:.95}to{scale:1.7;opacity:0}}
+.dec-ring{opacity:0;animation:dec-ring 3.8s ease-out infinite}
+@keyframes dec-ring{from{scale:.7;opacity:.55}to{scale:1.9;opacity:0}}
+.dec-point{animation:dec-point .9s ease-in-out infinite alternate}
+@keyframes dec-point{from{translate:4px -5px}to{translate:-3px 4px}}
+.dec-hint{animation:dec-hint .35s ease-out both}
+@keyframes dec-hint{from{opacity:0}}
+.dec-line:hover span:first-child{color:var(--hand)}
 .winter-head em{color:var(--hand)}
 .dec-fall{animation:dec-fall linear infinite}
 @keyframes dec-fall{from{translate:0 -10vh}to{translate:24px 110vh}}
@@ -59,6 +74,8 @@ html[data-edition="dec26"] .winter-swipe,:host([data-edition="dec26"]) .winter-s
 html[data-edition="dec26"] .web .winter .art-scroller,:host([data-edition="dec26"]) .web .winter .art-scroller{height:494px !important}
 html[data-edition="dec26"] .web .winter [data-ruled=""],:host([data-edition="dec26"]) .web .winter [data-ruled=""]{top:972px !important}
 /* the web photo wall: one string of lights with all five photos on it, in a 600px panel */
+/* it only fades in (no rise), so a link to it lands exactly */
+html[data-edition="dec26"] .winter #photos.reveal,:host([data-edition="dec26"]) .winter #photos.reveal{translate:none}
 html[data-edition="dec26"] .web .winter #photos,:host([data-edition="dec26"]) .web .winter #photos{height:600px !important}
 html[data-edition="dec26"] .web .winter #photos>svg:first-child,:host([data-edition="dec26"]) .web .winter #photos>svg:first-child{translate:0 -160px}
 html[data-edition="dec26"] .web .winter #photos>svg g path:nth-child(2),:host([data-edition="dec26"]) .web .winter #photos>svg g path:nth-child(2),

@@ -98,15 +98,63 @@ function riverNight() {
   return svg(PW, PH, `${rect(0, 0, PW, PH, 'url(#s)')}${stars(r, 140, PW, 420, C.ivory)}${moon(260, 180, 60)}${rect(0, 470, PW, 30, '#121828')}${far}
 ${water(r, { y: 500, w: PW, h: PH, fill: C.deep, ripple: '#F2B65555', n: 70 })}`, { defs: sky() });
 }
-// the home page's hero (WinterHome.jsx): Calcutta at night, the Howrah bridge over the river, in icy light. Only what holds
-// still: the twinkling stars and the flowing water are drawn over it by River.jsx
-function hero() {
-  const r = rng(61), w = 1600, h = 800;
-  return svg(w, h, `${rect(0, 0, w, h, 'url(#s)')}${stars(r, 60, w, 300, C.ivory)}
-${skyline(r, { x1: w, y: 640, hMin: 80, hMax: 240, fill: '#16305F', lit: C.amber, litChance: 0.14 })}
-<g transform="translate(0 168.5) scale(1 .75)">${howrah(130, 1470, 674, { ink: '#7FA7E6', lw: 7 })}</g>
-${skyline(r, { x1: w, y: 674, hMin: 24, hMax: 96, fill: C.deep, lit: C.frost, litChance: 0.16 })}
-${water(r, { y: 672, w, h, fill: '#0D2149', ripple: '#9FD4FA66', n: 0 })}`, { defs: sky() });
+// the home page's hero (WinterHome.jsx, Scene) and the link previews: the Howrah Bridge at night, drawn from its elevation
+// (commons.wikimedia.org/wiki/File:Howrah-elevation.svg): anchor arms of 99.1 m, 457.5 m between the towers, a straight
+// lower chord, the top one swooping from tower to tower, K-shaped bracing, and the road hung under it all. Its height is
+// stretched (`v`) so it holds a screen. Only the bridge and the far bank, on nothing: the sky, moon, stars and water are
+// layers of their own. TOPS: the top chord's panel points from the west end to the middle, [x, y] on that drawing, where
+// the towers stand at 277 and 1206, the lower chord at 145, the road at 165 and the river at 181.
+const TOPS = [[73, 118], [125, 90], [175, 62], [225, 34], [277, 5], [331, 26], [383, 43], [436, 60], [480, 71], [524, 81], [567, 88], [611, 93], [655, 95], [698, 96], [741.5, 96]];
+function bridge({ x0, x1, water: wy, v, lw }) {
+  const u = (x1 - x0) / 929, X = (x) => (x0 + (x - 277) * u).toFixed(1), Y = (y) => (wy + (y - 181) * u * v).toFixed(1);
+  const line = (a, b, c, d) => `M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}`;
+  let chords = '', web = '', road = '';
+  for (const m of [(x) => x, (x) => 1483 - x]) { // the west half, then its mirror
+    TOPS.forEach(([x, y], i) => {
+      if (i) chords += line(m(TOPS[i - 1][0]), TOPS[i - 1][1], m(x), y);
+      if (i !== 4) web += line(m(x), y, m(x), 145);
+      if (i > 4) road += line(m(x), 145, m(x), 165);
+      const near = TOPS[i < 4 ? i + 1 : i - 1]; // the panel point one nearer the tower
+      if (i === 4) return;
+      const mid = (y + 145) / 2, half = (x + near[0]) / 2;
+      web += line(m(near[0]), near[1], m(x), mid) + line(m(x), mid, m(near[0]), 145) + line(m(half), (mid + 145) / 2, m(half), 145);
+      if (i > 4) road += line(m(half), 145, m(half), 165);
+    });
+  }
+  chords += line(73, 145, 1410, 145);
+  const g = (d, w, c, extra = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${(w * lw).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+  const truss = (c) => g(web, 0.62, c) + g(chords, 1.15, c);
+  const tower = [277, 1206].map((x) => `<path d="M${X(x - 4)} ${Y(1)}H${X(x + 4)}L${X(x + 6)} ${Y(172)}H${X(x - 6)}Z" fill="#DCE6F4"/><path d="M${X(x - 20)} ${Y(174)}L${X(x - 10)} ${Y(168)}H${X(x + 10)}L${X(x + 20)} ${Y(174)}V${Y(181)}H${X(x - 20)}Z" fill="${C.sky2}"/>`).join('');
+  const ends = [73, 1410].map((x) => `<path d="M${X(x - 14)} ${Y(156)}L${X(x)} ${Y(147)}L${X(x + 14)} ${Y(156)}V${Y(181)}H${X(x - 14)}Z" fill="${C.sky2}"/>`).join('');
+  const lamps = Array.from({ length: 53 }, (_, i) => `<circle cx="${X(277 + i * 929 / 52)}" cy="${Y(162)}" r="${(lw * 0.6).toFixed(2)}"/>`).join('');
+  const all = `<g transform="translate(${(11 * u).toFixed(1)} ${(-3 * u * v).toFixed(1)})" opacity=".45">${truss(C.sky2)}</g>
+${ends}${truss('url(#lit)')}${g(road, 0.55, C.blue)}${g(line(-400, 165, 1883, 165), 1.7, '#BFD8F5')}${tower}<g fill="${C.moon}">${lamps}</g>`;
+  return { top: Number(Y(5)), all };
+}
+// w × h: the drawing's size in the page's px; k: how many picture px to one of those
+function hooghly({ w, h, river, k, towers, v, lw, tall }) {
+  const r = rng(61), wy = h - river, b = bridge({ x0: towers[0], x1: towers[1], water: wy, v, lw });
+  const bank = `${skyline(r, { x1: w, y: wy, hMin: tall * 0.35, hMax: tall, fill: '#16305F', lit: C.amber, litChance: 0.12, step: [tall * 0.28, tall * 0.8] })}
+${skyline(r, { x1: w, y: wy, hMin: tall * 0.08, hMax: tall * 0.24, fill: C.deep, lit: C.frost, litChance: 0.1, step: [tall * 0.2, tall * 0.7] })}`;
+  const defs = `<linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" y1="${b.top}" x2="0" y2="${wy}"><stop offset="0" stop-color="${C.blue}"/><stop offset="1" stop-color="#DCE6F4"/></linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17356B"/><stop offset="1" stop-color="${C.deep}"/></linearGradient>
+<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="${wy}" x2="0" y2="${wy + river * 0.8}"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="under"><rect y="${wy}" width="${w}" height="${river}" fill="url(#fade)"/></mask>
+<filter id="wet" x="-5%" width="110%"><feGaussianBlur stdDeviation="${lw * 0.9} ${lw * 0.35}"/></filter><filter id="halo"><feGaussianBlur stdDeviation="${lw * 3}"/></filter>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w * k}" height="${h * k}" viewBox="0 0 ${w} ${h}" style="display:block"><defs>${defs}</defs>
+${bank}<g filter="url(#halo)" opacity=".4">${b.all}</g>${b.all}
+${rect(0, wy, w, river, 'url(#deep)')}<g mask="url(#under)"><g transform="translate(0 ${wy * 1.72}) scale(1 -.72)" filter="url(#wet)">${b.all}</g></g></svg>`;
+}
+// the full moon over it: its seas as soft patches, lit a little from the left
+function fullMoon() {
+  const sea = (x, y, rx, ry, a, o = 0.5) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${x} ${y})" opacity="${(o * 0.8).toFixed(2)}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" style="display:block"><defs>
+<radialGradient id="air"><stop offset=".48" stop-color="${C.moon}" stop-opacity=".34"/><stop offset=".7" stop-color="${C.amber}" stop-opacity=".1"/><stop offset="1" stop-color="${C.amber}" stop-opacity="0"/></radialGradient>
+<radialGradient id="ball" cx=".38" cy=".36" r=".72"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="${C.moon}"/><stop offset="1" stop-color="${C.frost}"/></radialGradient>
+<clipPath id="disc"><circle cx="300" cy="300" r="150"/></clipPath><filter id="soft"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<circle cx="300" cy="300" r="300" fill="url(#air)"/><circle cx="300" cy="300" r="150" fill="url(#ball)"/>
+<g clip-path="url(#disc)"><g fill="${C.mute}" filter="url(#soft)">${sea(244, 236, 44, 34, -20)}${sea(312, 226, 27, 23, 10)}${sea(348, 262, 32, 25, 30)}${sea(392, 238, 15, 20, 0, 0.45)}${sea(376, 304, 25, 18, 50, 0.4)}${sea(214, 312, 42, 58, 12, 0.42)}${sea(272, 356, 32, 21, 0, 0.34)}</g>
+<g fill="#FFFFFF" opacity=".85" filter="url(#soft)"><circle cx="292" cy="414" r="10"/><circle cx="236" cy="290" r="7"/></g></g></svg>`;
 }
 
 // the magazine cover in the hero (WinterHome.jsx): the last tram coming up a foggy street, the Victoria Memorial and a
@@ -130,7 +178,9 @@ ${lamp(172)}${lamp(508)}${tram}`, { defs: sky() });
 }
 
 export default [
-  { out: `public${D}/winter/skyline.webp`, w: 1600, h: 800, svg: hero() },
+  { out: `public${D}/winter/skyline.webp`, w: 2400, h: 800, clear: 60, svg: hooghly({ w: 1440, h: 480, river: 150, k: 5 / 3, towers: [350, 1090], v: 1.6, lw: 3.6, tall: 130 }) },
+  { out: `public${D}/winter/skyline-phone.webp`, w: 1170, h: 1080, clear: 60, svg: hooghly({ w: 390, h: 360, river: 206, k: 3, towers: [40, 350], v: 2, lw: 1.7, tall: 62 }) },
+  { out: `public${D}/winter/moon.webp`, w: 600, h: 600, clear: 100, svg: fullMoon() },
   { out: `public${D}/winter/cover-art.webp`, w: 680, h: 720, svg: coverScene() },
   { out: `public${D}/articles/the-longest-night/cover.jpg`, w: W, h: H, svg: longest() },
   { out: `public${D}/articles/notes-from-a-rooftop/cover.jpg`, w: W, h: H, svg: rooftop() },

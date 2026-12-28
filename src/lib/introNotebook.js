@@ -1,10 +1,12 @@
 import { stripBase } from './base.js';
-import { gamesOf, isDemoPath } from './routes.js';
+import { editionAt, gamesOf, isDemoPath } from './routes.js';
+import { editionId, editionOf } from '../data/editions.js';
 
 // When the opening notebook animation (shared/IntroNotebook.jsx) plays: on a first visit, again 2½ hours after it was
 // last seen, on a hard refresh (Ctrl/Cmd+Shift+R), and always with ?intro in the address (the ?intro is then dropped).
 // Automated browsers (tests, crawlers) never get it.
-const KEY = 'aq-intro';
+// An edition with its own opening (data/editions.js `opening`) keeps its own count, so it plays even just after the notebook.
+const key = () => { const n = editionAt(stripBase(location.pathname)); return editionOf(n).opening ? `aq-intro-${editionId(n)}` : 'aq-intro'; };
 export const INTRO_TTL = 2.5 * 60 * 60 * 1000; 
 
 // A hard refresh re-downloads everything: this script arrived over the network in full rather than from the cache.
@@ -36,7 +38,7 @@ function decide() {
       return true;
     }
     if (navigator.webdriver) return false;
-    return Date.now() - (Number(localStorage.getItem(KEY)) || 0) > INTRO_TTL || hardRefresh();
+    return Date.now() - (Number(localStorage.getItem(key())) || 0) > INTRO_TTL || hardRefresh();
   } catch {
     return false; // no storage (some private modes): don't replay it on every page
   }
@@ -44,5 +46,5 @@ function decide() {
 
 export function introSeen() {
   pending = false;
-  try { localStorage.setItem(KEY, String(Date.now())); } catch { /* private mode */ }
+  try { localStorage.setItem(key(), String(Date.now())); } catch { /* private mode */ }
 }
