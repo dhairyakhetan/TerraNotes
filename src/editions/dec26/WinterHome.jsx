@@ -121,14 +121,14 @@ function Cover({ web, s, pic, number, note, style }) {
 // the night: one screen, whatever its height. Web: the title over the issue, the list and "read more" on its left, the
 // countdown hanging on its right. Phone: the title, the issue with the countdown beside it, the list over the river.
 // While the opening plays (Opening.jsx) the night is all there is, its moon big and near; the rest fades in as it ends.
-// the phone's READ MORE and Buddy's button (look.css .buddy-call), side by side in the middle: how far up from the hero's
-// foot, how wide Buddy's is, and the space between
+// the phone's READ MORE, in the middle, and Buddy's button (look.css .buddy-call) level with it at the right edge: how far
+// up from the hero's foot they are, and where Buddy's starts
 const rowUp = (room) => Math.round(Math.max(50, Math.min(84, room - 540)));
-const BUDDY = { w: 52, gap: 16, left: 265 };
+const BUDDY = 390 - 18 - 52;
 function Hero({ web, room, number, opening, ready }) {
   const title = web ? Math.round(Math.max(104, Math.min(150, room * 0.19))) : 62;
   const under = web ? 14 + title * 1.05 : 84; // where the issue starts
-  const s = web ? Math.min(1.12, (room - under - 40) / 500) : 250 / 340;
+  const s = web ? Math.min(1.12, (room - under - 40) / 500) : 230 / 340; // (phones: its pages end clear of the swinging countdown)
   // (phones: what the title, the buttons, 16px between and the magazine's own 122px of words and shadow leave)
   const pic = web ? 360 * s : Math.max(170, Math.min(272, room - rowUp(room) - 52 - 16 - under - 122));
   const foot = web ? 0 : Math.min(64, Math.max(22, room - 540)); // a tall phone's river is taller
@@ -159,7 +159,7 @@ function Hero({ web, room, number, opening, ready }) {
       <div aria-hidden="true" style={{ position: "absolute", inset: "0" }}>
         <Stars h={Math.round(room * 0.7)} />
         <div style={{ position: "absolute", inset: "0", ...shown }}>
-        <Moon {...(web ? { x: 992, y: Math.max(196, bank - 312), r: 74 } : { x: 322, y: bank - 128, r: 34 })} near={on} web={web} transition={near} />
+        <Moon {...(web ? { x: 992, y: Math.max(196, bank - 312), r: 74 } : { x: 322, y: Math.max(bank - 128, 276), r: 34 })} near={on} web={web} transition={near} />
         <img src={art(web ? 'skyline' : 'skyline-phone')} alt="" width={web ? 2400 : 1170} height={web ? 800 : 1080} fetchPriority="high" style={{ position: "absolute", left: "0", bottom: `${water - (web ? 150 : 206)}px`, width: "100%", height: "auto" }} />
         <River h={water} web={web} moon={992 / 14.4} quiet={!web && !on} />
         </div>
@@ -167,7 +167,7 @@ function Hero({ web, room, number, opening, ready }) {
       <div style={rest}>
       <h1 style={{ position: "absolute", left: web ? "0" : "18px", right: "0", top: web ? "14px" : "12px", margin: "0", textAlign: web ? "center" : "left", fontFamily: FONT.body, fontWeight: "600", fontSize: `${title}px`, lineHeight: "1.05", letterSpacing: web ? "-3px" : "-1.5px", color: "var(--card)", textShadow: GLOW }}>terranotes</h1>
       {/* the countdown hangs from the section's top edge */}
-      <CountdownTag web={web} string={web ? Math.round(room * 0.34) : 92} style={{ left: web ? "1106px" : "280px", top: "0" }} />
+      <CountdownTag web={web} string={web ? Math.round(room * 0.34) : 84} style={{ left: web ? "1106px" : "280px", top: "0" }} />
       </div>
       <Magazine web={web} room={room} water={water} w={340 * s} left={web ? 720 - 170 * s : 18} top={under + (web ? 12 : 0)} opening={opening}>
         <Cover web={web} s={s} pic={pic} number={number} note={web ? 14 * s : 12} />
@@ -180,7 +180,7 @@ function Hero({ web, room, number, opening, ready }) {
           <div style={{ marginTop: "24px" }}>{more}</div>
         </nav>
       ) : (
-        <div style={{ position: "absolute", left: "0", right: `${BUDDY.w + BUDDY.gap}px`, bottom: `${row}px`, textAlign: "center" }}>{more}</div>
+        <div style={{ position: "absolute", left: "0", right: "0", bottom: `${row}px`, textAlign: "center" }}>{more}</div>
       )}
       {web && [[62, 96, 22, 0], [62, 40, 22, -0.9], [46, 76, 70, -1.7]].map(([z, right, bottom, delay]) => <Sparkle key={right} s={z} delay={delay} style={{ right: `${right}px`, bottom: `${bottom}px` }} />)}
       </div>
@@ -263,7 +263,7 @@ export default function WinterHome() {
   const body = (
     <div id="top" ref={page} className={web ? 'winter' : 'winter page-home'} style={{ "--more": `${more}px`, position: "relative", width: `${web ? 1440 : 390}px`, margin: "0 auto", overflow: "clip", background: "var(--page)", fontFamily: FONT.body, color: "var(--ink)" }}>
       {web ? <WebHeader /> : <PhoneHeader current="home" />}
-      {!on && (web ? <WebBuddy /> : <PhoneBuddy at={{ left: BUDDY.left - 13, top: 64 + room - rowUp(room) - 52 - 30 }} />)}
+      {!on && (web ? <WebBuddy /> : <PhoneBuddy at={{ left: BUDDY - 13, top: 64 + room - rowUp(room) - 52 - 30 }} />)}
       {!on && <EditionPills web={web} />}
 
       <Hero web={web} room={room} number={edition.number} opening={opening} ready={ready} />

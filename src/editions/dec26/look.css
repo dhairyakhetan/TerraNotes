@@ -22,6 +22,8 @@ html[data-edition="dec26"] .web .page-sheet,:host([data-edition="dec26"]) .web .
 @keyframes dec-sway{from{rotate:-4deg}to{rotate:4deg}}
 .dec-tag{transform-origin:50% 0;animation:dec-tag 4.2s ease-in-out infinite alternate}
 @keyframes dec-tag{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.page-home .dec-tag{animation-name:dec-tag-phone}
+@keyframes dec-tag-phone{from{rotate:-1.2deg}to{rotate:1.2deg}}
 .dec-twinkle{animation:dec-twinkle 2.6s ease-in-out infinite alternate}
 @keyframes dec-twinkle{from{scale:.7;rotate:-10deg;opacity:.7}to{scale:1.08;rotate:10deg;opacity:1}}
 .dec-steam{animation:dec-steam 4s ease-in-out infinite}
@@ -50,7 +52,7 @@ html[data-edition="dec26"] .winter-item,:host([data-edition="dec26"]) .winter-it
 html[data-edition="dec26"] .web .winter-item:hover,:host([data-edition="dec26"]) .web .winter-item:hover{scale:1.04}
 html[data-edition="dec26"] .web .winter-link:hover,:host([data-edition="dec26"]) .web .winter-link:hover{text-decoration:underline !important;text-underline-offset:6px}
 html[data-edition="dec26"] .winter .buddy-note,:host([data-edition="dec26"]) .winter .buddy-note{color:#BFE0F7 !important}
-/* on phones Buddy's button stands beside READ MORE and matches it (white, ink edge, hard blue shadow), with a note
+/* on phones Buddy's button stands at the right edge, level with READ MORE, and matches it (white, ink edge, hard blue shadow), with a note
    under it; once called, he floats there, his "tap him" under him too, light over the river */
 html[data-edition="dec26"] .page-home .buddy-call,:host([data-edition="dec26"]) .page-home .buddy-call{position:relative;width:52px !important;height:52px !important;opacity:1;background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--red);transition:translate 100ms ease-out,box-shadow 100ms ease-out;transform:none}
 html[data-edition="dec26"] .page-home .buddy-call:active,:host([data-edition="dec26"]) .page-home .buddy-call:active{translate:3px 3px;box-shadow:1px 1px 0 var(--red)}
