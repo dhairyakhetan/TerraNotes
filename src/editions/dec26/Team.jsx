@@ -234,7 +234,7 @@ function Profile({ sel, at, L, color, edition, web, anim, leaving, hidden, cardR
         </div>
         {(writes || sel.instagram) && (
           <div style={{ display: "flex", flexWrap: both ? "nowrap" : "wrap", gap: "12px", paddingRight: sel.badge && !both ? "40px" : "0" }}>
-            {writes && <Link className={btn} to={byLink(sel.name, edition.number)} onClick={web ? close : undefined} style={{ "--c": "var(--yellow)", minHeight: "44px", padding: both ? "0 10px" : "0 18px", ...grow, display: "flex", alignItems: "center", background: "var(--ink)", color: "var(--card)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--yellow)", ...btnText }}>Their articles</Link>}
+            {writes && <Link className={btn} to={byLink(sel.name, edition.number)} onClick={close} style={{ "--c": "var(--yellow)", minHeight: "44px", padding: both ? "0 10px" : "0 18px", ...grow, display: "flex", alignItems: "center", background: "var(--ink)", color: "var(--card)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--yellow)", ...btnText }}>Their articles</Link>}
             {sel.instagram && <a className={btn} href={instagramUrl(sel.instagram)} target="_blank" rel="noreferrer" style={{ "--c": "var(--ink)", minHeight: "44px", padding: both ? "0 10px" : "0 14px", ...grow, display: "flex", alignItems: "center", background: "var(--card)", color: "var(--ink)", border: "2px solid var(--ink)", boxShadow: "4px 4px 0 var(--ink)", ...btnText, textTransform: "none" }}><span style={{ fontFamily: FONT.body, fontSize: "13px", letterSpacing: "0", marginRight: "1px" }}>@</span>{`${sel.instagram} ↗`}</a>}
           </div>
         )}
