@@ -1,82 +1,146 @@
-// December 2026's articles, in order (the order sets their numbers, 01, 02…, and the "next on the line" chain), and the
-// tags they use (tag colours: color = the tag, ink = text on it). Every field is explained at the top of
-// src/data/articles.js. PLACEHOLDERS: these six pieces are stand-ins written to fill the design (no writer, author:
-// null) until the writing team's December pieces arrive; replace each one whole, keeping the writers' text verbatim.
-// Covers (900 × 1200) are drawn by tools/art/dec26.mjs into public/editions/dec26/articles/<slug>/, with their WebP
-// copies (tools/make-card-covers.mjs).
+// December 2026's stories and poems, in order (the order sets their numbers, 01, 02…, and the "next on the line" chain),
+// and the tags they use (tag colours: color = the tag, ink = text on it). Every field is explained at the top of
+// src/data/articles.js. All six are made up: winter-night tales by Dhairya Khetan, three in prose (tag Story) and three
+// rhyming ones (Poetry; a \n breaks the line inside a stanza). Covers (900 × 1200 paintings) are in
+// public/editions/dec26/articles/<slug>/, with their WebP copies (tools/make-card-covers.mjs).
 
-// icy colours: blues and silvers
+// icy colours: blues
 export const TAGS = {
-  Essay: { color: '#1B3F8B', ink: '#FFFFFF' },
-  'Field notes': { color: '#1F7596', ink: '#FFFFFF' },
-  Reportage: { color: '#2F6BD0', ink: '#FFFFFF' },
+  Story: { color: '#1B3F8B', ink: '#FFFFFF' },
   Poetry: { color: '#BFE0F7', ink: '#0F2142' },
-  Prose: { color: '#C3CEDD', ink: '#0F2142' },
-  Dispatch: { color: '#4F5FC4', ink: '#FFFFFF' },
 };
 
-const D = 'Dec 2026';
-const cover = (slug) => `/editions/dec26/articles/${slug}/cover.jpg`;
+const piece = (slug, a) => ({ slug, cover: `/editions/dec26/articles/${slug}/cover.jpg`, author: 'Dhairya Khetan', date: 'Dec 2026', ...a });
 
 export const ARTICLES = [
-  {
-    slug: 'the-longest-night', tag: 'Essay', title: 'The Longest Night', dek: 'on 21 December, and what we do with the extra dark', cover: cover('the-longest-night'), alt: 'a crescent moon over dark rooftops, one window lit', author: null, featured: true, date: D, readTime: '3',
+  piece('the-last-tram-home', {
+    tag: 'Story', title: 'The Last Tram Home', dek: 'it comes once a year, and it doesn’t take money', alt: 'a painting of one lit yellow tram crossing the Howrah Bridge at night, a full moon above and an empty boat on the bank', featured: true, readTime: '3',
     body: [
-      'On the twenty-first the sun set before most of us had left school. By the time I reached home the street lamps were already on, and the sky over the water tank on our roof had gone from orange to a blue so dark it looked painted.',
-      'I used to think of the solstice as a date in a geography textbook. This year I noticed it in my body first. I was hungry earlier. I wanted the lights on at five. My sister started calling dinner "supper", as if the word itself could make the evening longer.',
-      'There is a kind of permission in a long night. Nobody expects much from you at seven when it feels like ten. You can sit with a book you are not being tested on, or lie on the floor and listen to the pressure cooker next door, and it counts as an evening well spent.',
-      { quote: 'Nobody expects much from you at seven when it feels like ten.' },
-      'From here the days get longer, a minute or two at a time. You will not notice it until some evening in January when you look up from your desk and the sky is still light. Until then, I am keeping the lamp on and the window open a crack, because the cold air smells like smoke and oranges, and that only happens now.',
+      'Rini missed the ten-forty by the length of one shoelace.',
+      'She’d stopped to tie it outside the sweet shop, and when she looked up the tram was already turning the corner with its two back lights on, like someone leaving a party without saying bye. So she sat down at the stop with her tuition bag on her knees and the fog coming up the road from the river, and she waited, because if you wait for a thing long enough it sometimes gets embarrassed and shows up.',
+      'It showed up at five past twelve.',
+      'It was lit up yellow from end to end and it made no noise at all. The door folded open. A conductor leaned out, in a coat with brass buttons and a monkey cap.',
+      '“Rini,” he said, running a finger down a list. “You’re late. So are we. Come, come.”',
+      'Inside it was warm and it smelled of oranges. There were three other people. An old man had a birdcage on his lap with no bird in it. A woman in a red-bordered saree was holding a tiffin carrier with both hands so it wouldn’t spill. A boy about Rini’s age had on a football jersey so old that the number had come off.',
+      '“I’ve only got a ten,” said Rini.',
+      '“We don’t take money,” said the conductor. “Tell me one thing you miss.”',
+      'She thought about it while the shops went by, all shut, all silver. She could have said something big. What came out was, “The light in our old kitchen. It used to buzz.”',
+      'He wrote that down and punched her a ticket. “Fourth stop.”',
+      'The tram went up onto the bridge. Trams don’t go over the bridge any more. Everyone knows that, and her father said so every single time they got stuck on it in a taxi. But the rails were there, shining, and the steel went by overhead in big crosses, and far below them the river had the moon in it, and one small boat.',
+      'At the first stop there was only a door, a green one, standing by itself in the fog. The old man got up and whistled. Something behind the door whistled back, and he went in so fast he forgot the cage.',
+      'At the second there was the smell of luchi frying, and a whole crowd of voices shouting that she was late, sit, sit, what have you brought. The woman went down the steps already laughing.',
+      'At the third it was raining, just there, on one small muddy field. The boy with no number ran out into it and didn’t look round.',
+      '“Fourth,” said the conductor.',
+      'It was the old kitchen. She could see it from the step: the blue tiles, the calendar from the chemist’s, her mother at the stove with her hair still long, humming something and getting the tune wrong. The tube light buzzed. Rini stood there with one foot on the tram.',
+      '“You can go in,” he said. “Most people stay till the tea’s done.”',
+      'So she did. She sat up on the counter, where she wasn’t allowed. Her mother handed her a cup without asking what she was doing there, and they didn’t talk about anything much, and the tea was far too sweet, which was how it used to be.',
+      'When it was finished she rinsed the cup and went back out.',
+      'The tram put her down at the end of her own lane. “Same time tomorrow?” she asked.',
+      '“God, no,” said the conductor. “Once a year. We’d never get any sleep.” And the two back lights went off into the fog, turned a corner that had never been there before, and were gone.',
+      'Her mother opened the door in a shawl, with her hair short and her phone in her hand and eleven missed calls to talk about. Rini let her finish.',
+      '“Ma,” she said then, “can you make tea?”',
+      '“At one in the morning?”',
+      '“With too much sugar.”',
+      'Her mother looked at her for a while. Then she went and put the kitchen light on. It’s a new one, and it doesn’t buzz. But she hummed while the water boiled, and she got the tune wrong.',
     ],
-  },
-  {
-    slug: 'notes-from-a-rooftop', tag: 'Field notes', title: 'Notes From a Rooftop at 2 a.m.', dek: 'what the city sounds like when it thinks nobody is listening', cover: cover('notes-from-a-rooftop'), alt: 'a rooftop at night with a water tank, a clothesline and stars', author: null, date: D, readTime: '2',
+  }),
+  piece('the-boatman-and-the-moon', {
+    tag: 'Poetry', title: 'The Boatman and the Moon', dek: 'a poem about the night she slipped', alt: 'a painting of an old boatman sharing his tea and his patchwork quilt with the full moon, who is sitting in his boat', readTime: '1',
     body: [
-      'I could not sleep, so I took a blanket up to the roof and wrote down everything I heard for an hour.',
-      { log: [['PLACE', 'a roof, north Kolkata'], ['TIME', '2:00 to 3:00 a.m.'], ['TEMPERATURE', 'blanket weather']] },
-      '2:04. A dog three lanes over, answered by another, then a long argument between them that nobody wins.',
-      '2:15. A train horn from somewhere past the canal. It sounds closer at night. My father says that is because the air is colder and carries sound further, and I have decided to believe him.',
-      '2:31. A scooter with a bad silencer. A man singing half a film song and forgetting the rest.',
-      '2:58. Nothing at all for almost a minute. I did not know the city could do that.',
+      'Old Shibu rowed the midnight boat\nwhen nobody would ride,\nwith tea, a lamp, a patchwork quilt\nand fog on either side.',
+      'One night he felt the small boat dip\nas if a guest had come,\nand there, as round as any plate\nand cold enough to numb,',
+      'the moon was sitting in the stern\nwith river in her hair.\n“I slipped,” she said. “I’m awfully late.\nCould you take me back up there?”',
+      'He scratched his cap. He checked the sky,\nthe hole where she had been.\n“I only go to Howrah, miss.”\n“Then that’s where I’ll begin.”',
+      'He gave her half the patchwork quilt,\nhe gave her all the tea.\nShe told him what the rooftops say\nand how it looks, the sea.',
+      'He told her of a girl he’d loved\nwho’d moved to Malda town,\nand how he still looked up some nights.\nShe said, “And I looked down.',
+      '“She has a window facing east,\na lemon tree, a cat.\nShe hums that rowing song of yours.\nI thought I’d tell you that.”',
+      'He didn’t speak till Howrah ghat.\nHe tied the rope up slow.\nThe bridge leaned all its ladders up\nand showed her where to go.',
+      'She climbed it, silver, rung by rung,\npast rivet, bird and beam,\nand took her place, and all the town\nrolled over in its dream.',
+      'Now Shibu rows the midnight boat\nand no one thinks it’s odd\nhe keeps two cups, and pours them both,\nand gives the sky a nod.',
+      'And if the moon is late some night,\ndon’t worry. Let her be.\nShe’s somewhere out past Bagbazar\nand finishing her tea.',
     ],
-  },
-  {
-    slug: 'what-the-year-kept', tag: 'Reportage', title: 'What the Year Kept', dek: 'four people, one object each from 2026', cover: cover('what-the-year-kept'), alt: 'four small objects on a dark table: a ticket, a key, a shell and a pressed flower', author: null, date: D, readTime: '4',
+  }),
+  piece('the-lamp-across-the-lane', {
+    tag: 'Story', title: 'The Lamp Across the Lane', dek: 'forty-one stairs, one lamp, and somebody who is bad at directions', alt: 'a painting of a girl and her grandmother holding up a lamp on a foggy rooftop, and a second lamp answering from the dark house opposite', readTime: '3',
     body: [
-      'We asked four people from around the school to bring one thing they had kept from this year, and to tell us why it was still in their bag, drawer or pocket.',
-      { h2: 'A bus ticket' },
-      '"It is from the first time I went to the library on my own. I could have taken a cab. I wanted to see if I could do it." The ticket is soft from folding and the print has almost faded.',
-      { h2: 'A spare key' },
-      '"My grandmother gave it to me when she moved in with us. It does not open anything here. It opened her old flat."',
-      { h2: 'A shell from Mandarmani' },
-      '"Everyone else collected the big ones. I liked this one because it has a hole in it, like something tried and gave up."',
-      { h2: 'A pressed shiuli flower' },
-      '"From Pujo. It went brown in a week but I keep it in my diary anyway. I open to that page sometimes and it still smells a little."',
+      'On the first properly cold night of every December, Tuku’s grandmother climbed forty-one stairs with a hurricane lamp, set it on the east wall of the roof, and came down again without a word to anybody.',
+      'Tuku was nine the year she asked about it. “Who’s it for?”',
+      '“Someone who’s bad at directions,” said Dida.',
+      'The lamp looked out over the lane, a neem tree, and the tall house opposite, which had green shutters and a family of pigeons and had been locked up since before Tuku was born. Nobody ever came. In the morning the lamp would be burnt out with a moth inside it, and Dida would clean the glass with newspaper and put it away behind the pickle jars until next year.',
+      'The year Tuku was thirteen, Dida’s knees gave up on the stairs.',
+      '“Leave it,” she said from the bed. It was the night. You could smell it, smoke and oranges. “It’s a silly thing. Leave it this year.”',
+      'So of course Tuku took the lamp up.',
+      'It was harder than it looked. The wick sulked. The fog had come right up to the wall and sat down there like a cat. On the fifth match the flame stood up straight, and she put the lamp in its place, in the ring of soot it had made over all those years, and she was just turning to go when a light came on across the lane.',
+      'It was small and yellow, and it was in a window of the locked house.',
+      'Tuku did what anybody would do. She ducked. Then she stood up again, lifted her lamp as high as she could, and lowered it.',
+      'The other light went up. Then it came down.',
+      'She took all forty-one stairs in about nine jumps.',
+      'Dida didn’t tell her not to be silly. She went very still, and then she asked for her good shawl, the blue one. It took them twenty minutes to get to the roof, with Tuku pushing and Dida swearing at every landing in words Tuku had been told did not exist.',
+      '“We were eighteen,” said Dida, somewhere around stair thirty. “He lived there. We had a whole alphabet. Once up and down was hello. Twice was, is your father asleep? Then they sent him off to study, somewhere with snow. He said, keep a light on, I’ll find the lane.”',
+      '“And?”',
+      '“And I told you. Bad at directions.”',
+      'On the roof she took the lamp from Tuku and raised it herself. Hello.',
+      'For a while there was only fog. Then, across the lane, the light went up and down, and up and down again.',
+      '“He’s been asleep for thirty years, you donkey!” shouted Dida, and half the windows in the lane lit up to see who was making all that noise.',
+      'Tuku went down to put the tea on. She got out three cups. Forty-one stairs, she thought, and he’d have knees too, so there was time to find the good biscuits. Then she propped the front door open and stood her torch on the step, pointing at the green house, in case he got lost again on the way over.',
     ],
-  },
-  {
-    slug: 'fog-over-the-river', tag: 'Poetry', title: 'Fog Over the River', dek: 'a short poem for the first cold morning', cover: cover('fog-over-the-river'), alt: 'a bridge disappearing into fog over a dark river', author: null, date: D, readTime: '1',
+  }),
+  piece('the-girl-who-kept-the-fog', {
+    tag: 'Poetry', title: 'The Girl Who Kept the Fog', dek: 'a poem about a pet that leaks', alt: 'a painting of a girl at a bedroom window at night with a small white cloud of fog beside her, looking out at the river', readTime: '1',
     body: [
-      'The bridge forgets its other half\nsomewhere in the white.\nThe ferry hums like it is thinking.',
-      'A man on the ghat holds his tea\nwith both hands,\nas if it might leave.',
-      'I count the lamps across the water\nand lose them at four.\nThe river keeps the rest.',
+      'Mishti found a bit of fog\nasleep beside the gate.\nIt was the size of a smallish dog,\nand shivering, and late.',
+      'The rest had gone off with the sun\nat nine, the way they do,\nbut this one hadn’t learned to run\nand didn’t have a shoe.',
+      'She took it upstairs in her cap\nand hid it in a drawer.\nIt purred. It slept upon her lap.\nIt leaked along the floor.',
+      'It drank the steam off cups of tea,\nit blurred her spelling test,\nit tried the fan, the balcony,\nand loved the window best,',
+      'for every night it sat up there\nand pressed against the glass\nand watched the others comb their hair\nacross the river grass.',
+      'By Christmas Eve the thing had grown\ntoo big for any room.\nThe stairs, the cat, the telephone\nwent missing in the gloom.',
+      'Her father poured his morning tea\nand missed it, by a mile.\n“It’s rather white in here,” said he.\nShe didn’t dare to smile.',
+      'So Mishti took it by the hand\n(fog has one, if you try)\nand walked it down to where the land\nruns out, and said goodbye.',
+      'It stretched. It shook. It hugged her, cold,\nand left her lashes wet,\nthen went to join the big, the old,\nthe ones it hadn’t met.',
+      'And now on mornings thick as wool,\nwhen buses lose their way\nand ghats and lanes and roofs are full\nof nothing, soft and grey,',
+      'one piece of it climbs up the lane\nto someone that it knew.\nShe breathes a circle on the pane.\nIt breathes a circle too.',
     ],
-  },
-  {
-    slug: 'twelve-months-in-one-drawer', tag: 'Prose', title: 'Twelve Months in One Drawer', dek: 'clearing out a desk at the end of the year', cover: cover('twelve-months-in-one-drawer'), alt: 'an open desk drawer full of notes, pens and photographs, lit by a lamp', author: null, date: D, readTime: '3',
+  }),
+  piece('page-ninety-one', {
+    tag: 'Story', title: 'Page Ninety-One', dek: 'somebody has been writing in the margins', alt: 'a painting of an old blue book open on a boy’s lap in a night bus, and a man selling balloons in the fog outside the window', readTime: '3',
     body: [
-      'Every December I tell myself I will clean out my desk drawer, and every December I open it and lose an afternoon.',
-      'This year there were eleven pens, four of which worked. There was a timetable from January with the free periods circled twice. There was a chit from a friend that just said "LOOK AT HIS SOCKS", and I laughed out loud before I remembered whose socks.',
-      { checklist: [['throw away the dead pens', true], ['keep the chit', true], ['return the calculator', false], ['decide about the birthday cards', false]], title: 'the plan' },
-      'I threw away less than I meant to. The drawer closes now, mostly. I think that is the best a drawer can do.',
+      'The book cost Kabir forty rupees, and he only bought it because he’d been standing at the stall on College Street so long that it felt rude not to.',
+      'It was a book of sea stories with a blue cover and somebody’s tea on it. He started it on the bus home. On page ninety-one, in the margin, someone had written in pencil:',
+      '“If you’re reading this, what’s it like outside?”',
+      'Kabir looked out of the window. The bus was stuck. It was always stuck. He found a pen, and since nobody was watching he wrote underneath, “Foggy. A man is selling balloons to cars.”',
+      'He wouldn’t have thought about it again. But on Thursday he opened the book to find his place, and under his line there was a new one, in pencil.',
+      '“What colour?”',
+      'He was careful after that. He had a younger brother, so he checked for the obvious thing first. He slept with the book under his pillow, and then inside the pillowcase, and once inside his school shirt. Every morning there was more pencil in it. So he gave up and answered. Red, mostly. Some blue. One shaped like a fish.',
+      'It turned out you could say things to a margin. He told it about the maths paper he’d failed and folded into eight and put behind the water filter. “I failed that one twice,” said the pencil. “I fix radios now. Nobody has ever asked me about the hypotenuse.”',
+      'He asked where it was. “Same city,” it said. “College Street, third floor, the room with the bad fan.” Then it asked him whether they’d finished the new bridge.',
+      'Kabir read that a few times. “Which bridge?”',
+      '“The big one, with the strings. They’ve been at it for years.”',
+      'He thought about the bridge they took to his cousin’s house every other Sunday, the one his father had crossed on the way to his own wedding. “Yes,” he wrote. “They finished it. At night it’s all lit up. It looks like a harp.”',
+      'There was nothing the next morning. The morning after that, very neatly, there was, “Oh, good.”',
+      'They ran out in the end. There’s only so much margin in a book. By the last week of December they were writing around the page numbers, in letters like ants, and by the thirty-first there was room for one more line each. Kabir took all day over his. He wrote, “Thank you for asking what it’s like outside.”',
+      'At midnight, with the whole sky going off, he looked. The pencil had used the last white corner of the last page, and the writing was so small that he had to hold it right up against the lamp.',
+      '“Now you ask someone.”',
+      'So on the first of January he went back to College Street with a pencil in his pocket. He walked along the stalls until he found a thin green book that didn’t look as if anyone had opened it in years. It was poems. The man wanted thirty rupees for it.',
+      '“I’m not buying it,” said Kabir. “I’m just leaving something in it.”',
+      'And he turned to page ninety-one.',
     ],
-  },
-  {
-    slug: 'resolutions-we-wont-keep', tag: 'Dispatch', title: 'Resolutions We Won’t Keep', dek: 'an honest list, collected from the group chat', cover: cover('resolutions-we-wont-keep'), alt: 'a wall calendar torn to its last page, the 31st circled', author: null, date: D, readTime: '2',
+  }),
+  piece('the-old-year-catches-a-train', {
+    tag: 'Poetry', title: 'The Old Year Catches a Train', dek: 'a poem for 31 December, platform unknown', alt: 'a painting of an old man with a suitcase tied with string, having tea with a young tea seller on a misty station platform as his train comes in', readTime: '2',
     body: [
-      'We asked the group chat for their New Year resolutions and promised not to use names. Here they are, with our honest predictions.',
-      { then: [['wake up at 6 every day', 'gone by 4 January'], ['read a book a week', 'one book, a good one'], ['stop saying "literally"', 'literally impossible'], ['drink more water', 'this one might work']], title: 'The odds', labels: ['resolution', 'prediction'] },
-      'The one we liked best came in at midnight with no explanation: "be nicer to my brother, but not too nice, he will get suspicious."',
+      'The Old Year got to Howrah with\nhis suitcase tied with string.\nHe asked which platform. No one knew.\nThe board said not a thing.',
+      'His coat was thin, his shoes were through,\nhe’d walked the whole way down\nfrom Shyambazar, past every shop,\nto say goodbye to town.',
+      'A girl called Jhumpa, selling tea,\nsaid, “Sit. You look half froze.”\nShe poured him one. It warmed his hands.\nIt steamed against his nose.',
+      '“You going far?” “I think so, yes.”\n“What’s in the case?” “Oh, bits.\nSome rain. A wedding. Two lost keys.\nA glove that no one fits.',
+      '“A last-kick goal. A power cut.\nA baby’s first real word.\nA song they played from every roof\nuntil it got absurd.',
+      '“The day you laughed until you cried.\nThe day you only cried.\nI’ve folded them as best I could.\nThey will not fit inside.”',
+      'She had a look. She moved the rain.\nShe tucked the glove in tight.\nShe found a corner for the song\nand got the lid shut, right',
+      'as lights came swimming up the track.\nNo whistle, and no name,\nand no one on the platform turned\nto see it when it came.',
+      '“I was a mess,” the Old Year said.\n“I meant to be much more.”\n“You were all right,” said Jhumpa. “Go.\nYou’re holding up the door.”',
+      'He laughed, and gave her for the tea\na coin worn thin as thread.\n“The new one’s young, and scared of crowds.\nBe nice to her,” he said.',
+      'Then he was gone. The crackers cracked.\nThe river boats all blew.\nAnd down the steps, with one lace loose,\ncame somebody brand new,',
+      'who blinked at all the lights and noise,\nher ticket upside down.\n“Excuse me,” said the New Year. “Is\nthis the way to town?”',
+      'And Jhumpa said, “It is, it is.\nYou’re early. Have some tea,”\nand shifted up along the bench.\n“The first cup’s always free.”',
     ],
-  },
+  }),
 ];
