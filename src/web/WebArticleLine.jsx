@@ -52,7 +52,8 @@ const PULL_K = 0.07, PULL_DAMP = 0.8;    // the pull's spring: a little overshoo
 // - the lead string runs from the label's knot to the card nearest the spot; once you let go of the line it pulls
 //   that card into the spot (or to the very end, so the last cards are reachable)
 // - smooth (LAYOUT smoothLine): instead of that string, the whole wire is redrawn as it scrolls, always from the knot, and
-//   what hangs near the knot rides up onto it and fades before the scroller's edge would cut it
+//   what hangs near the knot rides up onto it and fades before the scroller's edge would cut it. It never pulls a card into
+//   the spot: the line rests wherever you leave it, and a mouse drag lets go with its speed and glides to a stop
 // - progress bar and arrow states are written directly, so scrolling never re-renders React
 function runLine(r, pegs, width, smooth) {
   const { el, svg, knot, lead, wire, bar, prev, next } = r;
@@ -74,7 +75,7 @@ function runLine(r, pegs, width, smooth) {
   let shown = false, raf = 0;
   let pulling = false, want = 0, pos = 0, vel = 0, idle = 0, held = false;
   const stopPull = () => { pulling = false; clearTimeout(idle); };
-  const pullSoon = () => { clearTimeout(idle); if (!still && !held) idle = setTimeout(startPull, PULL_WAIT); };
+  const pullSoon = () => { clearTimeout(idle); if (!still && !held && !smooth) idle = setTimeout(startPull, PULL_WAIT); };
   const startPull = () => {
     if (held || !shown) return;
     const s = el.scrollLeft, max = el.scrollWidth - el.clientWidth;
@@ -82,6 +83,8 @@ function runLine(r, pegs, width, smooth) {
     if (Math.abs(want - s) < 0.5) return;
     pulling = true; pos = s; vel = 0; tick();
   };
+  let glideAt = 0; // smooth: gliding after a drag; vel is then px per ms
+  const glide = (v) => { if (still || Math.abs(v) < 0.05) return; pos = el.scrollLeft; vel = v; pulling = true; glideAt = performance.now(); tick(); };
   let last = el.scrollLeft, lean = 0, speed = 0, swinging = false;
   let tie = -1, from = null, end = null, tiedAt = 0;
   const g = {}; // positions in the lead svg's coordinates, measured on show and resize (never per frame)
@@ -119,7 +122,12 @@ function runLine(r, pegs, width, smooth) {
   const frame = (now) => {
     raf = 0;
     if (!el.isConnected) return;
-    if (pulling) {
+    if (pulling && smooth) {
+      const dt = Math.min(50, Math.max(0, now - glideAt)), max = el.scrollWidth - el.clientWidth;
+      glideAt = now; pos = Math.max(0, Math.min(max, pos + vel * dt)); vel *= Math.exp(-dt / 325);
+      if (Math.abs(vel) < 0.02 || pos === 0 || pos === max) pulling = false;
+      el.scrollLeft = pos;
+    } else if (pulling) {
       vel = (vel + (want - pos) * PULL_K) * PULL_DAMP;
       pos += vel;
       if (Math.abs(want - pos) < 0.3 && Math.abs(vel) < 0.3) { pos = want; pulling = false; }
@@ -179,6 +187,7 @@ function runLine(r, pegs, width, smooth) {
   addEventListener('touchend', letGo);
   addEventListener('aq-wind', gust);
   addEventListener('resize', onResize);
+  r.glide = glide;
   r.stopPull = stopPull; // the arrow buttons take over from a pull in progress
   progress();
 
@@ -191,7 +200,7 @@ function runLine(r, pegs, width, smooth) {
   };
 }
 
-const SOFT_EDGE = 'linear-gradient(to right, transparent, #000 20px)';
+const SOFT_EDGE = 'linear-gradient(to right, transparent, #000 56px)';
 
 export default function WebArticleLine() {
   const refs = useRef({ hangs: [], kicks: [], ties: [] }).current;
@@ -203,6 +212,7 @@ export default function WebArticleLine() {
   const width = pegs[pegs.length - 1].x + 224;
   const smooth = LAYOUT[id]?.smoothLine && pitch;
   useEffect(() => runLine(refs, pegs, width, smooth), []);
+  const step = smooth ? pitch * 2 : 624; // the arrows
   const scrollBy = (dx) => { refs.stopPull?.(); refs.el.scrollBy({ left: dx, behavior: 'smooth' }); };
 
   // mouse: drag the line sideways (touch and trackpads scroll it natively); a drag doesn't count as a click on a card
@@ -211,6 +221,7 @@ export default function WebArticleLine() {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     const el = refs.el, x0 = e.clientX, left0 = el.scrollLeft, z = pageZoom(), id = e.pointerId;
     dragged.current = false;
+    let track = [[e.timeStamp, x0]]; // the last 100 ms of the drag (two points at least): its speed when let go
     const move = (ev) => {
       const dx = (ev.clientX - x0) / z;
       if (!dragged.current && Math.abs(dx) > 5) {
@@ -219,10 +230,14 @@ export default function WebArticleLine() {
         try { el.setPointerCapture(id); } catch { /* pointer already gone */ }
       }
       if (dragged.current) el.scrollLeft = left0 - dx;
+      const late = track.filter(([t]) => ev.timeStamp - t < 100);
+      track = [...(late.length ? late : track.slice(-1)), [ev.timeStamp, ev.clientX]];
     };
-    const up = () => {
+    const up = (ev) => {
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
       el.classList.remove('dragging');
+      const [t0, xa] = track[0], [t1, xb] = track[track.length - 1];
+      if (smooth && dragged.current && t1 > t0 && ev.timeStamp - t1 < 100) refs.glide?.((xa - xb) / z / (t1 - t0)); // held still first: it stays put
       setTimeout(() => { dragged.current = false; }); // after the click that ends the drag has been swallowed
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
@@ -285,8 +300,8 @@ export default function WebArticleLine() {
         <div style={{ flexGrow: "1", height: "4px", background: "var(--rule)", position: "relative" }}>
           <div ref={(n) => { refs.bar = n; }} style={{ position: "absolute", left: "0", top: "0", height: "4px", width: "6%", background: "var(--ink)", transition: "width 120ms linear" }} />
         </div>
-        <button ref={(n) => { refs.prev = n; }} className="btn" onClick={() => scrollBy(-624)} aria-label="Scroll write-ups left" style={{ ...arrow, background: "var(--card)", opacity: "0.35" }}><ChevronIcon dir="left" /></button>
-        <button ref={(n) => { refs.next = n; }} className="btn" onClick={() => scrollBy(624)} aria-label="Scroll write-ups right" style={{ ...arrow, background: "var(--yellow)" }}><ChevronIcon dir="right" /></button>
+        <button ref={(n) => { refs.prev = n; }} className="btn" onClick={() => scrollBy(-step)} aria-label="Scroll write-ups left" style={{ ...arrow, background: "var(--card)", opacity: "0.35" }}><ChevronIcon dir="left" /></button>
+        <button ref={(n) => { refs.next = n; }} className="btn" onClick={() => scrollBy(step)} aria-label="Scroll write-ups right" style={{ ...arrow, background: "var(--yellow)" }}><ChevronIcon dir="right" /></button>
       </div>
     </>
   );

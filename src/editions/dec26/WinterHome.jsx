@@ -233,11 +233,11 @@ function PhoneLine({ room }) {
   return (
     <div id="articles" ref={line} style={{ height: `${room}px`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
       <Head style={{ paddingTop: "10px" }}>articles and <em>adda</em></Head>
-      <div className="art-scroller" role="region" tabIndex={0} aria-label="All write-ups, swipe sideways" style={{ height: `${card + 74}px`, marginTop: "12px", overflowX: "auto", overflowY: "hidden", scrollSnapType: "x proximity", scrollPaddingLeft: "20px", scrollbarWidth: "none", cursor: "auto" }}>
+      <div className="art-scroller" role="region" tabIndex={0} aria-label="All write-ups, swipe sideways" style={{ height: `${card + 74}px`, marginTop: "12px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", cursor: "auto" }}>
         <div style={{ position: "relative", width: `${width}px`, height: "100%" }}>
           <svg aria-hidden="true" width={width} height="34" style={{ position: "absolute", left: "0", top: "0" }}><path d={wire} fill="none" strokeWidth="1.6" style={{ stroke: "var(--string)" }} /></svg>
           {list.map((a, i) => (
-            <div key={a.slug} className="sway" style={{ position: "absolute", left: `${20 + i * step}px`, top: "14px", width: `${W}px`, height: `${card + 30}px`, scrollSnapAlign: "start", "--a": ".45deg", "--d": `${5.2 + (i % 3) * 0.5}s`, animationDelay: `${-1.3 * i}s` }}>
+            <div key={a.slug} className="sway" style={{ position: "absolute", left: `${20 + i * step}px`, top: "14px", width: `${W}px`, height: `${card + 30}px`, "--a": ".45deg", "--d": `${5.2 + (i % 3) * 0.5}s`, animationDelay: `${-1.3 * i}s` }}>
               <span aria-hidden="true" style={{ position: "absolute", left: `${W / 2 - 0.7}px`, top: "0", width: "1.4px", height: "32px", background: "var(--string)" }} />
               <ArticleCard article={a} mark={isMine(a) ? by : undefined} className="card" style={{ position: "absolute", left: "0", top: "30px", width: `${W}px`, height: `${card}px`, transform: `rotate(${[-0.8, 0.7, -0.5][i % 3]}deg)` }} imgH={`${Math.round(card * (card > 460 ? 0.62 : 0.56))}px`} titleSize="25px" dekSize="20px" />
             </div>

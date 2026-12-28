@@ -1,15 +1,16 @@
 // December 2026's team (from the owner's member sheet, December), shown in "Meet the team" on
 // its home page (dec26/Team.jsx). Fields: see src/editions/oct26/team.js, plus title: (optional) shown in place of their role in
 // the profile (the tags show no role, only the photo and name), and credits: (optional) one line per team they did the work of, in
-// that team's colour, in place of their team's credit. Team colours: the winter look's blues and silver.
+// that team's colour, in place of their team's credit. Team colours: five clearly
+// different ones (gold, red, royal blue, lilac, mint), the only warm colours in the winter look.
 
 // label: the legend and profile tag. made: what the team made; credit: the same as a sentence, shown on its members' profiles (writers also get "their articles").
 export const TEAMS = {
-  heads: { label: 'Heads', color: '#AEBBD0', made: 'keep everyone on track', credit: 'Keeps everyone on track' },
-  design: { label: 'Design team', color: '#4A90E2', made: 'made the layout and style of this website, along with its other design elements', credit: 'Made the layout and style of this website, along with its other design elements' },
-  writing: { label: 'Writing team', color: '#1B3F8B', made: 'wrote the articles on this website', credit: 'Wrote the articles on this website' },
-  insta: { label: 'Insta team', color: '#5CC4E0', made: 'run TerraNotes on Instagram', credit: 'Runs TerraNotes on Instagram' },
-  tech: { label: 'Tech team', color: '#6272D9', made: 'made this website', credit: 'Made this website' },
+  heads: { label: 'Heads', color: '#F2B53C', made: 'keep everyone on track', credit: 'Keeps everyone on track' },
+  design: { label: 'Design team', color: '#E5484D', made: 'made the layout and style of this website, along with its other design elements', credit: 'Made the layout and style of this website, along with its other design elements' },
+  writing: { label: 'Writing team', color: '#1F4FC9', made: 'wrote the articles on this website', credit: 'Wrote the articles on this website' },
+  insta: { label: 'Insta team', color: '#B78BF0', made: 'run TerraNotes on Instagram', credit: 'Runs TerraNotes on Instagram' },
+  tech: { label: 'Tech team', color: '#2FBF9F', made: 'made this website', credit: 'Made this website' },
 };
 
 // Mixed on purpose: the order sets where each face sits, so teams end up spread around the section.
