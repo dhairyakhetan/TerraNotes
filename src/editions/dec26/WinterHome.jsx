@@ -27,7 +27,7 @@ import { byId } from '../../lib/dom.js';
 import { calm } from '../../lib/motion.js';
 import { withBase } from '../../lib/base.js';
 import { FONT } from '../../styles/fonts.js';
-import CountdownTag from './Countdown.jsx';
+import CountdownTag, { NewYearConfetti } from './Countdown.jsx';
 import { Moon, River, Stars } from './River.jsx';
 import { Magazine, useOpening, useReady } from './Opening.jsx';
 import { COVER, ESSENTIALS, TRENDING } from './winter.js';
@@ -269,6 +269,7 @@ export default function WinterHome() {
       {!on && <EditionPills web={web} />}
 
       <Hero web={web} room={room} number={edition.number} opening={opening} ready={ready} />
+      <NewYearConfetti web={web} ready={ready && opening.step === 'done'} colors={[...Object.values(edition.teams).map((t) => t.color), "var(--card)", "var(--yellow)"]} />
       <div inert={on}>
       <Essentials web={web} room={room} more={more} />
 

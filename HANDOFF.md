@@ -119,7 +119,7 @@ At 1440px, and at 390px with touch. The opening doesn't play in automated browse
 - `/terranotes?intro`: a notebook opens, then a night scene with Howrah Bridge, a moon and a moving river. A magazine
   drops in, floats to the middle and lifts into the page by itself. No click needed.
 - `/terranotes`, top to bottom: the bridge and magazine cover with a countdown to 2027 ("Happy 2027!" from 1 January, India
-  time), winter essentials, "articles and *adda*", photo wall, "meet the *team*" (20 people), "mind *workout*", then the
+  time, with confetti once on each device, in January only), winter essentials, "articles and *adda*", photo wall, "meet the *team*" (20 people), "mind *workout*", then the
   game and editions cards. White, blue and silver throughout.
 - An article, a team member's card, and "Their articles" on Dhairya Khetan's card.
 - `/terranotes/nov26`, `/terranotes/oct26`, `/terranotes/sep26`: each in its own look, with its "Latest edition" pill.

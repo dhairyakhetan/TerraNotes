@@ -1,8 +1,11 @@
 // December's countdown to the new year, on the home page (WinterHome.jsx's hero): a paper tag hung from a silver thread, like a gift
 // tag, counting the days, hours, minutes and seconds to 1 January 2027, 00:00 India time (the time every launch on this
-// site uses), ticking once a second. Once it's past, the tag says "Happy 2027!". Web: the four numbers in a row; phone: a
+// site uses), ticking once a second. Once it's past, the tag says "Happy 2027!", and NewYearConfetti goes off once. Web: the four numbers in a row; phone: a
 // narrow tag with them two by two. string: the thread's length.
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { portalRoot } from '../../lib/dom.js';
+import { calm, LITE } from '../../lib/motion.js';
 import { FONT } from '../../styles/fonts.js';
 
 export const NEW_YEAR = Date.parse('2027-01-01T00:00:00+05:30');
@@ -47,5 +50,51 @@ export default function CountdownTag({ web, string = 44, style }) {
         )}
       </div>
     </div>
+  );
+}
+
+// Confetti for the new year, shot up from both bottom corners of the window and raining down: once on each device, the
+// first time the home page is seen in January 2027. So right at midnight on a page that's open, otherwise on the first
+// visit after it. It waits for the opening (`ready`) and for a tab in the background to be looked at. Not with reduced motion.
+const PARTY_OVER = Date.parse('2027-02-01T00:00:00+05:30');
+const between = (a, b) => a + Math.random() * (b - a);
+
+export function NewYearConfetti({ web, ready, colors }) {
+  const { done } = useCountdown();
+  const [bits, setBits] = useState(null);
+  useEffect(() => {
+    if (!done || !ready || calm() || Date.now() > PARTY_OVER) return undefined;
+    const start = () => {
+      if (document.hidden) return;
+      try {
+        if (localStorage.getItem('tn-2027')) return;
+        localStorage.setItem('tn-2027', '1');
+      } catch { /* private mode */ }
+      setBits(Array.from({ length: (web ? 110 : 64) / (LITE ? 2 : 1) }, (_, i) => ({
+        side: i % 2 ? 'left' : 'right', color: colors[i % colors.length], round: i % 5 === 0,
+        x: between(2, web ? 58 : 88) * (i % 2 ? 1 : -1), up: between(45, 98), turn: between(0, 180), wait: between(0, 500), ms: between(3200, 5600), flip: between(260, 620),
+      })));
+    };
+    const t = setTimeout(start, 250);
+    document.addEventListener('visibilitychange', start);
+    return () => { clearTimeout(t); document.removeEventListener('visibilitychange', start); };
+  }, [done, ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!bits) return undefined;
+    const t = setTimeout(() => setBits(null), 6300);
+    return () => clearTimeout(t);
+  }, [bits]);
+  if (!bits) return null;
+  return createPortal(
+    <div aria-hidden="true" style={{ position: "fixed", inset: "0", overflow: "hidden", pointerEvents: "none", zIndex: "70" }}>
+      {bits.map((b, i) => (
+        <span key={i} className="dec-pop-x" style={{ "--x": `${b.x}vw`, position: "absolute", bottom: "-20px", [b.side]: "-12px", animationDuration: `${b.ms}ms`, animationDelay: `${b.wait}ms` }}>
+          <span className="dec-pop-y" style={{ "--up": `${-b.up}vh`, display: "block", rotate: `${b.turn}deg`, animationDuration: `${b.ms}ms`, animationDelay: `${b.wait}ms` }}>
+            <span className="dec-pop-flip" style={{ display: "block", width: b.round ? "9px" : web ? "9px" : "7px", height: b.round ? "9px" : web ? "16px" : "13px", borderRadius: b.round ? "50%" : "1px", background: b.color, animationDuration: `${b.flip}ms` }} />
+          </span>
+        </span>
+      ))}
+    </div>,
+    portalRoot(),
   );
 }

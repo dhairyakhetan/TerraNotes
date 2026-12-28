@@ -114,3 +114,10 @@ html[data-edition="dec26"] .winter #words .word-pop:nth-child(2),:host([data-edi
 html[data-edition="dec26"] .page-home .art-scroller .card img,:host([data-edition="dec26"]) .page-home .art-scroller .card img{object-position:50% 100% !important}
 /* "their articles": on a card with both tapes ("by <writer>", then "★ featured"), only the writer's shows */
 html[data-edition="dec26"] .tape-slap + .tape-slap,:host([data-edition="dec26"]) .tape-slap + .tape-slap{display:none}
+/* the new year's confetti (Countdown.jsx NewYearConfetti): sideways, up and down, and the fluttering, one element each */
+.dec-pop-x{animation:dec-pop-x cubic-bezier(.12,.75,.35,1) both}
+@keyframes dec-pop-x{to{translate:var(--x) 0}}
+.dec-pop-y{animation:dec-pop-y both}
+@keyframes dec-pop-y{from{translate:0 0;animation-timing-function:cubic-bezier(.12,.75,.35,1)}26%{translate:0 var(--up);animation-timing-function:cubic-bezier(.4,0,.8,.75)}to{translate:0 40px}}
+.dec-pop-flip{animation:dec-pop-flip ease-in-out infinite alternate}
+@keyframes dec-pop-flip{to{scale:1 -1}}
