@@ -98,18 +98,40 @@ function riverNight() {
   return svg(PW, PH, `${rect(0, 0, PW, PH, 'url(#s)')}${stars(r, 140, PW, 420, C.ivory)}${moon(260, 180, 60)}${rect(0, 470, PW, 30, '#121828')}${far}
 ${water(r, { y: 500, w: PW, h: PH, fill: C.deep, ripple: '#F2B65555', n: 70 })}`, { defs: sky() });
 }
-// the home page's hero (WinterHome.jsx): Calcutta at night, the Howrah bridge over the river, in icy light
+// the home page's hero (WinterHome.jsx): Calcutta at night, the Howrah bridge over the river, in icy light. Only what holds
+// still: the twinkling stars and the flowing water are drawn over it by River.jsx
 function hero() {
   const r = rng(61), w = 1600, h = 1000;
-  return svg(w, h, `${rect(0, 0, w, h, 'url(#s)')}${stars(r, 260, w, 520, C.ivory)}
+  return svg(w, h, `${rect(0, 0, w, h, 'url(#s)')}${stars(r, 70, w, 300, C.ivory)}
 ${skyline(r, { x1: w, y: 800, hMin: 100, hMax: 330, fill: '#16305F', lit: C.amber, litChance: 0.14 })}
 ${howrah(130, 1470, 850, { ink: '#7FA7E6', lw: 7 })}
 ${skyline(r, { x1: w, y: 850, hMin: 30, hMax: 120, fill: C.deep, lit: C.frost, litChance: 0.16 })}
-${water(r, { y: 848, w, h, fill: '#0D2149', ripple: '#9FD4FA66', n: 110 })}`, { defs: sky() });
+${water(r, { y: 848, w, h, fill: '#0D2149', ripple: '#9FD4FA66', n: 0 })}`, { defs: sky() });
+}
+
+// the magazine cover in the hero (WinterHome.jsx): the last tram coming up a foggy street, the Victoria Memorial and a
+// full moon behind it. The masthead and the cover line are set over it by the page.
+function coverScene() {
+  const r = rng(23), w = 680, h = 720, back = '#24508F', mid = '#122A56';
+  const side = (x1, flip) => `<g${flip ? ` transform="translate(${w} 0) scale(-1 1)"` : ''}>${rect(0, 250, x1, 350, mid)}${rect(0, 300, x1 - 62, 300, C.deep)}
+${[0, 1, 2, 3, 4].map((i) => [0, 1].map((k) => (r() < 0.62 ? rect(18 + k * 44, 326 + i * 46, 20, 28, C.amber, `opacity="${(0.45 + r() * 0.5).toFixed(2)}"`) : '')).join('')).join('')}${rect(x1 - 46, 280, 14, 20, C.amber, 'opacity=".5"')}${rect(x1 - 46, 366, 14, 20, C.amber, 'opacity=".35"')}</g>`;
+  const lamp = (x) => `${glow(x, 402, 80, C.moon, 0.5, `p${x}`)}${rect(x - 3, 410, 6, 184, C.deep)}${circle(x, 402, 12, C.moon)}`;
+  const memorial = `<g fill="${back}">${rect(168, 420, 344, 180, back)}${rect(258, 372, 164, 60, back)}${rect(290, 330, 100, 50, back)}${path('M282 332 Q282 226 340 214 Q398 226 398 332 Z', back)}${rect(336, 184, 8, 34, back)}${circle(340, 182, 7, back)}
+${[186, 494].map((x) => `${rect(x - 22, 386, 44, 40, back)}${path(`M${x - 24} 388 Q${x - 22} 346 ${x} 342 Q${x + 22} 346 ${x + 24} 388 Z`, back)}`).join('')}</g>`;
+  const fogs = [[452, 0.16], [496, 0.22], [540, 0.18]].map(([y, o]) => rect(-20, y, w + 40, 30, C.frost, `rx="15" opacity="${o}"`)).join('');
+  const tram = `${glow(340, 552, 210, C.moon, 0.5, 'hl')}<line x1="340" y1="376" x2="340" y2="130" stroke="${C.deep}" stroke-width="4"/>
+${rect(238, 374, 204, 222, C.red, `rx="26" stroke="${C.deep}" stroke-width="6"`)}${rect(228, 366, 224, 24, C.deep, 'rx="12"')}
+${rect(276, 398, 128, 28, C.deep, 'rx="4"')}<text x="340" y="419" text-anchor="middle" font-family="${mono}" font-size="19" font-weight="700" letter-spacing="2" fill="${C.amber}">CALCUTTA</text>
+${[256, 316, 376].map((x) => rect(x, 436, 48, 66, C.moon, `rx="5" stroke="${C.deep}" stroke-width="4"`)).join('')}
+${rect(241, 516, 198, 14, C.ivory)}${circle(340, 554, 19, C.deep)}${circle(340, 554, 14, '#FFFFFF')}${circle(268, 556, 7, C.amber)}${circle(412, 556, 7, C.amber)}${rect(250, 590, 180, 14, C.deep, 'rx="5"')}`;
+  return svg(w, h, `${rect(0, 0, w, h, 'url(#s)')}${stars(r, 70, w, 330, C.ivory)}${glow(340, 278, 330, C.moon, 0.35, 'mn')}${circle(340, 278, 146, C.moon)}
+${memorial}${fogs}${side(146)}${side(146, true)}${rect(0, 594, w, 126, C.deep)}${path('M286 598 L150 720 L166 720 L298 598 Z M394 598 L530 720 L514 720 L382 598 Z', '#24508F')}
+${lamp(172)}${lamp(508)}${tram}`, { defs: sky() });
 }
 
 export default [
   { out: `public${D}/winter/skyline.webp`, w: 1600, h: 1000, svg: hero() },
+  { out: `public${D}/winter/cover-art.webp`, w: 680, h: 720, svg: coverScene() },
   { out: `public${D}/articles/the-longest-night/cover.jpg`, w: W, h: H, svg: longest() },
   { out: `public${D}/articles/notes-from-a-rooftop/cover.jpg`, w: W, h: H, svg: rooftop() },
   { out: `public${D}/articles/what-the-year-kept/cover.jpg`, w: W, h: H, svg: kept() },

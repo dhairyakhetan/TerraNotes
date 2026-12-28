@@ -25,7 +25,16 @@ html[data-edition="dec26"] .web .page-sheet,:host([data-edition="dec26"]) .web .
 .dec-twinkle{animation:dec-twinkle 2.6s ease-in-out infinite alternate}
 @keyframes dec-twinkle{from{scale:.7;rotate:-10deg;opacity:.7}to{scale:1.08;rotate:10deg;opacity:1}}
 .dec-steam{animation:dec-steam 4s ease-in-out infinite}
-@keyframes dec-steam{0%{translate:0 4px;opacity:0}30%{opacity:.9}100%{translate:3px -10px;opacity:0}}
+@keyframes dec-steam{0%{translate:0 3px;opacity:0}40%{opacity:1}100%{translate:0 -4px;opacity:0}}
+.dec-puffs *{vector-effect:non-scaling-stroke}
+/* the night hero (River.jsx): stars, ripples, lamplight on the water */
+.dec-star{animation:dec-star 3s ease-in-out infinite alternate}
+@keyframes dec-star{from{opacity:.12}to{opacity:1}}
+.dec-flow{animation:dec-flow linear infinite}
+@keyframes dec-flow{from{translate:-1440px 0}to{translate:0 0}}
+.dec-glint{opacity:.3;transform-origin:50% 0;animation:dec-glint 3s ease-in-out infinite alternate}
+@keyframes dec-glint{from{opacity:.14;scale:.7 .86}to{opacity:.42;scale:1.25 1}}
+.winter-head em{color:var(--hand)}
 .dec-fall{animation:dec-fall linear infinite}
 @keyframes dec-fall{from{translate:0 -10vh}to{translate:24px 110vh}}
 /* the home page (WinterHome.jsx): on web the essentials lift under the pointer; Buddy's note is light over the night

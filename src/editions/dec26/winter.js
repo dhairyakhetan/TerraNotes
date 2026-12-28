@@ -13,8 +13,8 @@ export const TRENDING = [
 // the magazine cover in the hero
 export const COVER = {
   blurb: 'good morning calcutta. this winter, we have something to look forward to. so open aq and check it out and i assure you, you’ll like what you see.',
-  signoff: ['YOU KNOW YOU LOVE ME.', 'XOXO, AQ'],
-  line: ['WINTER', 'RENDEZVOUS IN'],
+  signoff: 'you know you love me. xoxo, AQ',
+  line: 'Winter rendezvous in Calcutta',
 };
 
 // "Just some winter essentials": each cut-out and where it sits, [left, top, width] in px of the section, per layout

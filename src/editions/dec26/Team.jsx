@@ -28,7 +28,7 @@ const WEB = {
   width: 1440, top: 2570, header: 80,
   tag: { w: 140, h: 200, cut: 18, drop: 26, photo: 88, name: [15, 11], role: "10px", roleSpacing: "0.8px", shadow: 6, gap: 22 },
   x0: 80, x1: 1360, ends: [44, 1396], groupGap: 64, rowTop: 360, rowH: 304, sag: 16, labelUp: 30, label: "11px", bottom: 56,
-  title: { top: "40px", fontSize: "64px", letterSpacing: "-1.5px" },
+  title: { top: "26px", fontSize: "84px", letterSpacing: "-0.8px" },
   count: { left: "0", right: "0", top: "124px", fontSize: "11px", letterSpacing: "1.8px" },
   blurb: { left: "390px", top: "156px", width: "660px", fontSize: "17px", lineHeight: "1.55", textAlign: "center" },
   note: { left: "430px", top: "256px", width: "580px", fontSize: "27px", textAlign: "center" },
@@ -40,7 +40,7 @@ const PHONE = {
   width: 390, top: 2470, header: 64,
   tag: { w: 100, h: 158, cut: 14, drop: 20, photo: 62, name: [12, 9], role: "9.5px", roleSpacing: "0.5px", shadow: 5, gap: 20 },
   x0: 20, x1: 370, ends: [12, 378], groupGap: 28, rowTop: 412, rowH: 234, sag: 10, labelUp: 26, label: "10px", bottom: 40,
-  title: { top: "24px", fontSize: "34px", letterSpacing: "-0.8px" },
+  title: { top: "14px", fontSize: "46px", letterSpacing: "-0.3px" },
   count: { left: "0", right: "0", top: "72px", fontSize: "10.5px", letterSpacing: "1.4px" },
   blurb: { left: "20px", top: "104px", width: "340px", fontSize: "15px", lineHeight: "1.5" },
   note: { left: "22px", top: "248px", width: "196px", fontSize: "21px" },
@@ -298,7 +298,7 @@ export default function Team({ web }) {
 
   return (
     <section ref={self} id="members" className={anim && open != null ? 'dteam-hold' : undefined} style={{ position: "absolute", left: "0", top: `${L.top}px`, width: `${L.width}px`, height: `${H}px` }}>
-      <h2 style={{ position: "absolute", margin: "0", left: "0", right: "0", textAlign: "center", fontFamily: FONT.body, fontWeight: "600", lineHeight: "1", color: "var(--ink)", ...L.title }}>meet the team</h2>
+      <h2 className="winter-head" style={{ position: "absolute", margin: "0", left: "0", right: "0", textAlign: "center", fontFamily: FONT.serif, fontWeight: "400", lineHeight: "1", color: "var(--ink)", ...L.title }}>meet the <em>team</em></h2>
       <div style={{ position: "absolute", textAlign: "center", fontFamily: FONT.mono, color: "var(--ink)", ...L.count }}>{`${count.toUpperCase()} OF US · ${web ? 'CLICK' : 'TAP'} A TAG`}</div>
       <p style={{ position: "absolute", margin: "0", color: "var(--text)", ...L.blurb }}>one magazine, a meeting every Friday, {count} people who are all doing something else the rest of the week. writing writes the articles, design made this site's look and layout, tech built it, and the heads keep everyone on track.</p>
       <div style={{ position: "absolute", fontFamily: FONT.hand, lineHeight: "1.1", color: "var(--hand)", transform: "rotate(-2deg)", ...L.note }}>nobody here is a professional. that is the point.</div>

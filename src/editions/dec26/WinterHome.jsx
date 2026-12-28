@@ -26,6 +26,7 @@ import { calm } from '../../lib/motion.js';
 import { withBase } from '../../lib/base.js';
 import { FONT } from '../../styles/fonts.js';
 import CountdownTag from './Countdown.jsx';
+import { River, Stars } from './River.jsx';
 import { COVER, ESSENTIALS, TRENDING } from './winter.js';
 
 const art = (file) => withBase(`/editions/dec26/winter/${file}.webp`);
@@ -39,9 +40,10 @@ const Sparkle = ({ s, style, delay = 0 }) => (
   </svg>
 );
 
-// a section's heading, lowercase and bold as the design writes them
-const Head = ({ web, children, light, style }) => (
-  <h2 style={{ margin: "0", textAlign: "center", fontFamily: FONT.body, fontWeight: "600", fontSize: web ? "64px" : "34px", lineHeight: "1", letterSpacing: web ? "-1.5px" : "-0.8px", color: light ? "var(--card)" : "var(--ink)", ...style }}>{children}</h2>
+// a section's heading, lowercase as the design writes them, in the serif the photo wall and the words game use; <em>: the
+// word in blue italics
+const Head = ({ web, children, style }) => (
+  <h2 className="winter-head" style={{ margin: "0", textAlign: "center", fontFamily: FONT.serif, fontWeight: "400", fontSize: web ? "84px" : "46px", lineHeight: "1", letterSpacing: web ? "-0.8px" : "-0.3px", color: "var(--ink)", ...style }}>{children}</h2>
 );
 
 // a piece placed at `from` px down the usual home artboard, shown here in a box `h` tall
@@ -51,24 +53,25 @@ const Slice = ({ from, h, children, clip, style }) => (
   </div>
 );
 
-// the magazine cover: the design's artwork under its masthead, barcode and cross, the note underneath
+// this month's issue, lying as a magazine: the masthead and cover line over the picture, the editors' note at its foot,
+// the edges of its pages at the right and bottom
 function Cover({ web, number }) {
-  const s = web ? 1 : 0.86, px = (n) => `${Math.round(n * s)}px`;
-  const big = { display: "block", fontFamily: FONT.head, color: "var(--card)", whiteSpace: "nowrap", transformOrigin: "0 0", textTransform: "uppercase" };
+  const s = web ? 1 : 0.86, px = (n) => `${Math.round(n * s * 10) / 10}px`;
+  const label = { fontFamily: FONT.mono, fontWeight: "700", fontSize: px(11), letterSpacing: "1.2px", textTransform: "uppercase" };
   return (
-    <div style={{ width: px(340), boxSizing: "border-box", padding: `${px(22)} ${px(26)}`, borderRadius: px(30), background: "var(--card)", boxShadow: "0 18px 48px rgba(0,0,0,.55)", color: "var(--ink)", textAlign: "center" }}>
-      <div style={{ position: "relative", height: px(318), borderRadius: px(22), overflow: "hidden", background: "var(--ink)", textAlign: "left" }}>
-        <img src={art('cover-art')} alt="" width="560" height="348" style={{ position: "absolute", left: "0", top: px(92), width: "100%", height: px(176), objectFit: "cover" }} />
-        <span style={{ ...big, position: "absolute", left: px(12), top: px(14), fontSize: px(30), letterSpacing: "-1.5px", transform: "scaleX(.82)" }}>TerraNotes</span>
-        <span style={{ position: "absolute", right: px(12), top: px(16), fontFamily: FONT.mono, fontSize: px(9), lineHeight: "1.4", letterSpacing: "1px", textAlign: "right", textTransform: "uppercase", color: "var(--mutedDark)" }}>December<br />2026</span>
-        <span style={{ ...big, position: "absolute", left: px(12), top: px(50), fontSize: px(58), lineHeight: "1", letterSpacing: "-3px", transform: "scaleX(.76)", textShadow: "0 2px 10px rgba(10,22,48,.55)" }}>Edition {number}</span>
-        <div aria-hidden="true" style={{ position: "absolute", left: px(12), bottom: px(6), width: px(108), height: px(44), background: "repeating-linear-gradient(90deg,var(--ink) 0 2px,var(--card) 2px 4px,var(--ink) 4px 7px,var(--card) 7px 8px,var(--ink) 8px 9px,var(--card) 9px 12px)", border: `${px(4)} solid var(--card)` }} />
-        <div style={{ position: "absolute", left: px(136), bottom: px(11), fontFamily: FONT.head, fontSize: px(12), lineHeight: "1.15", letterSpacing: "-0.5px", color: "var(--card)" }}>{COVER.line[0]}<br />{COVER.line[1]}</div>
-        <div aria-hidden="true" style={{ position: "absolute", right: px(24), bottom: px(8), width: px(4), height: px(100), background: "var(--card)" }} />
-        <div aria-hidden="true" style={{ position: "absolute", right: px(8), bottom: px(74), width: px(36), height: px(4), background: "var(--card)" }} />
+    <div style={{ position: "relative", width: px(340), rotate: "-1.5deg", background: "var(--card)", color: "var(--ink)", boxShadow: "3px 3px 0 var(--mutedDark), 4px 4px 0 var(--string), 7px 7px 0 var(--card), 8px 8px 0 var(--string), 0 22px 44px rgba(0,0,0,.45)" }}>
+      <div style={{ position: "relative", height: px(360), overflow: "hidden", color: "var(--card)" }}>
+        <img src={art('cover-art')} alt="The last tram on a foggy Calcutta night, the Victoria Memorial and a full moon behind it" width="680" height="720" fetchPriority="high" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+        <div style={{ position: "absolute", left: "0", right: "0", top: px(12), textAlign: "center", fontFamily: FONT.head, fontSize: px(43), lineHeight: "1", letterSpacing: "-1.5px", textTransform: "uppercase" }}>TerraNotes</div>
+        <div style={{ position: "absolute", left: px(18), right: px(18), top: px(60), display: "flex", justifyContent: "space-between", ...label }}><span>Edition {number}</span><span>December 2026</span></div>
+        <div style={{ position: "absolute", left: "0", right: "0", bottom: px(12), textAlign: "center", fontFamily: FONT.serif, fontStyle: "italic", fontSize: px(29), lineHeight: "1", whiteSpace: "nowrap" }}>{COVER.line}</div>
       </div>
-      <p style={{ margin: `${px(14)} 0 0`, fontFamily: FONT.body, fontWeight: "600", fontSize: px(14), lineHeight: "1.2", letterSpacing: "0.2px" }}>{COVER.blurb}</p>
-      <p style={{ margin: `${px(12)} 0 0`, fontFamily: FONT.body, fontWeight: "600", fontSize: px(13), lineHeight: "1.2", letterSpacing: "0.8px" }}>{COVER.signoff[0]}<br />{COVER.signoff[1]}</p>
+      <div style={{ padding: `${px(14)} ${px(20)} ${px(14)}`, textAlign: "center", fontFamily: FONT.body, fontWeight: "500", fontSize: px(14), lineHeight: "1.35" }}>
+        <p style={{ margin: "0", textWrap: "balance" }}>{COVER.blurb}</p>
+        <p style={{ margin: `${px(8)} 0 0`, fontFamily: FONT.hand, fontWeight: "400", fontSize: px(23), lineHeight: "1", color: "var(--hand)" }}>{COVER.signoff}</p>
+      </div>
+      {/* the fold beside the spine */}
+      <span aria-hidden="true" style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: px(12), background: "linear-gradient(90deg,rgba(15,33,66,.28),rgba(15,33,66,.04) 55%,rgba(255,255,255,.22) 70%,transparent)" }} />
     </div>
   );
 }
@@ -97,6 +100,8 @@ function Hero({ web, number }) {
   return (
     <section aria-label="Cover" style={{ position: "relative", overflow: "hidden", background: "var(--ink)", padding: web ? "26px 0 56px" : "18px 0 0" }}>
       <img src={art('skyline')} alt="" width="1600" height="1000" fetchPriority="high" style={{ position: "absolute", left: "0", bottom: "0", width: "100%", height: web ? "100%" : "560px", objectFit: "cover", objectPosition: "50% 100%", ...(!web && { maskImage: "linear-gradient(transparent,black 45%)", WebkitMaskImage: "linear-gradient(transparent,black 45%)" }) }} />
+      <Stars h={620} />
+      <River h={web ? 137 : 85} />
       <h1 style={{ position: "relative", margin: "0", textAlign: "center", fontFamily: FONT.body, fontWeight: "600", fontSize: web ? "168px" : "70px", lineHeight: "1.05", letterSpacing: web ? "-3px" : "-1.5px", color: "var(--card)", textShadow: GLOW }}>terranotes</h1>
       {web ? (
         <div style={{ position: "relative", display: "grid", gridTemplateColumns: "1fr 340px 1fr", alignItems: "start", marginTop: "14px" }}>
@@ -189,14 +194,14 @@ export default function WinterHome() {
       {/* on web the "Articles" card's string runs up past the heading to the edge of the paper above */}
       <div style={{ position: "relative", padding: web ? "80px 0 24px" : "48px 0 28px" }}>
         {web && <span aria-hidden="true" style={{ position: "absolute", left: "194.3px", top: "0", bottom: "-12px", width: "1.4px", background: "var(--string)" }} />}
-        <Head web={web}>articles and adda</Head>
+        <Head web={web}>articles and <em>adda</em></Head>
       </div>
       {edition.articles.length > 0 && (web ? <Slice from={420} h={660} clip><WebArticleLine /></Slice> : <PhoneLine articles={edition.articles} />)}
       <Slice from={web ? 1090 : 1190} h={web ? 760 : 600} style={{ marginTop: web ? "40px" : "0" }}><PhotoWallSection web={web} onOpen={setPhoto} /></Slice>
 
       <Slice from={web ? 2570 : 2470} h={teamHeight(edition, web ? 'web' : 'phone')} style={{ marginTop: web ? "40px" : "24px" }}><TeamSection web={web} /></Slice>
 
-      <div id="workout"><Head web={web} style={{ padding: web ? "40px 0 8px" : "24px 0 0" }}>mind workout</Head></div>
+      <div id="workout"><Head web={web} style={{ padding: web ? "40px 0 8px" : "24px 0 0" }}>mind <em>workout</em></Head></div>
       <Slice from={web ? 1910 : 1830} h={web ? 560 : 650}><WordsGameSection web={web} /></Slice>
       <section aria-label="Games" style={{ display: "flex", flexDirection: web ? "row" : "column", alignItems: web ? "stretch" : "center", justifyContent: "center", gap: web ? "44px" : "36px", padding: web ? "0 0 88px" : "0 0 56px" }}>
         <GameCard web={web} style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }} />

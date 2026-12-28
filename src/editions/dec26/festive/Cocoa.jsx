@@ -1,27 +1,33 @@
-// December's words game dressing (src/editions/pages.js WORDS_ART, used by shared/WordsGameSection.jsx): the cloud is the
-// steam off a mug of hot chocolate (the mug at the bottom left, its steam rolling up and off to the right in one soft
-// cloud that the word sits on, two thin wisps drifting up: look.css .dec-steam), and the A / B / C marks are a bauble, a
+// December's words game dressing (src/editions/pages.js WORDS_ART, used by shared/WordsGameSection.jsx): the word sits on
+// the steam of a mug of hot chocolate, one round cloud rising from the mug at its bottom left, with two wisps coming off
+// the cocoa (look.css .dec-steam), and the A / B / C marks are a bauble, a
 // star and a present. Drawn in the cloud's own 200 × 110 box (stretched to the game's cloud size, strokes kept even).
 // The marks are line icons in currentColor, so they turn white with the option when it's picked. Decoration only.
 import { useEdition } from '../../../lib/edition.js';
 
-const STEAM = 'M14 80 C6 70 18 62 15 54 C12 44 24 34 40 38 C56 24 88 30 108 22 C128 14 160 18 176 28 C196 32 200 54 184 56 C174 56 172 46 180 45 C198 60 198 90 176 96 C168 109 140 111 124 107 C108 112 84 112 70 107 C56 111 42 109 38 99 C34 94 34 88 36 82 Z';
+// the cloud: round puffs over one soft body [x, y, r]. All of them are outlined first and filled after, so only the outer
+// edge shows a line
+const PUFFS = [[29, 65, 20], [54, 48, 23], [90, 37, 26], [128, 40, 25], [159, 53, 21], [177, 72, 20], [47, 86, 17], [75, 89, 18], [105, 90, 18], [134, 89, 18], [160, 85, 17]];
+const Puffs = () => <>{PUFFS.map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}<rect x="30" y="42" width="140" height="48" rx="20" /></>;
 
 export function Steam({ w, h }) {
   const { look } = useEdition(), a = look.art;
   return (
     <svg width={w} height={h} viewBox="0 0 200 110" preserveAspectRatio="none" style={{ position: "absolute", left: "0", top: "0", overflow: "visible" }} aria-hidden="true">
-      <path d={STEAM} transform="translate(2.5 3)" style={{ fill: "var(--ink)" }} />
-      <path d={STEAM} strokeWidth="2" vectorEffect="non-scaling-stroke" style={{ fill: "var(--card)", stroke: "var(--ink)" }} />
-      {[[96, 0], [140, 2]].map(([x, d]) => (
-        <path key={x} className="dz dec-steam" d={`M${x} 16 q-6 -6 0 -11 q6 -5 0 -11`} strokeWidth="1.6" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--muted)", strokeLinecap: "round", opacity: ".6", animationDelay: `${-d}s` }} />
-      ))}
-      {/* the mug: red with white dots, cream on top, a handle on the left */}
-      <g>
-        <path d="M4 92 Q-4 92 -4 99 Q-4 106 6 105" strokeWidth="2.4" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--ink)" }} />
-        <path d="M4 84 L36 84 L34 108 L6 108 Z" strokeWidth="2" vectorEffect="non-scaling-stroke" style={{ fill: a.mug, stroke: "var(--ink)", strokeLinejoin: "round" }} />
-        {[[11, 92], [22, 97], [30, 90], [14, 102], [27, 104]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.6" style={{ fill: "var(--card)" }} />)}
-        <path d="M3 84 Q8 77 14 82 Q20 76 26 82 Q32 77 37 84 Z" strokeWidth="1.8" vectorEffect="non-scaling-stroke" style={{ fill: "var(--card)", stroke: "var(--ink)", strokeLinejoin: "round" }} />
+      <g transform="translate(2 2.4)" strokeWidth="4" style={{ fill: "var(--ink)", stroke: "var(--ink)" }} className="dec-puffs"><Puffs /></g>
+      <g strokeWidth="4" style={{ fill: "var(--ink)", stroke: "var(--ink)" }} className="dec-puffs"><Puffs /></g>
+      <g style={{ fill: "var(--card)" }}><Puffs /></g>
+      {/* the mug the cloud rises from: a handle, a round-bottomed body with dots, cocoa and two marshmallows in its rim */}
+      <g strokeWidth="2" strokeLinejoin="round" className="dec-puffs" style={{ stroke: "var(--ink)" }}>
+        {[[14, 0], [24, -1.8]].map(([x, d]) => (
+          <path key={x} className="dz dec-steam" d={`M${x} 79 q-2.5 -2.5 0 -4.5 q2.5 -2 0 -4.5`} strokeWidth="1.8" vectorEffect="non-scaling-stroke" style={{ fill: "none", stroke: "var(--string)", strokeLinecap: "round", animationDelay: `${d}s` }} />
+        ))}
+        <path d="M7 89 H3 Q-3 89 -3 96 Q-3 104 8 104 V100 Q1.5 100 1.5 96 Q1.5 93 4 93 H7 Z" style={{ fill: a.mug }} />
+        <path d="M5 84 H35 V103 Q35 113 26 113 H14 Q5 113 5 103 Z" style={{ fill: a.mug }} />
+        {[[12, 95], [21, 92], [29, 97], [16, 104], [26, 106]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.7" style={{ fill: "var(--card)", stroke: "none" }} />)}
+        <ellipse cx="20" cy="84" rx="15" ry="4" style={{ fill: a.cocoa }} />
+        <rect x="11" y="80" width="7" height="5" rx="1.6" transform="rotate(-12 14 82)" style={{ fill: "var(--card)" }} />
+        <rect x="20" y="80.5" width="7" height="5" rx="1.6" transform="rotate(10 23 83)" style={{ fill: "var(--card)" }} />
       </g>
     </svg>
   );
