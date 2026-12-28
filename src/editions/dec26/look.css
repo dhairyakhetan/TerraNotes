@@ -112,5 +112,5 @@ html[data-edition="dec26"] .page-article .rise-in,:host([data-edition="dec26"]) 
 html[data-edition="dec26"] .winter #words .word-pop:nth-child(2),:host([data-edition="dec26"]) .winter #words .word-pop:nth-child(2){zoom:.86}
 /* the phone cards' covers keep their foot, where their title is lettered */
 html[data-edition="dec26"] .page-home .art-scroller .card img,:host([data-edition="dec26"]) .page-home .art-scroller .card img{object-position:50% 100% !important}
-/* a card with both tapes ("by <writer>", then "★ featured"): the writer's goes to the bottom corner, clear of the other */
-html[data-edition="dec26"] .tape-slap:has(+ .tape-slap),:host([data-edition="dec26"]) .tape-slap:has(+ .tape-slap){top:auto !important;bottom:-19px;transform:rotate(-3deg) !important}
+/* "their articles": on a card with both tapes ("by <writer>", then "★ featured"), only the writer's shows */
+html[data-edition="dec26"] .tape-slap + .tape-slap,:host([data-edition="dec26"]) .tape-slap + .tape-slap{display:none}

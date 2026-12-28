@@ -326,8 +326,8 @@ export default function Team({ web, room }) {
       {web ? (
         <>
           <div style={{ position: "absolute", textAlign: "center", fontFamily: FONT.mono, color: "var(--ink)", ...L.count }}>{`${count.toUpperCase()} OF US · CLICK A TAG`}</div>
-          <p style={{ position: "absolute", margin: "0", color: "var(--text)", ...L.blurb }}>one magazine, a meeting every Friday, {count} people who are all doing something else the rest of the week. writing writes the articles, design made this site's look and layout, tech built it, and the heads keep everyone on track.</p>
-          <div style={{ position: "absolute", fontFamily: FONT.hand, lineHeight: "1.1", color: "var(--hand)", transform: "rotate(-2deg)", ...L.note }}>nobody here is a professional. that is the point.</div>
+          <p style={{ position: "absolute", margin: "0", color: "var(--text)", ...L.blurb }}>there are {count} of us. we meet every Friday and do something else the rest of the week. writing writes the articles, design made this site's look and layout, tech built it, and the heads keep everyone on track.</p>
+          <div style={{ position: "absolute", fontFamily: FONT.hand, lineHeight: "1.1", color: "var(--hand)", transform: "rotate(-2deg)", ...L.note }}>nobody here is a professional, as you can probably tell.</div>
           <Snowman style={L.snowman} />
         </>
       ) : (
